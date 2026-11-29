@@ -25,7 +25,7 @@ How the next session picks up. Newest session on top.
 
 ### Mobile decisions (not in Figma, please review)
 - Below 768px the nav shows only the signature and the Resume pill (Work / About / Experience are hidden;
-  they're only in-page jumps). Cat shrinks to 48px.
+  they're only in-page jumps). (Cat no longer shrinks: see review changes below.)
 - The tag breaks into two lines at the "·" on small screens.
 - Headline scales down smoothly (44px min, 84px max).
 
@@ -45,6 +45,11 @@ How the next session picks up. Newest session on top.
   hover (it overlaps the pill's top edge by ~3px; clicking the cat does nothing).
 - Signature looked thinner than Figma (same font, size and width; browsers just draw it lighter). Added a
   same-colour `-webkit-text-stroke` of 0.015em (0.6px at 40px). Remove it when Delicate Journal arrives.
+- Cat placement on small screens: the cat was shrunk to 48px on mobile while the pill stayed full size, so it
+  looked off. Now the pill cat is 64px at the Figma offsets on every width, and the header sits 28px from the
+  top everywhere (at 20px the cat's ears were cut off). Mobile hero top padding 108 → 120px to keep space
+  under the header. Checked at 320, 375, 768, 1440px: identical cat placement, no sideways scroll.
+  (The "smaller on mobile" rule in CLAUDE.md still applies to the peeking companion cat, built later.)
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.

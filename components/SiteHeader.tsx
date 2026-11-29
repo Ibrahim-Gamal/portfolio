@@ -13,8 +13,9 @@ const navLinks = [
 ];
 
 export function SiteHeader() {
+  // 28px from the top (Figma) on every screen, so the cat never gets cut off.
   return (
-    <header className="absolute inset-x-0 top-5 z-10 md:top-7">
+    <header className="absolute inset-x-0 top-7 z-10">
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 md:px-10 xl:px-0">
         <Link
           href="/"
@@ -51,7 +52,9 @@ export function SiteHeader() {
                 component in a later step. */}
             <div
               aria-hidden="true"
-              className="absolute top-[-24px] left-[22px] w-12 select-none md:top-[-32.5px] md:left-[29px] md:w-16"
+              // Same size and spot on every screen: the pill doesn't shrink on
+              // mobile, so the cat keeps its Figma relationship to it.
+              className="absolute top-[-32.5px] left-[29px] w-16 select-none"
             >
               <Image
                 src="/images/hero/cat-sleeping.svg"
