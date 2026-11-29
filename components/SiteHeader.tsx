@@ -18,7 +18,9 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 md:px-10 xl:px-0">
         <Link
           href="/"
-          className="font-signature text-[32px] leading-[58px] text-ink md:text-[40px]"
+          // Thin same-colour stroke (0.6px at 40px) thickens the script a touch:
+          // browsers draw it lighter than Figma, and Sacramento has one weight.
+          className="font-signature text-[32px] leading-[58px] text-ink [-webkit-text-stroke:0.015em_currentColor] md:text-[40px]"
         >
           ibrahim gamal
         </Link>

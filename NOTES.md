@@ -43,6 +43,8 @@ How the next session picks up. Newest session on top.
 - Cat on the Resume pill wakes up (Figma node 19:51, `public/images/hero/cat-awake.svg`) when hovering the pill
   or the cat itself, and on keyboard focus. 200ms crossfade, instant with reduced motion. The cat now receives
   hover (it overlaps the pill's top edge by ~3px; clicking the cat does nothing).
+- Signature looked thinner than Figma (same font, size and width; browsers just draw it lighter). Added a
+  same-colour `-webkit-text-stroke` of 0.015em (0.6px at 40px). Remove it when Delicate Journal arrives.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
