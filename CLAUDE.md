@@ -27,6 +27,7 @@ or share preview links unless Ibrahim asks.
 - Tailwind CSS v4, with design tokens defined as CSS variables (see Tokens) and mapped in `@theme`
 - Fonts via `next/font`: Bricolage Grotesque, Geist, Geist Mono (Google); the signature font
   via `next/font/local` (see Typography)
+- `lucide-react` for all icons (see Icons)
 - `motion` (motion/react) for animation
 - `@lottiefiles/dotlottie-react` later, for the cat (dotLottie file to be chosen)
 - `next/image` for all images; deploy on Vercel
@@ -71,6 +72,16 @@ Radii: cards 28px, pills 999px, browser frame 14px. Pill buttons have a 1.5px in
 - Signature in the header ("ibrahim gamal"): **Delicate Journal**, loaded with `next/font/local`
   once Ibrahim adds the font file to `/public/fonts` or `/app/fonts`. Until then use Sacramento
   (Google) as a placeholder.
+
+## Icons
+
+- Every icon comes from Lucide (`lucide-react`). Never type arrow characters like "↗" as text,
+  because each font draws them differently.
+- Use `absoluteStrokeWidth` with `strokeWidth={1.5}`, so the stroke is 1.5px at every size and
+  matches the 1.5px pill borders.
+- The arrow used on buttons and links is `ArrowUpRight`. Size it close to the text it sits next
+  to (about 16px next to 15–16px text, about 30px next to the large "Know more" links).
+- In Figma, icons are layers named `Icon / <name> (Lucide)`.
 
 ## Home page sections (in order)
 

@@ -54,6 +54,10 @@ How the next session picks up. Newest session on top.
   deleted). Both exported SVGs (48:12 sleeping, 19:51 awake) came back byte-identical to what we had; only the
   position changed (24px into the pill, top -33.4px), now applied. Open question: which node holds the
   updated artwork? (Companion sheet sleeping cat 19:34 only differs by a small white dot.)
+- Icons: CLAUDE.md now has an Icons section (all icons from `lucide-react`, no typed arrow characters).
+  Installed `lucide-react`. `Pill` now uses `ArrowUpRight` (16px, `strokeWidth={1.5}` + `absoluteStrokeWidth`,
+  so it renders at exactly 1.5px), 6px gap as in Figma (node 49:12 in the Resume pill). Any future ↗ must
+  use the same component, including "Know more" links (~30px) and project cards.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
