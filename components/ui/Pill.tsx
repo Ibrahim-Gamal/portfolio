@@ -14,7 +14,7 @@ type PillProps = {
 
 const variants = {
   primary: "bg-brand text-white hover:bg-brand-strong",
-  secondary: "bg-surface text-ink hover:bg-sky-mid",
+  secondary: "bg-surface text-ink hover:bg-line",
 };
 
 export function Pill({

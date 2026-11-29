@@ -19,7 +19,7 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-linear-to-b from-sky-top via-sky-mid via-60% to-sky-bottom px-5 pt-[136px] pb-24 md:px-10 md:pt-[182px] md:pb-[140px]"
+      className="relative overflow-hidden bg-linear-to-b from-sky-top via-sky-mid via-60% to-sky-bottom px-5 pt-[108px] pb-24 md:px-10 md:pt-[134px] md:pb-[140px]"
     >
       {clouds.map((cloud) => (
         <Image

@@ -36,6 +36,11 @@ How the next session picks up. Newest session on top.
 - Hover states for nav links and pills are my own small choice (links turn brand blue, secondary pill gets a
   light sky fill, primary pill darkens). Figma has no hover state for these.
 
+### Review changes (same session)
+- Figma spacer under the nav (node 12:16) reduced 96 → 48px: hero content now starts at 134px (desktop),
+  108px on mobile. Hero is now ~830px tall, matching Figma.
+- White (secondary) pills now darken to `line` (#DCE6F3) on hover instead of the light sky blue.
+
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
 
