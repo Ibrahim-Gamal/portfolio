@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+  Design tokens (source: CLAUDE.md).
+
+  How Tailwind v4 uses this:
+  - Variables inside @theme become real CSS variables on :root AND generate
+    utility classes. Example: --color-brand gives you bg-brand, text-brand,
+    border-brand, and var(--color-brand) in plain CSS.
+  - The namespace decides the utility: --color-* → colours, --font-* → font
+    families, --radius-* → rounded-*.
+*/
+
+/* Raw sky / night palettes. Used for gradients, mapped to colours below. */
+:root {
+  /* Sky (hero, afternoon) */
+  --sky-top: #afd5fa;
+  --sky-mid: #e1eefc;
+  --sky-bottom: #f6f9fd;
+
+  /* Night (contact / footer) */
+  --night-1: #1b3f7a;
+  --night-2: #0e1f45;
+  --night-3: #0a1530;
+}
+
+@theme {
+  /* Colours */
+  --color-brand: #176fd0; /* Ibrahim's brand blue */
+  --color-brand-strong: #0f4f99;
+  --color-ink: #0e1a2b; /* main text, dark borders */
+  --color-muted: #55657d; /* secondary text */
+  --color-line: #dce6f3; /* dividers, light borders */
+  --color-bg: #f6f9fd; /* page background */
+  --color-surface: #ffffff;
+  --color-accent: #d4ff3a; /* small accent: hover arrow on project cards */
+
+  /* Radii */
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --radius-frame: 14px; /* browser frame */
+}
+
+/*
+  "inline" means Tailwind writes var(--sky-top) straight into the utility
+  instead of copying the value. Needed when a token points at another
+  variable, like the sky palette above or the fonts that next/font sets.
+*/
+@theme inline {
+  --color-sky-top: var(--sky-top);
+  --color-sky-mid: var(--sky-mid);
+  --color-sky-bottom: var(--sky-bottom);
+  --color-night-1: var(--night-1);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
+
+  /* Fonts (variables are set by next/font in app/layout.tsx) */
+  --font-display: var(--font-bricolage); /* headings: font-display */
+  --font-sans: var(--font-geist); /* body: font-sans (default) */
+  --font-mono: var(--font-geist-mono); /* labels and meta: font-mono */
+  --font-signature: var(--font-sacramento); /* "ibrahim gamal" in the nav */
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
