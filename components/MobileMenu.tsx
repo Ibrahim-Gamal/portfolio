@@ -162,9 +162,12 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
                   <a
                     href={link.href}
                     onClick={(event) => goTo(event, link.href)}
-                    className="flex items-center justify-between py-[18px] transition-colors hover:text-brand"
+                    className="flex items-center justify-between py-[18px]"
                   >
-                    <span className="font-display text-5xl leading-none font-semibold tracking-[-0.035em]">
+                    {/* Underline sits under the word only (not the number),
+                        but tapping/hovering anywhere on the row draws it.
+                        A touch thicker to suit the 48px type. */}
+                    <span className="hover-underline font-display text-5xl leading-none font-semibold tracking-[-0.035em] [--underline-offset:6px] [--underline-thickness:2px]">
                       {link.label}
                     </span>
                     <span
@@ -189,7 +192,7 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-base leading-[21px] font-medium text-ink transition-colors hover:text-brand"
+                      className="hover-underline flex items-center gap-1 text-base leading-[21px] font-medium text-ink"
                     >
                       {item.label}
                       <ArrowUpRight aria-hidden="true" size={16} {...iconProps} />

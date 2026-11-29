@@ -76,6 +76,53 @@ html {
   }
 }
 
+/*
+  Hover underline for text links (nav, menu, Elsewhere). A thin line in the
+  text colour, drawn with ::after. It starts at 0 width and grows from the
+  left on hover / keyboard focus; on leave the origin flips to the right, so
+  it slides out to the right instead of reversing.
+
+  Put the class on the link itself, or on a span inside a link (then
+  hovering anywhere on the link draws the line under that span).
+  Tweak per use: --underline-offset (default 4px) and
+  --underline-thickness (default 1.5px, same as the pill borders).
+
+  @utility (Tailwind v4) registers it as a class like Tailwind's own, so it
+  only ends up in the CSS when it's used. "&" means "the element with this
+  class".
+*/
+@utility hover-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(-1 * var(--underline-offset, 4px));
+    height: var(--underline-thickness, 1.5px);
+    background: currentColor;
+    scale: 0 1;
+    transform-origin: right;
+    transition: scale 300ms ease-out;
+  }
+
+  /* The link itself is hovered / focused, or the link around this span */
+  &:is(a):hover::after,
+  &:is(a):focus-visible::after,
+  a:hover &::after,
+  a:focus-visible &::after {
+    scale: 1 1;
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
 /* One visible keyboard focus style for the whole site */
 :focus-visible {
   outline: 2px solid var(--color-brand);

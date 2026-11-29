@@ -93,8 +93,13 @@ How the next session picks up. Newest session on top.
   `cat-sleeping-48.svg` is no longer used; kept for now in case the night state needs it.
 - Desktop nav links (Work / About / Experience): no more blue on hover. Instead a 1.5px ink underline
   (`::after`) grows left → right on hover and keyboard focus (300ms ease-out), and slides out to the right
-  on leave. Instant with reduced motion. The mobile menu links and "Elsewhere" links still turn blue on
-  hover; ask Ibrahim if they should match.
+  on leave. Instant with reduced motion.
+- Same underline now on the mobile menu links (under the word only, 2px and 6px below for the 48px type)
+  and the "Elsewhere" links. No text link on the site turns blue on hover anymore.
+  It's one shared class: `hover-underline`, defined with Tailwind v4's `@utility` in `globals.css`
+  (a plain `@layer components` block was silently dropped from the build, so use `@utility` for custom
+  classes). Works on a link, or on a span inside a link. Tweak per use with `--underline-offset` and
+  `--underline-thickness`.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.

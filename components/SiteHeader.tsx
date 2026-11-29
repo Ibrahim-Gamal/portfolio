@@ -25,14 +25,10 @@ export function SiteHeader() {
           <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
-                {/* Hover underline: a 1.5px ink line (same as the pill
-                    borders) drawn with ::after. It starts at 0 width and
-                    grows from the left on hover / keyboard focus. On leave
-                    the origin flips to the right, so it slides out to the
-                    right instead of reversing. Instant with reduced motion. */}
+                {/* hover-underline: shared animated underline, see globals.css */}
                 <a
                   href={link.href}
-                  className="relative text-[15px] leading-5 font-medium text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:ease-out hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 motion-reduce:after:transition-none"
+                  className="hover-underline text-[15px] leading-5 font-medium text-ink"
                 >
                   {link.label}
                 </a>
