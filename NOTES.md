@@ -58,6 +58,22 @@ How the next session picks up. Newest session on top.
   Installed `lucide-react`. `Pill` now uses `ArrowUpRight` (16px, `strokeWidth={1.5}` + `absoluteStrokeWidth`,
   so it renders at exactly 1.5px), 6px gap as in Figma (node 49:12 in the Resume pill). Any future ↗ must
   use the same component, including "Know more" links (~30px) and project cards.
+- **Mobile Nav + Hero from Figma** (`Home — Mobile · Hero`, node 50:12, 390px; applies below 768px):
+  - Nav: row 36px from top, 30px signature (shrinks to 26px on 320px phones so it never touches the pill),
+    smaller Resume pill (`Pill size="nav"`: 14px text, 15px icon), round 39px menu button (Lucide `Menu`/`X`).
+  - New `components/MobileMenu.tsx` (client component). The open panel is **not in Figma**: white card under
+    the header with Work / About / Experience; closes on link tap, Escape (focus back to button), or tap outside.
+  - Cat: own 48px drawing (`cat-sleeping-48.svg`, node 50:40) with 1px eye strokes. Awake state on mobile
+    reuses the 64px awake art scaled to 48px (no 48px awake drawing in Figma; hover rarely happens on phones).
+  - Hero: 104px photo with its own export (`photo-mobile.png`), loaded with `<picture>` + `getImageProps` so
+    only one photo downloads. Tag drops "at Nagwa" on mobile. Headline 44px (36px min on 320px phones),
+    subline 17px, CTAs `Pill size="hero"` (20px × 13px), 4 mobile clouds (`cloud-m1..4.svg`).
+  - Measured at 390px against Figma: positions within 1–2px; hero 734px tall (Figma 738px). Desktop unchanged
+    (hero 828px, desktop photo, clouds and tag). No sideways scroll at 320 / 390 / 768 / 1440px.
+
+### Open questions (mobile)
+- Design the open mobile menu panel in Figma? Current version is my placeholder.
+- Draw a 48px awake cat? Mobile currently scales the 64px one.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
