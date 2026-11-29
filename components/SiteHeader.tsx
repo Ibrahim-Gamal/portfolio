@@ -38,20 +38,34 @@ export function SiteHeader() {
             ))}
           </ul>
 
-          <div className="relative">
+          {/* "group" lets the cat react when anything inside is hovered:
+              the pill OR the cat itself. Keyboard focus wakes it too. */}
+          <div className="group relative">
             <Pill href={links.resume} external>
               Resume
             </Pill>
-            {/* Sleeping cat on the Resume pill (decorative). Moves to the
-                cat companion component in a later step. */}
-            <Image
-              src="/images/hero/cat-sleeping.svg"
-              alt=""
+            {/* Cat on the Resume pill (decorative). Sleeps by default, wakes
+                up on hover (Figma node 19:51). Moves to the cat companion
+                component in a later step. */}
+            <div
               aria-hidden="true"
-              width={64}
-              height={38.4}
-              className="pointer-events-none absolute top-[-24px] left-[22px] h-auto w-12 select-none md:top-[-32.5px] md:left-[29px] md:w-16"
-            />
+              className="absolute top-[-24px] left-[22px] w-12 select-none md:top-[-32.5px] md:left-[29px] md:w-16"
+            >
+              <Image
+                src="/images/hero/cat-sleeping.svg"
+                alt=""
+                width={64}
+                height={38.4}
+                className="h-auto w-full transition-opacity duration-200 group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none"
+              />
+              <Image
+                src="/images/hero/cat-awake.svg"
+                alt=""
+                width={64}
+                height={38.4}
+                className="absolute inset-0 h-auto w-full opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none"
+              />
+            </div>
           </div>
         </nav>
       </div>

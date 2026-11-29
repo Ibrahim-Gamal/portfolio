@@ -40,6 +40,9 @@ How the next session picks up. Newest session on top.
 - Figma spacer under the nav (node 12:16) reduced 96 → 48px: hero content now starts at 134px (desktop),
   108px on mobile. Hero is now ~830px tall, matching Figma.
 - White (secondary) pills now darken to `line` (#DCE6F3) on hover instead of the light sky blue.
+- Cat on the Resume pill wakes up (Figma node 19:51, `public/images/hero/cat-awake.svg`) when hovering the pill
+  or the cat itself, and on keyboard focus. 200ms crossfade, instant with reduced motion. The cat now receives
+  hover (it overlaps the pill's top edge by ~3px; clicking the cat does nothing).
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
