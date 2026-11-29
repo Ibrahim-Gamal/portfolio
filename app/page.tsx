@@ -1,22 +1,17 @@
 // Home page ("/"). In the App Router, app/page.tsx is the route for "/".
-// Step 1: section shells only, in the order from CLAUDE.md. Each section
-// will move into its own component in components/ as we build it.
+// Each section moves into its own component in components/ as we build it.
+import { Hero } from "@/components/Hero";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
   return (
-    <>
-      {/* 1. Nav */}
-      <header id="nav">
-        <nav aria-label="Main">
-          <p>Nav</p>
-        </nav>
-      </header>
+    <div className="relative">
+      {/* 1. Nav (floats over the hero sky) */}
+      <SiteHeader />
 
       <main>
         {/* 2. Hero: holds the page's only h1 */}
-        <section id="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title">Hero</h1>
-        </section>
+        <Hero />
 
         {/* 3. Logos marquee */}
         <section id="logos" aria-labelledby="logos-title">
@@ -50,6 +45,6 @@ export default function Home() {
           <h2 id="contact-title">Contact</h2>
         </section>
       </footer>
-    </>
+    </div>
   );
 }

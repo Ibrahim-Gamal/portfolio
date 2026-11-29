@@ -55,8 +55,7 @@
   --color-night-3: var(--night-3);
 
   /* Fonts (variables are set by next/font in app/layout.tsx) */
-  --font-display: var(--font-bricolage); /* headings: font-display */
-  --font-sans: var(--font-geist); /* body: font-sans (default) */
+  --font-display: var(--font-bricolage); /* headings: font-display */  --font-sans: var(--font-geist); /* body: font-sans (default) */
   --font-mono: var(--font-geist-mono); /* labels and meta: font-mono */
   --font-signature: var(--font-sacramento); /* "ibrahim gamal" in the nav */
 }
@@ -65,4 +64,20 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* Smooth scroll for in-page links (#work, #about…), off for reduced motion */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* One visible keyboard focus style for the whole site */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
 }

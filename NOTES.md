@@ -4,6 +4,47 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-29: Step 2, Nav and Hero
+
+### Done
+- Replaced the starter README with a short project README.
+- Font decision: **keep Sacramento** for the signature for now (Delicate Journal skipped until Ibrahim decides).
+- Built from Figma `Home — Desktop` (node 12:2, Hero frame 12:3):
+  - `components/SiteHeader.tsx`: signature (links home), Work / About / Experience anchors, "Resume ↗" pill
+    (opens the Drive link in a new tab) with the sleeping cat SVG sitting on it (64px, decorative).
+    The header floats over the hero sky (absolute), so the sky runs behind it like in Figma.
+  - `components/Hero.tsx`: afternoon sky gradient (sky-top → sky-mid at 60% → sky-bottom), 4 blurred clouds,
+    photo with ring and shadow, tag, h1 with "nights." in brand blue, subline, two pills.
+  - `components/ui/Pill.tsx`: shared pill (primary / secondary, optional external ↗ with a screen-reader hint).
+  - `lib/links.ts`: all external links in one place.
+  - Assets downloaded from Figma into `public/images/hero/` (photo.png, cloud-1..4.svg, cat-sleeping.svg).
+- `globals.css`: one site-wide `:focus-visible` outline (brand blue), smooth scroll for anchors (off with reduced motion).
+- Bricolage loads its optical-size axis so big headlines match Figma's letter shapes and width.
+- Checked at 1440px against Figma: headline on 2 lines, hero 876px tall (Figma 878px), cat sits on the pill.
+  Checked mobile at 375px, keyboard focus, one h1, lint and types pass.
+
+### Mobile decisions (not in Figma, please review)
+- Below 768px the nav shows only the signature and the Resume pill (Work / About / Experience are hidden;
+  they're only in-page jumps). Cat shrinks to 48px.
+- The tag breaks into two lines at the "·" on small screens.
+- Headline scales down smoothly (44px min, 84px max).
+
+### Not done yet (later steps)
+- Sky following Cairo time of day (morning / afternoon / sunset / night). Hero uses the afternoon palette for now.
+- "nights." hover hint (optional).
+- Cat companion behaviour (leaves the pill after the hero, peeks from bottom right). The pill cat is static for now.
+- Hover states for nav links and pills are my own small choice (links turn brand blue, secondary pill gets a
+  light sky fill, primary pill darkens). Figma has no hover state for these.
+
+### Next
+- Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
+
+### Open questions
+- Logos for the marquee: Figma only has text placeholders (Nagwa, Orange Digital Center, Coduture, Senior Code,
+  FoxForces, Graviton Ventures, Sequel Solutions, Dubisign). Real SVG logos needed.
+
+---
+
 ## 2026-11-29: Step 1, project setup
 
 ### Done
@@ -32,8 +73,7 @@ How the next session picks up. Newest session on top.
   comparing against Figma `Home — Desktop` (node 12:2).
 
 ### Open questions
-- Delicate Journal font file: still needed in `/app/fonts` (or `/public/fonts`) to replace Sacramento.
-- Should the old `README.md` from the starter be replaced with a short project README?
+- (Answered in Step 2: keep Sacramento for now; README replaced.)
 
 ### Setup on another computer
 1. Install Node.js LTS and Git (`winget install --id OpenJS.NodeJS.LTS -e`, `winget install --id Git.Git -e`).

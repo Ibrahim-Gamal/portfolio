@@ -14,6 +14,9 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  // Optical size axis: the browser picks the right "opsz" for each text size
+  // automatically (big headlines get tighter shapes), which matches Figma.
+  axes: ["opsz"],
 });
 
 // Body text
