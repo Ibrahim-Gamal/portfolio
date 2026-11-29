@@ -87,8 +87,10 @@ How the next session picks up. Newest session on top.
   - Measured at 390 × 844 against Figma: every block within 1px. On a 600px-tall screen the menu content
     scrolls slightly instead of overlapping. Desktop unchanged.
 
-### Open questions (mobile)
-- Draw a 48px awake cat? Mobile currently scales the 64px one.
+- Cat on small screens is now **always awake** (eyes open), using Ibrahim's 48px awake drawing
+  (Figma 55:22, `cat-awake-48.svg`), in the header and the open menu. No sleep/wake swap below 768px
+  (phones have no hover anyway). Desktop unchanged: 64px sleeping cat that wakes on hover / focus.
+  `cat-sleeping-48.svg` is no longer used; kept for now in case the night state needs it.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
