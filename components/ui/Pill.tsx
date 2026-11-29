@@ -15,6 +15,9 @@ type PillProps = {
   // - hero:    a little taller on mobile (20px × 13px), default from md
   size?: "default" | "nav" | "hero";
   external?: boolean;
+  // Show the ↗ icon. On by default for external links; the email pill
+  // shows it too without opening a new tab.
+  arrow?: boolean;
   children: ReactNode;
   className?: string;
 };
@@ -52,6 +55,7 @@ export function Pill({
   variant = "secondary",
   size = "default",
   external = false,
+  arrow = external,
   children,
   className = "",
 }: PillProps) {
@@ -62,19 +66,16 @@ export function Pill({
       className={`inline-flex items-center gap-1.5 rounded-pill border-[1.5px] border-ink font-medium whitespace-nowrap transition-colors duration-200 ${sizes[size]} ${variants[variant]} ${className}`}
     >
       {children}
-      {external && (
-        <>
-          {size === "nav" ? (
-            <>
-              <Arrow size={15} className="md:hidden" />
-              <Arrow size={16} className="hidden md:block" />
-            </>
-          ) : (
-            <Arrow size={16} />
-          )}
-          <span className="sr-only">(opens in a new tab)</span>
-        </>
-      )}
+      {arrow &&
+        (size === "nav" ? (
+          <>
+            <Arrow size={15} className="md:hidden" />
+            <Arrow size={16} className="hidden md:block" />
+          </>
+        ) : (
+          <Arrow size={16} />
+        ))}
+      {external && <span className="sr-only">(opens in a new tab)</span>}
     </a>
   );
 }

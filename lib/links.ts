@@ -1,6 +1,8 @@
 // External links from CLAUDE.md, in one place so they're easy to update.
+export const emailAddress = "ibrahimgamaluiux@gmail.com";
+
 export const links = {
-  email: "mailto:ibrahimgamaluiux@gmail.com",
+  email: `mailto:${emailAddress}`,
   linkedin: "https://www.linkedin.com/in/ibrahim--gamal/",
   behance: "https://www.behance.net/ibrahim-gamal",
   dribbble: "https://dribbble.com/1IbrahimGamal",

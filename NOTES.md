@@ -71,8 +71,23 @@ How the next session picks up. Newest session on top.
   - Measured at 390px against Figma: positions within 1–2px; hero 734px tall (Figma 738px). Desktop unchanged
     (hero 828px, desktop photo, clouds and tag). No sideways scroll at 320 / 390 / 768 / 1440px.
 
+- **Mobile menu from Figma** (`Home — Mobile · Menu (open)`, node 54:22), replacing my placeholder card:
+  - Full-screen native `<dialog>` (opened with `showModal()`: focus stays inside, Escape closes, focus returns
+    to the menu button). Page scroll is locked while open. A native `close` listener keeps React state in sync
+    (React's `onClose` on `<dialog>` didn't fire on Escape).
+  - Sky gradient (via 55%) with 3 clouds (`menu-cloud-1..3.svg`), same nav row as the header with the Resume
+    pill + 48px cat, and a dark ✕ close button (focused on open).
+  - Numbered links (48px Bricolage, 01–03 in Geist Mono, thin dividers). Tapping one closes the menu, then
+    scrolls to the section (scroll waits one frame so the focus return doesn't interrupt it).
+  - Bottom: "Elsewhere" (LinkedIn, Behance, Dribbble ↗, new tab), full-width email pill (`mailto:`),
+    "Cairo, Egypt" + live Cairo time (`components/CairoTime.tsx`, client, updates every 15s; reusable for
+    the Contact section's "Based in" column).
+  - Shared pieces split out: `components/Signature.tsx`, `components/ResumeWithCat.tsx`; `Pill` got an
+    `arrow` prop (email pill shows ↗ without opening a new tab); `lib/links.ts` exports `emailAddress`.
+  - Measured at 390 × 844 against Figma: every block within 1px. On a 600px-tall screen the menu content
+    scrolls slightly instead of overlapping. Desktop unchanged.
+
 ### Open questions (mobile)
-- Design the open mobile menu panel in Figma? Current version is my placeholder.
 - Draw a 48px awake cat? Mobile currently scales the 64px one.
 
 ### Next
