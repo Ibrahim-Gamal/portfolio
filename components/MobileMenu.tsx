@@ -104,8 +104,11 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
         aria-controls="mobile-menu"
         aria-label="Open menu"
         onClick={() => setOpen(true)}
-        // pressable: lift / press states shared with the pills (globals.css)
-        className="pressable flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-surface text-ink hover:bg-sky-mid active:bg-sky-mid"
+        // pressable: lift / press states shared with the pills (globals.css).
+        // Same height as the mobile Resume pill next to it, built the same
+        // way (18px content + 8px padding + 1.5px border), so any pixel
+        // rounding on a screen affects both equally.
+        className="pressable flex p-2 items-center justify-center rounded-pill border-[1.5px] border-ink bg-surface text-ink hover:bg-sky-mid active:bg-sky-mid"
       >
         <Menu aria-hidden="true" size={18} {...iconProps} />
       </button>
@@ -146,7 +149,7 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
                 type="button"
                 aria-label="Close menu"
                 onClick={closeNow}
-                className="pressable flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-ink text-white hover:bg-brand-strong active:bg-brand-strong"
+                className="pressable flex p-2 items-center justify-center rounded-pill border-[1.5px] border-ink bg-ink text-white hover:bg-brand-strong active:bg-brand-strong"
               >
                 <X aria-hidden="true" size={18} {...iconProps} />
               </button>

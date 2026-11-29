@@ -118,8 +118,11 @@ How the next session picks up. Newest session on top.
   - Text links keep the black 1px underline (Ibrahim removed the blue text hover from the sheet).
   - Focus ring already matched (2px brand, 3px gap).
   - Not verified with a real mouse press (tools can't hold the button); the rule is in the CSS.
-  - Desktop pills stay **47px tall** (Ibrahim's call; the sheet shows 49). Menu button stays 39px for
-    now (sheet shows 43): still an open question.
+  - Desktop pills stay **47px tall** (Ibrahim's call; the sheet shows 49).
+  - Round menu buttons (☰ and ✕) now **match the Resume pill next to them** (Ibrahim's call): 37px, built
+    like the pill (18px icon + 8px padding + 1.5px border) instead of a fixed size, so screen pixel
+    rounding hits both the same way. Measured identical top / bottom / height in header and open menu.
+    Figma's mobile frames still show 39px; update them to 37px to match.
   - Night-sky button rows in the sheet are for the Contact section (not built yet).
 
 ### Next
