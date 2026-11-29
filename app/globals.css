@@ -39,6 +39,20 @@
   --radius-card: 28px;
   --radius-pill: 999px;
   --radius-frame: 14px; /* browser frame */
+
+  /* Logos marquee: the track holds the list twice, so sliding it left by
+     half its width lines the second copy up exactly where the first began,
+     and the loop restarts without a visible jump. Gives `animate-marquee`. */
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
 }
 
 /*

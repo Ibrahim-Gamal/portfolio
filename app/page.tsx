@@ -1,6 +1,7 @@
 // Home page ("/"). In the App Router, app/page.tsx is the route for "/".
 // Each section moves into its own component in components/ as we build it.
 import { Hero } from "@/components/Hero";
+import { LogosMarquee } from "@/components/LogosMarquee";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
@@ -14,9 +15,7 @@ export default function Home() {
         <Hero />
 
         {/* 3. Logos marquee */}
-        <section id="logos" aria-labelledby="logos-title">
-          <h2 id="logos-title">Logos marquee</h2>
-        </section>
+        <LogosMarquee />
 
         {/* 4. Selected work */}
         <section id="work" aria-labelledby="work-title">

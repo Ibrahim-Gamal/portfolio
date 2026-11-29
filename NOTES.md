@@ -4,6 +4,40 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-29: Step 3, Logos marquee
+
+Nav, Hero and mobile menu were **approved** by Ibrahim before this step.
+
+### Done
+- `components/LogosMarquee.tsx` from Figma node 13:2. Pure CSS, no JavaScript:
+  - Label "Places I've designed for" (an `h2`, styled small: 15px muted on desktop, 14px mobile).
+  - The list is rendered twice in one track; the track slides left by half its width (exactly one copy)
+    every 40s, so the loop restarts invisibly (`animate-marquee` in `@theme`, `@keyframes marquee` in
+    `globals.css`). Measured: 45px/s, one copy = half the track.
+  - Hover pauses the row; the hovered name goes from 40% ink to full ink.
+  - Edges fade with a CSS `mask-image` (200px desktop as in Figma, 48px mobile).
+  - Duplicate copy is `aria-hidden`, so screen readers hear the list once.
+  - Reduced motion: no animation, duplicate hidden, names wrap centred, no fade. (CSS is in place but
+    not checked in a browser with reduced motion turned on: the browser pane can't emulate it.)
+  - Desktop matches Figma: 26px Bricolage SemiBold, -0.39px tracking, 72px spacing, 28px under the label,
+    8px top / 72px bottom padding. Mobile (not designed): 20px names, 48px spacing, 24px under the label.
+- Tailwind lesson: `@keyframes` nested inside `@theme` were silently dropped here; keep them at the top level
+  and only `--animate-*` inside `@theme`.
+- Cat images now use whole-pixel `height` (38 / 29 instead of 38.4 / 28.8). Fractional values made Next.js
+  warn that "width or height was modified" in the console. Looks identical (CSS keeps the real proportions).
+
+### Open questions
+- **Real logo files** for each company (SVG preferred). Until then the names are text, as in Figma.
+- **Orange Digital Center and Dubisign** are in the Figma marquee but not in the experience list in
+  CLAUDE.md. Confirm both are real places Ibrahim designed for (content rule: only real facts), or remove.
+- Contrast: the placeholder names are 40% ink (~2.4:1), below WCAG AA for text. Real logos are exempt
+  (logotypes), so this goes away once the files are in; if names stay as text, they'd need to be darker.
+
+### Next
+- Ibrahim reviews the marquee, then **Selected work** (Figma 12:28 + `Project cover` component 33:2238).
+
+---
+
 ## 2026-11-29: Step 2, Nav and Hero
 
 ### Done
