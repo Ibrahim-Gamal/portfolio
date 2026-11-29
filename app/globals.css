@@ -89,7 +89,7 @@ html {
   Put the class on the link itself, or on a span inside a link (then
   hovering anywhere on the link draws the line under that span).
   Tweak per use: --underline-offset (default 4px) and
-  --underline-thickness (default 1.5px, same as the pill borders).
+  --underline-thickness (default 1px).
 
   @utility (Tailwind v4) registers it as a class like Tailwind's own, so it
   only ends up in the CSS when it's used. "&" means "the element with this
@@ -106,7 +106,7 @@ html {
     left: auto;
     bottom: calc(-1 * var(--underline-offset, 4px));
     width: 0;
-    height: var(--underline-thickness, 1.5px);
+    height: var(--underline-thickness, 1px);
     background: currentColor;
     transition: width 300ms ease-out;
   }

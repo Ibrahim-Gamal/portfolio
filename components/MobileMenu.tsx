@@ -165,9 +165,8 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
                     className="flex items-center justify-between py-[18px]"
                   >
                     {/* Underline sits under the word only (not the number),
-                        but tapping/hovering anywhere on the row draws it.
-                        A touch thicker to suit the 48px type. */}
-                    <span className="hover-underline font-display text-5xl leading-none font-semibold tracking-[-0.035em] [--underline-offset:6px] [--underline-thickness:2px]">
+                        but tapping/hovering anywhere on the row draws it. */}
+                    <span className="hover-underline font-display text-5xl leading-none font-semibold tracking-[-0.035em] [--underline-offset:6px]">
                       {link.label}
                     </span>
                     <span

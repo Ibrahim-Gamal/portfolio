@@ -104,6 +104,8 @@ How the next session picks up. Newest session on top.
   the animation and redraws normally at the end, so the line visibly got thicker when the animation
   stopped. It now animates `width` (pinned left while growing, pinned right while leaving), so it's drawn
   the same way every frame and stays one thickness. Lesson: don't animate `scale` on hairlines.
+- Underline is now **1px everywhere** (Ibrahim's call), including the big mobile menu links (the 2px
+  override there was removed).
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
