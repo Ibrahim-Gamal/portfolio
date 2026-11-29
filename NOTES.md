@@ -91,6 +91,10 @@ How the next session picks up. Newest session on top.
   (Figma 55:22, `cat-awake-48.svg`), in the header and the open menu. No sleep/wake swap below 768px
   (phones have no hover anyway). Desktop unchanged: 64px sleeping cat that wakes on hover / focus.
   `cat-sleeping-48.svg` is no longer used; kept for now in case the night state needs it.
+- Desktop nav links (Work / About / Experience): no more blue on hover. Instead a 1.5px ink underline
+  (`::after`) grows left → right on hover and keyboard focus (300ms ease-out), and slides out to the right
+  on leave. Instant with reduced motion. The mobile menu links and "Elsewhere" links still turn blue on
+  hover; ask Ibrahim if they should match.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
