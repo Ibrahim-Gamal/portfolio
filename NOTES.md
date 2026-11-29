@@ -106,6 +106,21 @@ How the next session picks up. Newest session on top.
   the same way every frame and stays one thickness. Lesson: don't animate `scale` on hairlines.
 - Underline is now **1px everywhere** (Ibrahim's call), including the big mobile menu links (the 2px
   override there was removed).
+- **Button states from Figma** ("Button states", node 60:22) for pills and round icon buttons:
+  - Shared `pressable` utility in `globals.css`: hover lifts 2px + hard ink shadow `0 3px 0`, pressed
+    sinks 1px with no shadow, 160ms ease-out. Hover movement only on devices with a real pointer
+    (`@media (hover: hover)`), so taps on phones don't leave buttons stuck lifted. Reduced motion: colours only.
+  - Colours: primary → `brand-strong` on hover/press; white pills and the ☰ button → `sky-mid` (#E1EEFC, from
+    the sheet; replaces the earlier `line` grey); dark ✕ button → `brand-strong`.
+  - Arrow ↗ nudges 2px up-right on hover (`group/pill`, `motion-safe` only).
+  - The cat moves with the Resume pill (`.ride-on-pill`, plain CSS: Tailwind's `@utility` silently dropped
+    it because its selectors start with the parent).
+  - Text links keep the black 1px underline (Ibrahim removed the blue text hover from the sheet).
+  - Focus ring already matched (2px brand, 3px gap).
+  - Not verified with a real mouse press (tools can't hold the button); the rule is in the CSS.
+  - Kept current sizes where the sheet differs: desktop pills 47px tall (sheet shows 49), menu button
+    39px (sheet shows 43). Open question for Ibrahim.
+  - Night-sky button rows in the sheet are for the Contact section (not built yet).
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.

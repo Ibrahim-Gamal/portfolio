@@ -104,7 +104,8 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
         aria-controls="mobile-menu"
         aria-label="Open menu"
         onClick={() => setOpen(true)}
-        className="flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-surface text-ink transition-colors duration-200 hover:bg-line"
+        // pressable: lift / press states shared with the pills (globals.css)
+        className="pressable flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-surface text-ink hover:bg-sky-mid active:bg-sky-mid"
       >
         <Menu aria-hidden="true" size={18} {...iconProps} />
       </button>
@@ -145,7 +146,7 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
                 type="button"
                 aria-label="Close menu"
                 onClick={closeNow}
-                className="flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-ink text-white transition-colors duration-200 hover:bg-brand-strong"
+                className="pressable flex size-[39px] items-center justify-center rounded-pill border-[1.5px] border-ink bg-ink text-white hover:bg-brand-strong active:bg-brand-strong"
               >
                 <X aria-hidden="true" size={18} {...iconProps} />
               </button>

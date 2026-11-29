@@ -17,9 +17,11 @@ export function ResumeWithCat() {
       <Pill href={links.resume} size="nav" external>
         Resume
       </Pill>
+      {/* ride-on-pill: the cat moves with the pill when it lifts on hover
+          or sinks when pressed (globals.css) */}
       <div
         aria-hidden="true"
-        className="absolute top-[-24.3px] left-[27px] w-12 select-none md:top-[-33.4px] md:left-[24px] md:w-16"
+        className="ride-on-pill absolute top-[-24.3px] left-[27px] w-12 select-none md:top-[-33.4px] md:left-[24px] md:w-16"
       >
         {/* Mobile: its own 48px drawing, strokes scaled by hand so lines
             stay crisp at this size (CLAUDE.md). */}

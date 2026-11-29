@@ -22,9 +22,11 @@ type PillProps = {
   className?: string;
 };
 
+// Colours per state (Figma "Button states", 60:22). Hover and pressed share
+// a colour; the lift / press movement comes from `pressable` (globals.css).
 const variants = {
-  primary: "bg-brand text-white hover:bg-brand-strong",
-  secondary: "bg-surface text-ink hover:bg-line",
+  primary: "bg-brand text-white hover:bg-brand-strong active:bg-brand-strong",
+  secondary: "bg-surface text-ink hover:bg-sky-mid active:bg-sky-mid",
 };
 
 const desktopSize = "md:px-[22px] md:py-3 md:text-[15px] md:leading-5";
@@ -45,7 +47,9 @@ function Arrow({ size, className = "" }: { size: number; className?: string }) {
       size={size}
       strokeWidth={1.5}
       absoluteStrokeWidth
-      className={`shrink-0 ${className}`}
+      // On hover the arrow nudges 2px up-right (Figma). "motion-safe" skips
+      // it for people who prefer reduced motion.
+      className={`shrink-0 transition-[translate] duration-160 ease-out motion-safe:group-hover/pill:translate-x-0.5 motion-safe:group-hover/pill:-translate-y-0.5 ${className}`}
     />
   );
 }
@@ -63,7 +67,9 @@ export function Pill({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex items-center gap-1.5 rounded-pill border-[1.5px] border-ink font-medium whitespace-nowrap transition-colors duration-200 ${sizes[size]} ${variants[variant]} ${className}`}
+      // group/pill: a named group, so the arrow can react to hovering this
+      // pill specifically (the Resume wrapper already uses a plain "group").
+      className={`group/pill pressable inline-flex items-center gap-1.5 rounded-pill border-[1.5px] border-ink font-medium whitespace-nowrap ${sizes[size]} ${variants[variant]} ${className}`}
     >
       {children}
       {arrow &&

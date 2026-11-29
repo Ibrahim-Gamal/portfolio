@@ -130,6 +130,74 @@ html {
   }
 }
 
+/*
+  Button states (Figma "Button states", node 60:22) for pills and round
+  icon buttons:
+  - Hover: lifts 2px and shows a hard ink shadow (no blur, like the 1.5px
+    border). Only on devices with a real pointer, so a tap on a phone
+    doesn't leave a button stuck "lifted".
+  - Pressed: sinks 1px below its resting spot, no shadow.
+  - Focus: the site-wide focus ring below (2px, 3px gap).
+  - 160ms ease-out. With reduced motion only the colours change.
+  Background colours per button stay in the component (hover:bg-…).
+*/
+@utility pressable {
+  transition-property: background-color, color, translate, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+      box-shadow: 0 3px 0 0 var(--color-ink);
+    }
+  }
+
+  &:active {
+    translate: 0 1px;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: background-color, color;
+
+    &:hover,
+    &:active {
+      translate: none;
+      box-shadow: none;
+    }
+  }
+}
+
+/*
+  Something sitting on a pressable button (the cat on the Resume pill) moves
+  with it: up 2px when the button lifts, down 1px when it's pressed. Works
+  inside a "group" wrapper that contains the button. Same timing as above.
+
+  Plain CSS on purpose: Tailwind's @utility dropped this one silently (its
+  selectors start with the parent, ".group:has(…) .ride-on-pill").
+*/
+.ride-on-pill {
+  transition: translate 160ms ease-out;
+}
+@media (hover: hover) {
+  .group:has(.pressable:hover) .ride-on-pill {
+    translate: 0 -2px;
+  }
+}
+.group:has(.pressable:active) .ride-on-pill {
+  translate: 0 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ride-on-pill {
+    transition: none;
+  }
+  .group:has(.pressable:hover) .ride-on-pill,
+  .group:has(.pressable:active) .ride-on-pill {
+    translate: none;
+  }
+}
+
 /* One visible keyboard focus style for the whole site */
 :focus-visible {
   outline: 2px solid var(--color-brand);
