@@ -50,6 +50,10 @@ How the next session picks up. Newest session on top.
   top everywhere (at 20px the cat's ears were cut off). Mobile hero top padding 108 → 120px to keep space
   under the header. Checked at 320, 375, 768, 1440px: identical cat placement, no sideways scroll.
   (The "smaller on mobile" rule in CLAUDE.md still applies to the peeking companion cat, built later.)
+- Re-pulled the cat images after Ibrahim updated them in Figma. Hero cat is now node **48:12** (26:2189 was
+  deleted). Both exported SVGs (48:12 sleeping, 19:51 awake) came back byte-identical to what we had; only the
+  position changed (24px into the pill, top -33.4px), now applied. Open question: which node holds the
+  updated artwork? (Companion sheet sleeping cat 19:34 only differs by a small white dot.)
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.

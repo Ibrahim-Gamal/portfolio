@@ -48,13 +48,13 @@ export function SiteHeader() {
               Resume
             </Pill>
             {/* Cat on the Resume pill (decorative). Sleeps by default, wakes
-                up on hover (Figma node 19:51). Moves to the cat companion
+                up on hover (Figma: sleeping 48:12, awake 19:51). Moves to the cat companion
                 component in a later step. */}
             <div
               aria-hidden="true"
               // Same size and spot on every screen: the pill doesn't shrink on
               // mobile, so the cat keeps its Figma relationship to it.
-              className="absolute top-[-32.5px] left-[29px] w-16 select-none"
+              className="absolute top-[-33.4px] left-[24px] w-16 select-none"
             >
               <Image
                 src="/images/hero/cat-sleeping.svg"
