@@ -118,8 +118,8 @@ How the next session picks up. Newest session on top.
   - Text links keep the black 1px underline (Ibrahim removed the blue text hover from the sheet).
   - Focus ring already matched (2px brand, 3px gap).
   - Not verified with a real mouse press (tools can't hold the button); the rule is in the CSS.
-  - Kept current sizes where the sheet differs: desktop pills 47px tall (sheet shows 49), menu button
-    39px (sheet shows 43). Open question for Ibrahim.
+  - Desktop pills stay **47px tall** (Ibrahim's call; the sheet shows 49). Menu button stays 39px for
+    now (sheet shows 43): still an open question.
   - Night-sky button rows in the sheet are for the Contact section (not built yet).
 
 ### Next
