@@ -79,8 +79,12 @@ html {
 /*
   Hover underline for text links (nav, menu, Elsewhere). A thin line in the
   text colour, drawn with ::after. It starts at 0 width and grows from the
-  left on hover / keyboard focus; on leave the origin flips to the right, so
-  it slides out to the right instead of reversing.
+  left on hover / keyboard focus. On leave it's pinned to the right edge
+  instead, so it shrinks toward the right (slides out) rather than reversing.
+
+  It animates `width`, not `scale`: a scaled line is drawn by the graphics
+  card during the animation and redrawn normally at the end, so its
+  thickness visibly jumps when the animation stops. Width keeps it the same.
 
   Put the class on the link itself, or on a span inside a link (then
   hovering anywhere on the link draws the line under that span).
@@ -94,26 +98,29 @@ html {
 @utility hover-underline {
   position: relative;
 
+  /* At rest: 0 wide, pinned to the right (so leaving shrinks it rightward) */
   &::after {
     content: "";
     position: absolute;
-    left: 0;
     right: 0;
+    left: auto;
     bottom: calc(-1 * var(--underline-offset, 4px));
+    width: 0;
     height: var(--underline-thickness, 1.5px);
     background: currentColor;
-    scale: 0 1;
-    transform-origin: right;
-    transition: scale 300ms ease-out;
+    transition: width 300ms ease-out;
   }
 
-  /* The link itself is hovered / focused, or the link around this span */
+  /* Hovered / focused: full width, pinned to the left (so it grows from the
+     left). Applies when the link itself, or the link around this span, is
+     hovered or focused. */
   &:is(a):hover::after,
   &:is(a):focus-visible::after,
   a:hover &::after,
   a:focus-visible &::after {
-    scale: 1 1;
-    transform-origin: left;
+    left: 0;
+    right: auto;
+    width: 100%;
   }
 
   @media (prefers-reduced-motion: reduce) {

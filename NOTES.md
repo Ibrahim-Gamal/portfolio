@@ -100,6 +100,10 @@ How the next session picks up. Newest session on top.
   (a plain `@layer components` block was silently dropped from the build, so use `@utility` for custom
   classes). Works on a link, or on a span inside a link. Tweak per use with `--underline-offset` and
   `--underline-thickness`.
+- Underline thickness fix: it used to animate `scale`, which the browser draws on the graphics card during
+  the animation and redraws normally at the end, so the line visibly got thicker when the animation
+  stopped. It now animates `width` (pinned left while growing, pinned right while leaving), so it's drawn
+  the same way every frame and stays one thickness. Lesson: don't animate `scale` on hairlines.
 
 ### Next
 - Ibrahim reviews Nav + Hero, then **Logos marquee** (Figma node 13:2). Needs the real logo files.
