@@ -4,6 +4,59 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-29: Step 4, rest of the Home page
+
+Ibrahim asked to build all remaining sections in one go. All from Figma `Home — Desktop` (12:2).
+
+### Done
+- **Selected work** (`components/SelectedWork.tsx`, `components/ProjectCard.tsx`, data in `lib/projects.ts`):
+  - Two cards (Nagwa: browser mockup on pink; Remontada: phone mockup on light blue), screenshots from Figma
+    in `public/images/work/`. Card text from the hidden Figma hover layers: "Design system · 2025 / One source
+    of truth for design and code" and "Mobile app · 2023 / The comeback starts with the next generation".
+  - Hover and keyboard focus: card lifts 4px, mockup scales 1.03, gradient with meta, title, "View project ↗"
+    (arrow in the lime accent) fades in. Reduced motion: no lift/scale, instant fade.
+  - Mockups placed in % of the 552 × 440 card (phone radii use container units), so cards scale cleanly.
+  - Mobile (not in Figma): one column; meta + title shown under each card, because touch has no hover.
+  - "More case studies are on the way." under the cards (CLAUDE.md; not in the Figma frame).
+- **Case study placeholders**: `app/work/[slug]/page.tsx` for `nagwa-design-system` and `remontada`
+  (prebuilt with `generateStaticParams`). Calm sky page: meta, name, "still being written", two pills.
+  The part that reads `params` is inside `<Suspense>` (Next 16 Cache Components requires it).
+- **About** (`components/About.tsx`): copy exactly as Figma ("About Me" heading).
+- **Experience** (`components/Experience.tsx`): six roles, dates as in CLAUDE.md / Figma; years move under the
+  role on mobile.
+- **Know more about me** (`components/KnowMore.tsx`): LinkedIn, Behance, Resume, Email in 40px type, brand-blue
+  30px ↗ (22px on mobile), black hover underline. 2 × 2 grid on mobile.
+- **Contact + footer** (`components/Contact.tsx`): night gradient, 16 stars (CSS dots, positions from Figma),
+  moon with glow (SVG), "Let's talk.", email pill + Download resume (new `Pill` variants `nightSolid` /
+  `nightOutline`, size `large`, hover/press from the Button states sheet with a night-3 shadow), columns
+  Navigate / Elsewhere / Based in (live Cairo time), divider with the sleeping cat, footer row with the
+  cloud-cat logo. On mobile only the right-edge stars show, so none sit on text.
+  - New tokens: `--color-night-text` (#BFD6F6) and `--color-night-muted` (#8FA8CC) from Figma. Both pass AA
+    on the night blues (~10:1 and ~6.6:1).
+  - `.on-night` makes the focus ring light sky blue on the dark section.
+- Desktop heights measured against Figma (1440px): marquee 159, Selected work 796 (+ the note line), About
+  449, Experience 809, Know more 296, Contact 640 (Figma 643). Needed explicit line heights because the
+  browser's "normal" line height for Bricolage is taller than Figma's.
+- Mobile (390px) checked section by section; no sideways scroll.
+
+### Lesson (important)
+- **If a new Tailwind class or token doesn't show up, restart the dev server first.** The night text tokens
+  were missing until a restart (Turbopack served stale CSS). Some earlier "Tailwind dropped my CSS" moments
+  (`@layer components`, keyframes inside `@theme`, `@utility ride-on-pill`) may have been the same thing.
+  The workarounds in place all work; no need to undo them.
+
+### Not done yet
+- **Cat companion**: after the hero, the cat should leave the Resume pill and peek from the bottom-right (84px,
+  Figma 5:11). Needs a small client component (scroll observer). Next step.
+- **Sky by time of day** (Cairo morning / afternoon / sunset / night) and the optional "nights." hover.
+- Night-sky cat state ("After sunset it curls up with a tiny z z").
+
+### Open questions
+- Logo files for the marquee; confirm Orange Digital Center and Dubisign.
+- Mobile project-card captions and other mobile layouts are my call; please review.
+
+---
+
 ## 2026-11-29: Step 3, Logos marquee
 
 Nav, Hero and mobile menu were **approved** by Ibrahim before this step.

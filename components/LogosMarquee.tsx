@@ -37,7 +37,7 @@ function LogoList({ duplicate = false }: { duplicate?: boolean }) {
           key={name}
           // pr (not gap) so both copies end with the same space and the
           // 50% slide lines up exactly. 72px desktop (Figma), 48px mobile.
-          className="pr-12 font-display text-xl leading-normal font-semibold tracking-[-0.015em] whitespace-nowrap text-ink/40 transition-colors duration-200 hover:text-ink md:pr-[72px] md:text-[26px] motion-reduce:px-6 md:motion-reduce:px-9"
+          className="pr-12 font-display text-xl leading-normal font-semibold md:leading-[31px] tracking-[-0.015em] whitespace-nowrap text-ink/40 transition-colors duration-200 hover:text-ink md:pr-[72px] md:text-[26px] motion-reduce:px-6 md:motion-reduce:px-9"
         >
           {name}
         </li>
@@ -55,7 +55,7 @@ export function LogosMarquee() {
     >
       <h2
         id="logos-title"
-        className="text-center text-sm leading-normal text-muted md:text-[15px]"
+        className="text-center text-sm leading-normal text-muted md:text-[15px] md:leading-5"
       >
         Places I’ve designed for
       </h2>

@@ -1,7 +1,13 @@
 // Home page ("/"). In the App Router, app/page.tsx is the route for "/".
-// Each section moves into its own component in components/ as we build it.
+// Each section is its own component in components/, in the order from
+// CLAUDE.md.
+import { About } from "@/components/About";
+import { Contact } from "@/components/Contact";
+import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
+import { KnowMore } from "@/components/KnowMore";
 import { LogosMarquee } from "@/components/LogosMarquee";
+import { SelectedWork } from "@/components/SelectedWork";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
@@ -13,37 +19,20 @@ export default function Home() {
       <main>
         {/* 2. Hero: holds the page's only h1 */}
         <Hero />
-
         {/* 3. Logos marquee */}
         <LogosMarquee />
-
         {/* 4. Selected work */}
-        <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
-        </section>
-
+        <SelectedWork />
         {/* 5. About */}
-        <section id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About</h2>
-        </section>
-
+        <About />
         {/* 6. Experience */}
-        <section id="experience" aria-labelledby="experience-title">
-          <h2 id="experience-title">Experience</h2>
-        </section>
-
+        <Experience />
         {/* 7. Know more about me */}
-        <section id="more" aria-labelledby="more-title">
-          <h2 id="more-title">Know more about me</h2>
-        </section>
+        <KnowMore />
       </main>
 
       {/* 8. Contact (night sky) + footer */}
-      <footer id="contact">
-        <section aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-        </section>
-      </footer>
+      <Contact />
     </div>
   );
 }
