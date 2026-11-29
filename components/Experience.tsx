@@ -1,6 +1,8 @@
 // Experience (Figma node 12:80): heading on the left, a simple list with
 // dividers on the right (company, role, years). Source: LinkedIn, as listed
-// in CLAUDE.md. On small screens the years move under the role.
+// in CLAUDE.md. On small screens the years move under the role. Reveals on
+// scroll.
+import { Reveal } from "@/components/Reveal";
 
 const jobs = [
   { company: "Nagwa", role: "Senior UI/UX Designer", years: "2025 — Present" },
@@ -18,7 +20,7 @@ export function Experience() {
       aria-labelledby="experience-title"
       className="scroll-mt-6 px-5 py-20 md:px-10 md:py-[120px]"
     >
-      <div className="mx-auto grid max-w-[1120px] gap-6 md:grid-cols-[240px_minmax(0,760px)] md:gap-[120px]">
+      <Reveal className="mx-auto grid max-w-[1120px] gap-6 md:grid-cols-[240px_minmax(0,760px)] md:gap-[120px]">
         <h2
           id="experience-title"
           className="font-display text-[34px] leading-tight font-semibold tracking-[-0.025em] text-ink md:text-[44px] md:leading-[1.2]"
@@ -45,7 +47,7 @@ export function Experience() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }

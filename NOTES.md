@@ -4,6 +4,35 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-29: Step 5, review changes on the full page
+
+### Done
+- Know more links: ↗ nudges 2px up-right on hover, like the pills.
+- Removed "More case studies are on the way." (Ibrahim's call; CLAUDE.md still mentions it, so update it).
+- Project card hover arrow is now white, not lime (Ibrahim's call; CLAUDE.md still says accent, so update it).
+- **Reveal on scroll** (`components/Reveal.tsx`, IntersectionObserver, no library): sections fade in and slide
+  up 24px the first time they enter the screen; project cards stagger by 120ms. Content on screen at load is
+  never hidden; reduced motion: no effect. Tested in a visible browser: works.
+- **About typing effect** (`components/AboutText.tsx`): first paragraph types out (~18ms per letter) when it
+  comes into view, with a blinking cursor; then the second paragraph fades in. No layout jump (untyped letters
+  are transparent); screen readers get the full text. Tested: works.
+- **Mobile Contact now follows Figma "Home — Mobile" (52:12, Contact 52:122)**: moon in the heading row,
+  centred with "Let's talk." (measured: exact), 60px heading, stacked buttons, its own stars, 72px cat drawing,
+  stacked footer. Section is 904px vs Figma 883 (columns a bit taller); not fixed yet.
+- Lesson: the browser pane must be **visible** to test animations. When hidden it draws 0 frames, so
+  IntersectionObserver and requestAnimationFrame never run.
+
+### Not verified in the browser
+- The Know more arrow nudge and the white card arrow (lint and types pass).
+
+### Next
+- **"Home — Mobile" (Figma 52:12) exists for the whole page.** The other mobile sections were built from my
+  guesses; match them to that frame.
+- Contact mobile height: 21px taller than Figma.
+- Cat companion, sky by time of day (unchanged from before).
+
+---
+
 ## 2026-11-29: Step 4, rest of the Home page
 
 Ibrahim asked to build all remaining sections in one go. All from Figma `Home — Desktop` (12:2).

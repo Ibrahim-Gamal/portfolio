@@ -93,13 +93,12 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
           <p className="mt-3.5 flex items-center gap-1.5 text-base leading-5 font-medium text-white">
             View project
-            {/* Accent arrow (CLAUDE.md: hover arrow on project cards) */}
+            {/* White, like the text (Ibrahim's call, replaces the lime accent) */}
             <ArrowUpRight
               aria-hidden="true"
               size={15}
               strokeWidth={1.5}
               absoluteStrokeWidth
-              className="text-accent"
             />
           </p>
         </div>

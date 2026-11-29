@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { links } from "@/lib/links";
 
 // Know more about me (Figma node 12:114): a small label, then LinkedIn,
@@ -17,7 +18,10 @@ const iconProps = {
   "aria-hidden": true,
   strokeWidth: 1.5,
   absoluteStrokeWidth: true,
-  className: "shrink-0 text-brand",
+  // Same arrow nudge as the pills: 2px up-right on hover (group = the link),
+  // skipped for reduced motion.
+  className:
+    "shrink-0 text-brand transition-[translate] duration-160 ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5",
 } as const;
 
 export function KnowMore() {
@@ -27,6 +31,7 @@ export function KnowMore() {
       aria-labelledby="more-title"
       className="bg-surface px-5 py-16 md:px-10 md:py-24"
     >
+      <Reveal>
       <h2
         id="more-title"
         className="text-center text-sm leading-normal text-muted md:text-[15px] md:leading-5"
@@ -41,7 +46,7 @@ export function KnowMore() {
               {...(item.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="flex items-center gap-1.5 md:gap-2"
+              className="group flex items-center gap-1.5 md:gap-2"
             >
               <span className="hover-underline font-display text-[28px] leading-normal font-semibold tracking-[-0.02em] text-ink md:text-[40px] md:leading-[48px] [--underline-offset:2px] md:[--underline-offset:4px]">
                 {item.label}
@@ -56,6 +61,7 @@ export function KnowMore() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }
