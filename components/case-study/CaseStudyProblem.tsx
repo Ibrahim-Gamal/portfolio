@@ -83,7 +83,7 @@ export function CaseStudyProblem({ study }: { study: CaseStudy }) {
                   className="h-auto w-full max-w-[1024px]"
                 />
               </div>
-              <figcaption className="mt-4 font-mono text-[13px] leading-[17px] text-muted md:mt-10">
+              <figcaption className="mt-4 text-center font-mono text-[13px] leading-[17px] text-muted md:mt-10">
                 {before.caption}
               </figcaption>
             </figure>
