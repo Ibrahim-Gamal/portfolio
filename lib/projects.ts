@@ -17,7 +17,7 @@ export const projects: Project[] = [
     slug: "nagwa-design-system",
     name: "Nagwa Design System",
     title: "One source of truth for design and code",
-    meta: "Design system · 2025",
+    meta: "Design system · 2026",
     coverBg: "#fce6f0",
     device: "browser",
     screen: {
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     slug: "remontada",
     name: "Remontada",
     title: "The comeback starts with the next generation",
-    meta: "Mobile app · 2023",
+    meta: "Mobile app · 2025",
     coverBg: "#e3edfd",
     device: "phone",
     screen: {
