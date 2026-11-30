@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useAnimationsPaused } from "@/lib/animation-pause";
 
 // The drifting wall of app screens (docs/case-study-motion.md, section 8).
 // The movement itself is plain CSS. This small script only does two cheap
 // things: load the images shortly before the wall appears (screens that
 // start outside the wall would otherwise pop in late), and pause the
-// movement while the wall is off screen.
+// movement while the wall is off screen. It also stops on hover, on focus
+// inside the wall, and with the pause button.
 //
 // Sizes: 168px columns with 20px gaps on desktop, growing with the window
 // above 1440px so the wall always reaches both edges; 112px and 12px on
@@ -17,6 +19,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
+  const paused = useAnimationsPaused();
 
   useEffect(() => {
     const wall = ref.current;
@@ -46,7 +49,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
     <div
       ref={ref}
       aria-hidden="true"
-      data-paused={!visible}
+      data-paused={paused || !visible}
       className="group flex h-[620px] justify-center gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_140px,black_calc(100%-140px),transparent)] md:h-[980px] md:gap-[max(20px,1.39vw)] md:[mask-image:linear-gradient(to_bottom,transparent,black_220px,black_calc(100%-220px),transparent)]"
     >
       {columns.map((screens, col) => {
@@ -58,7 +61,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
             className={`w-[112px] shrink-0 md:w-[max(168px,11.67vw)] ${col > 3 ? "hidden md:block" : ""} ${odd ? "-mt-[90px] md:-mt-[120px]" : "-mt-[10px] md:-mt-5"}`}
           >
             <div
-              className={`group-hover:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused] ${odd ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down"}`}
+              className={`group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused] ${odd ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down"}`}
             >
               {/* The second copy makes the loop seamless; it is hidden
                   when motion is reduced. Spacing is a margin on each

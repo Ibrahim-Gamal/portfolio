@@ -49,8 +49,10 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   and off screen; images load shortly before the wall appears. Reduced motion: static, no duplicates
   (checked in the CSS rules, not by emulating it). Above 1440px the columns grow to keep both edges
   filled. Heights match Figma exactly (1198 / 803). Restart the dev server if new animations don't show.
-- Open: on touch screens there is no way to pause the drift (WCAG 2.2.2 asks for one on moving content
-  over 5s, same for the logos marquee). Reduced motion stops it. Add a small pause button?
+- **Pause control** (agreed with Ibrahim, not in Figma): `PauseButton.tsx` on the logos marquee and the
+  screen wall, one shared state in `lib/animation-pause.ts`, saved in localStorage. Pause also on hover and
+  focus-within of the moving area. Hidden with reduced motion (CSS rule checked, not emulated).
+  `MarqueeTrack.tsx` is the small client part of the marquee. See `docs/case-study-motion.md`.
 
 ### Next
 - Section 9: Reflection. Then Key screens,
