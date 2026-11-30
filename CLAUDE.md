@@ -28,7 +28,8 @@ or share preview links unless Ibrahim asks.
 - Fonts via `next/font`: Bricolage Grotesque, Geist, Geist Mono (Google); the signature font
   via `next/font/local` (see Typography)
 - `lucide-react` for all icons (see Icons)
-- `motion` (motion/react) for animation
+- Motion is plain CSS transitions/keyframes + `IntersectionObserver` (see `components/Reveal.tsx`);
+  no animation library
 - `@lottiefiles/dotlottie-react` later, for the cat (dotLottie file to be chosen)
 - `next/image` for all images; deploy on Vercel
 
@@ -54,7 +55,7 @@ or share preview links unless Ibrahim asks.
 --color-line:         #DCE6F3   /* dividers, light borders */
 --color-bg:           #F6F9FD   /* page background */
 --color-surface:      #FFFFFF
---color-accent:       #D4FF3A   /* small accent: hover arrow on project cards */
+--color-accent:       #D4FF3A   /* small accent (the project card hover arrow is white, not accent) */
 
 /* Sky (hero, afternoon) */
 --sky-top: #AFD5FA;  --sky-mid: #E1EEFC;  --sky-bottom: #F6F9FD;
@@ -109,10 +110,10 @@ Mobile is not designed in Figma yet: design it in code, keep it calm, check with
 - **Sky by time of day**: the hero sky follows the current time in Africa/Cairo
   (morning, afternoon, sunset, night palettes). Subtle, never distracting.
 - **"nights."** may hint at the night sky on hover (small, optional).
-- **Logos marquee**: very slow loop (about 40s), logos muted grey, real colour on hover,
-  pauses on hover, edges fade out.
+- **Logos marquee**: very slow loop (about 40s), logos in full colour, pauses on hover,
+  edges fade out.
 - **Project cards**: mockup only by default. On hover the card lifts slightly, the mockup scales
-  up a touch, and a gradient with meta, title and "View project ↗" fades in. Keyboard focus
+  up a touch, and a gradient with meta, title and "View project ↗" (white arrow) fades in. Keyboard focus
   shows the same state.
 - **Cat companion**:
   - While the hero is in view, the cat sleeps on the Resume button (64px).
