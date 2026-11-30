@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
 import { CaseStudyMeta } from "@/components/case-study/CaseStudyMeta";
+import { CaseStudyProblem } from "@/components/case-study/CaseStudyProblem";
 import { CatCompanion } from "@/components/CatCompanion";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { CaseStudy } from "@/lib/case-studies";
@@ -22,6 +23,7 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
       <main>
         <CaseStudyHero study={study} />
         <CaseStudyMeta study={study} />
+        <CaseStudyProblem study={study} />
       </main>
 
       {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}

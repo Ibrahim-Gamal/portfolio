@@ -23,8 +23,12 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   Matches Figma within 1px. While it is the last section the page is too short for it to reveal
   (fine once the next sections exist).
 
+- **Section 3, Context + The problem** (`CaseStudyProblem.tsx`): label column + content, accent bullets,
+  rows revealed one by one, Before image (2048×862 WebP) in a white card with caption.
+  Desktop within 4px of Figma, mobile within 3px.
+
 ### Next
-- Section 3: Context / The problem. Then / Problem, Key decisions, Process, Visual language, Key screens,
+- Section 4: Key decisions. Then / Problem, Process, Visual language, Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim

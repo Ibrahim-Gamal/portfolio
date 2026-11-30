@@ -23,6 +23,12 @@ export type CaseStudy = {
   };
   // Facts row under the hero: label + value
   meta: { label: string; value: string }[];
+  context: string;
+  problem: {
+    statement: string;
+    points: string[];
+    before: CaseImage & { caption: string };
+  };
 };
 
 const R = "/images/work/remontada/";
@@ -64,6 +70,24 @@ export const caseStudies: CaseStudy[] = [
       { label: "Platform", value: "iOS & Android · English & Arabic" },
       { label: "Status", value: "Shipped on iOS" },
     ],
+    context:
+      "Remontada is a football social app in Saudi Arabia. It started for fans and young players. Over time it added coaches, academies, clubs and even journalists, each with their own features.",
+    problem: {
+      statement: "The app was trying to do everything at once.",
+      points: [
+        "There was no clear vision for what the app was really for.",
+        "Every user type saw the same interface, so no one got an experience made for them.",
+        "The value was not strong for any one group.",
+        "Growth and monetization had no clear direction.",
+      ],
+      before: {
+        src: R + "remontada-before.webp",
+        width: 2048,
+        height: 862,
+        alt: "The previous Remontada design: a row of old screens, with the old video feed on a phone in the middle",
+        caption: "Before · the previous design",
+      },
+    },
   },
 ];
 
