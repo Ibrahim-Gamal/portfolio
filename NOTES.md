@@ -35,8 +35,13 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
 - **Section 5, Process** (`CaseStudyProcess.tsx`): four phase cards (1 column mobile, 2 tablet, 4 desktop)
   and the four strategy slides (536×311 WebP; 2×2 on mobile). Matches Figma within 1px on both sizes.
 
+  Ibrahim's change: cards are equal height in the wide layouts, and the slides caption is centred.
+- **Section 6, Visual language** (`CaseStudyVisual.tsx`): swatches and two type cards, all from data.
+  Lexend is loaded with `next/font/google` for the "Aa" sample only. "90+4" is drawn in Bricolage, as in
+  Figma (Proxima Nova is paid). White text on the blue swatch is ~4.1:1. Matches Figma within 2px.
+
 ### Next
-- Section 6: Visual language. Then Key screens,
+- Section 7: Key screens. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim

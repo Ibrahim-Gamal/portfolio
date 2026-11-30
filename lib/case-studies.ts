@@ -51,6 +51,20 @@ export type CaseStudy = {
     slides: CaseImage[];
     slidesNote: string;
   };
+  visual: {
+    statement: string;
+    intro: string;
+    // lightText: white text on the swatch (otherwise ink)
+    swatches: { name: string; hex: string; lightText: boolean }[];
+    typefaces: {
+      name: string;
+      note: string;
+      sample: string;
+      // Which loaded font draws the sample (see CaseStudyVisual.tsx)
+      sampleFont: "lexend" | "display";
+      dark?: string; // background colour for a dark card
+    }[];
+  };
 };
 
 const R = "/images/work/remontada/";
@@ -248,6 +262,35 @@ export const caseStudies: CaseStudy[] = [
         alt,
       })),
       slidesNote: "From the original working documents, 2025.",
+    },
+    visual: {
+      statement: "A light UI that lets players’ videos do the talking.",
+      intro:
+        "One confident blue, a night-match navy for depth, and a lime for big moments. Bilingual from the first screen, in English and Arabic.",
+      swatches: [
+        { name: "Primary blue", hex: "#3478F5", lightText: true },
+        { name: "Night match", hex: "#070D1F", lightText: true },
+        { name: "Pitch lime", hex: "#D4FF3A", lightText: false },
+        { name: "Paper", hex: "#F3F5F9", lightText: false },
+        { name: "Ink", hex: "#333333", lightText: true },
+      ],
+      typefaces: [
+        {
+          name: "Lexend",
+          note: "App typeface · Light, Regular, Medium, SemiBold. Built for readability on small screens.",
+          sample: "Aa",
+          sampleFont: "lexend",
+        },
+        {
+          name: "Proxima Nova",
+          note: "Display · SemiBold. For scoreboards and big moments.",
+          sample: "90+4",
+          // As in Figma: Proxima Nova is a paid font, so the site's
+          // display font draws this sample
+          sampleFont: "display",
+          dark: "#070d1f",
+        },
+      ],
     },
   },
 ];

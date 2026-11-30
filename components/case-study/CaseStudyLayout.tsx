@@ -6,6 +6,7 @@ import { CaseStudyProblem } from "@/components/case-study/CaseStudyProblem";
 import { CaseStudyProcess } from "@/components/case-study/CaseStudyProcess";
 import { CatCompanion } from "@/components/CatCompanion";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CaseStudyVisual } from "@/components/case-study/CaseStudyVisual";
 import type { CaseStudy } from "@/lib/case-studies";
 
 // Shared case study page layout (Remontada first, Nagwa later with its own
@@ -28,6 +29,7 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
         <CaseStudyProblem study={study} />
         <CaseStudyDecisions study={study} />
         <CaseStudyProcess study={study} />
+        <CaseStudyVisual study={study} />
       </main>
 
       {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}
