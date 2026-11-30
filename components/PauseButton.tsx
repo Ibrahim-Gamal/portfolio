@@ -6,7 +6,7 @@ import {
   useAnimationsPaused,
 } from "@/lib/animation-pause";
 
-// Round 36px button that pauses or plays the moving parts of the site
+// Round 36px button that pauses or plays the case study screen wall
 // (WCAG 2.2.2), in the same style as the mobile menu button. Hidden with
 // reduced motion, because nothing moves then.
 export function PauseButton() {

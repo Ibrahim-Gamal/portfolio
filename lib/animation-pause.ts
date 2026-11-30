@@ -1,5 +1,6 @@
-// One "pause animation" choice for the whole site: the logos marquee and the
-// case study screen wall both read it, and it is remembered between visits.
+// The "pause animation" choice for the case study screen wall (shared by any
+// case study that has one), remembered between visits. The Home logos marquee
+// does not use it.
 //
 // This is a tiny store outside React. useSyncExternalStore is React's way to
 // read such a store: every component using the hook re-renders when the value

@@ -44,20 +44,21 @@ and create only one new animation (the screen wall).** Figma: page "Case study Â
 11. **Next project.** `Reveal` around the `ProjectCard` row; card hover comes from `ProjectCard`.
 12. **Contact + footer.** The shared `Contact` component, unchanged.
 
-## Pause control (logos marquee and screen wall)
+## Pause control (screen wall only)
 
 Anything that moves on its own for more than 5s needs a way to pause it (WCAG 2.2.2), including on touch screens.
 
 - `components/PauseButton.tsx`: 36px round button in the menu button's style (1.5px ink border, white, `pressable`),
   Lucide `Pause` / `Play` 16px (`absoluteStrokeWidth`, 1.5). `aria-label` switches between "Pause animation" and
   "Play animation". Normal focus ring.
-- Placement. Marquee: right end of the "Places I've designed for" line. Screen wall: top right of the section,
-  on the "All screens" heading line.
-- One shared state for the whole site (`lib/animation-pause.ts`): pausing one pauses both. Saved in
+- Placement: top right of the section, on the "All screens" heading line.
+- The Home logos marquee has **no** button (Ibrahim's call): it pauses on hover and focus-within only.
+  Known gap: touch users can't pause it (WCAG 2.2.2); reduced motion stops it.
+- State lives in `lib/animation-pause.ts` (shared by every case study wall). Saved in
   `localStorage` (`animations-paused`), wrapped in `try/catch`.
 - Hidden with reduced motion (nothing moves then).
-- Both also pause on hover (marquee: the row; wall: a screen) and on focus-within of the moving area. The button sits outside that area, so a
-  focused "Play" button doesn't hold the animation still. (Neither area has focusable items today.)
+- The wall also pauses on hovering a screen and on focus-within. The button sits outside that area, so a
+  focused "Play" button doesn't hold the animation still. (The wall has no focusable items today.)
 
 ## Rules
 

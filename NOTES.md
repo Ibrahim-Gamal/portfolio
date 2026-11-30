@@ -69,6 +69,11 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   Home sections. The peeking cat hides there. **The Remontada page is complete.** Full height 12863px vs
   Figma 12862 (desktop); mobile sections within 3px. `npm run build` passes.
 
+- **Later change:** Ibrahim had the pause button removed from the Home logos marquee (it no longer follows
+  the shared pause state; `MarqueeTrack.tsx` deleted). It still pauses on hover. Accepted gap: no way to
+  pause it on touch screens (WCAG 2.2.2). The screen wall keeps its button, and now pauses on hovering a
+  screen only, not the gaps.
+
 ### Next
 - Ibrahim reviews the whole Remontada page (real phone and tablet too; tablet widths were not checked).
 - Reduced motion has only been checked in the CSS rules, not with the setting turned on.

@@ -4,8 +4,8 @@
 // - The list is rendered twice inside one track; the track slides left by
 //   half its width (one copy) every 40s, then repeats. Screen readers only
 //   get the first copy; the second is aria-hidden.
-// - Hover, focus inside the row, or the pause button stops it
-//   (MarqueeTrack, PauseButton). Logos are in full colour, as in Figma.
+// - Hover or focus inside the row pauses it. No pause button here (Ibrahim's
+//   call). Logos are in full colour, as in Figma.
 // - Edges fade out with a CSS mask.
 // - prefers-reduced-motion: no movement; the logos wrap, centred.
 //
@@ -15,8 +15,6 @@
 
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { MarqueeTrack } from "@/components/MarqueeTrack";
-import { PauseButton } from "@/components/PauseButton";
 
 const FILES = "/images/logos/";
 
@@ -236,28 +234,20 @@ export function LogosMarquee() {
       aria-labelledby="logos-title"
       className="pt-2 pb-12 md:pb-[72px]"
     >
-      {/* The title line, with the pause button at its right end. The button
-          is positioned so it doesn't make the line taller. */}
-      <div className="relative mx-auto max-w-[1200px] px-5 md:px-10">
-        <h2
-          id="logos-title"
-          className="text-center text-sm leading-[18px] text-muted md:text-[15px] md:leading-5"
-        >
-          Places I’ve designed for
-        </h2>
-        <div className="absolute inset-y-0 right-5 flex items-center md:right-10">
-          <PauseButton />
-        </div>
-      </div>
+      <h2
+        id="logos-title"
+        className="text-center text-sm leading-[18px] text-muted md:text-[15px] md:leading-5"
+      >
+        Places I’ve designed for
+      </h2>
 
       {/* Viewport: clips the track and fades both edges (56px mobile,
-          200px desktop, as in Figma). The button is outside this group,
-          so focusing it doesn't hold the row still after pressing play. */}
+          200px desktop, as in Figma). Hovering the row pauses the track. */}
       <div className="group mt-5 overflow-hidden [--s:0.72] [mask-image:linear-gradient(to_right,transparent,black_56px,black_calc(100%-56px),transparent)] md:mt-7 md:[--s:1] md:[mask-image:linear-gradient(to_right,transparent,black_200px,black_calc(100%-200px),transparent)] motion-reduce:[mask-image:none]">
-        <MarqueeTrack>
+        <div className="flex w-max animate-marquee group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center">
           <LogoList />
           <LogoList duplicate />
-        </MarqueeTrack>
+        </div>
       </div>
     </section>
   );
