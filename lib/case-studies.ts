@@ -65,9 +65,26 @@ export type CaseStudy = {
       dark?: string; // background colour for a dark card
     }[];
   };
+  screens: {
+    statement: string;
+    items: {
+      title: string;
+      caption: string;
+      shortCaption?: string; // shorter text for the narrow mobile columns
+      image: CaseImage;
+    }[];
+  };
 };
 
 const R = "/images/work/remontada/";
+
+// A Key screens phone (all exported at the same size)
+const screen = (name: string, alt: string): CaseImage => ({
+  src: `${R}remontada-${name}.webp`,
+  width: 560,
+  height: 1245,
+  alt,
+});
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -289,6 +306,55 @@ export const caseStudies: CaseStudy[] = [
           // display font draws this sample
           sampleFont: "display",
           dark: "#070d1f",
+        },
+      ],
+    },
+    screens: {
+      statement: "Six moments from one young player’s journey.",
+      items: [
+        {
+          title: "Onboarding",
+          caption: "Language first, then log in with email, mobile or social.",
+          shortCaption: "Language first, then log in.",
+          image: screen("language", "Language choice between English and Arabic"),
+        },
+        {
+          title: "Home",
+          caption: "The player’s next steps first.",
+          image: screen(
+            "young-player-homepage-3",
+            "Home screen with upload, evaluation and academy actions, verified coaches and courses",
+          ),
+        },
+        {
+          title: "Feed & create",
+          caption: "Full-screen clips with Teams, Explore and Skills.",
+          shortCaption: "Clips with Teams, Explore, Skills.",
+          image: screen("videos-3", "Full-screen football video feed"),
+        },
+        {
+          title: "Profiles",
+          caption: "One structure; each role leads with what matters.",
+          shortCaption: "Each role leads with what matters.",
+          image: screen(
+            "young-player-profile-videos-3",
+            "Player profile with stats, Upgrade to Pro and videos",
+          ),
+        },
+        {
+          title: "Messages",
+          caption: "Feedback from a coach is one message away.",
+          shortCaption: "A coach is one message away.",
+          image: screen("messages", "Chat in which a coach gives a player feedback on a video"),
+        },
+        {
+          title: "Promote a video",
+          caption: "Reach fans, coaches, academies or clubs by city.",
+          shortCaption: "Reach the right audience by city.",
+          image: screen(
+            "promote-video",
+            "Promote Video screen with target audience, city and duration",
+          ),
         },
       ],
     },

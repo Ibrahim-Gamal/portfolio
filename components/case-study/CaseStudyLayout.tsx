@@ -6,6 +6,7 @@ import { CaseStudyProblem } from "@/components/case-study/CaseStudyProblem";
 import { CaseStudyProcess } from "@/components/case-study/CaseStudyProcess";
 import { CatCompanion } from "@/components/CatCompanion";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CaseStudyScreens } from "@/components/case-study/CaseStudyScreens";
 import { CaseStudyVisual } from "@/components/case-study/CaseStudyVisual";
 import type { CaseStudy } from "@/lib/case-studies";
 
@@ -30,6 +31,7 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
         <CaseStudyDecisions study={study} />
         <CaseStudyProcess study={study} />
         <CaseStudyVisual study={study} />
+        <CaseStudyScreens study={study} />
       </main>
 
       {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}

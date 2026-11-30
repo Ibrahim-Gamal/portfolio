@@ -40,8 +40,12 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   Lexend is loaded with `next/font/google` for the "Aa" sample only. "90+4" is drawn in Bricolage, as in
   Figma (Proxima Nova is paid). White text on the blue swatch is ~4.1:1. Matches Figma within 2px.
 
+- **Section 7, Key screens** (`CaseStudyScreens.tsx`): six phones (560×1245 WebP) with captions,
+  2 columns on mobile, 3 from tablet up. Mobile uses Figma's shorter captions (`shortCaption`).
+  Within 1px of Figma on both sizes.
+
 ### Next
-- Section 7: Key screens. Then Key screens,
+- Section 8: All screens wall. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
