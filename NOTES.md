@@ -60,14 +60,17 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
 - **Section 10, What landed** (`CaseStudyLanded.tsx`): one big statement, one Reveal. Same line breaks as
   Figma, within 2px. The facts in it (shipped on iOS in 2025, 61 screens) come from Figma.
 
+- **Section 11, Next project** (`CaseStudyNext.tsx`): reuses `ProjectCard`, with text beside it on
+  desktop. The side "View project" link is mouse-only (hidden from keyboard and screen readers; the card
+  is the real link). Matches Figma exactly (602 / 468).
+- Card years confirmed by Ibrahim: Nagwa 2026, Remontada 2025 (`lib/projects.ts`).
+
 ### Next
-- Section 11: Next project. Then Key screens,
-  All screens wall, Reflection, What landed, Next project, Contact.
+- Section 12: Contact + footer (the shared `Contact` component, unchanged).
 
 ### Notes for Ibrahim
 - The motion doc says the text-link underline is 1.5px; the site uses 1px (your earlier call). Kept 1px.
 - Figma lists "With: Dubisign · 2025": so Dubisign is real (open question from the logos is answered).
-- Figma's Next project shows "Nagwa · Design system · 2026"; the Home card says 2025. Which year?
 - Contrast (from Figma, kept as designed for now): white 12.5px text on #3478F5 is ~4.1:1 and the
   chips on white/18 are lower (AA needs 4.5:1); the accent "01" on the tint is ~3.6:1. A darker accent
   (around #2563d9) would pass.

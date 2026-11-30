@@ -83,6 +83,8 @@ export type CaseStudy = {
   wall: { statement: string; columns: string[][] };
   reflection: { hard: ReflectionColumn; differently: ReflectionColumn };
   landed: string; // the outcome, in one statement
+  // The card at the end of the page (slug from lib/projects.ts)
+  next: { slug: string; client: string };
 };
 
 const R = "/images/work/remontada/";
@@ -383,6 +385,7 @@ export const caseStudies: CaseStudy[] = [
     },
     landed:
       "Shipped on iOS in 2025: a focused, bilingual app with 61 screens built around one young player’s journey.",
+    next: { slug: "nagwa-design-system", client: "Nagwa" },
     reflection: {
       hard: {
         statement: "Three things made this project hard.",
