@@ -11,9 +11,20 @@ export type CaseImage = {
   alt: string;
 };
 
+// The visual on the right of a decision card
+export type DecisionVisual =
+  | {
+      kind: "roles";
+      core: { label: string; title: string; chips: string[] };
+      roles: { label: string; title: string; text: string }[];
+    }
+  | { kind: "phone"; image: CaseImage }
+  | { kind: "phones"; items: { label: string; image: CaseImage }[] };
+
 export type CaseStudy = {
   slug: string;
-  accent: string; // per-project accent (tag dot, etc.)
+  accent: string; // per-project accent (tag dot, numbers, core card)
+  tint: string; // light accent background (every other decision card)
   hero: {
     tag: string;
     title: string;
@@ -29,6 +40,10 @@ export type CaseStudy = {
     points: string[];
     before: CaseImage & { caption: string };
   };
+  decisions: {
+    statement: string;
+    items: { title: string; body: string; visual: DecisionVisual }[];
+  };
 };
 
 const R = "/images/work/remontada/";
@@ -37,6 +52,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "remontada",
     accent: "#3478f5",
+    tint: "#eaf1fe",
     hero: {
       tag: "Remontada FC · Mobile app",
       title: "The comeback starts with the next generation.",
@@ -87,6 +103,111 @@ export const caseStudies: CaseStudy[] = [
         alt: "The previous Remontada design: a row of old screens, with the old video feed on a phone in the middle",
         caption: "Before · the previous design",
       },
+    },
+    decisions: {
+      statement: "Five decisions that refocused the app.",
+      items: [
+        {
+          title: "Serve one audience first: young players.",
+          body: "Instead of serving everyone a little, the app is built around young players and their growth. Coaches, academies and clubs stay, but only in ways that help players move forward.",
+          visual: {
+            kind: "roles",
+            core: {
+              label: "Core audience",
+              title: "Young player",
+              chips: [
+                "Skill videos",
+                "Courses from coaches",
+                "Join academies",
+                "Evaluations",
+                "Progress insights",
+              ],
+            },
+            roles: [
+              { label: "Supporting role", title: "Coach", text: "Evaluates players, runs courses" },
+              { label: "Supporting role", title: "Academy", text: "Manages players, evaluations" },
+              { label: "Supporting role", title: "Club", text: "Highlights, competitions" },
+              { label: "Supporting role", title: "Fan", text: "Follows and shares talent" },
+            ],
+          },
+        },
+        {
+          title: "A home screen built around the player’s next step.",
+          body: "Upload a video, request an evaluation, join an academy: the actions that move a young player forward sit one thumb away.",
+          visual: {
+            kind: "phone",
+            image: {
+              src: R + "remontada-young-player-homepage-2.webp",
+              width: 520,
+              height: 1156,
+              alt: "Remontada home screen with Upload video, Request evaluation and Join academy at the top",
+            },
+          },
+        },
+        {
+          title: "A vertical video feed made for football clips.",
+          body: "Teams, Explore and Skills tabs, so talent gets discovered instead of buried in a general feed.",
+          visual: {
+            kind: "phone",
+            // Same image as the Figma layer "remontada-videos-2" (identical file)
+            image: {
+              src: R + "remontada-videos.webp",
+              width: 520,
+              height: 1156,
+              alt: "Remontada full-screen video feed with Teams, Explore and Skills tabs",
+            },
+          },
+        },
+        {
+          title: "One profile structure for every role.",
+          body: "Player, coach and club profiles share the same layout, but each leads with what matters for that role: stats for players, ratings for coaches, competitions for clubs.",
+          visual: {
+            kind: "phones",
+            items: [
+              {
+                label: "Player",
+                image: {
+                  src: R + "remontada-young-player-profile-videos-2.webp",
+                  width: 272,
+                  height: 605,
+                  alt: "Player profile with followers, stats and videos",
+                },
+              },
+              {
+                label: "Coach",
+                image: {
+                  src: R + "remontada-coach-profile.webp",
+                  width: 272,
+                  height: 605,
+                  alt: "Coach profile with ratings",
+                },
+              },
+              {
+                label: "Club",
+                image: {
+                  src: R + "remontada-club.webp",
+                  width: 272,
+                  height: 605,
+                  alt: "Club profile with competitions",
+                },
+              },
+            ],
+          },
+        },
+        {
+          title: "A Pro tier that helps players get seen.",
+          body: "The client wanted a premium tier for every role. I designed it so paying helps a player get seen, with a verified badge and evaluation requests, not just get ahead.",
+          visual: {
+            kind: "phone",
+            image: {
+              src: R + "remontada-upgrade-to-pro.webp",
+              width: 520,
+              height: 1156,
+              alt: "Remontada Upgrade to Pro screen listing the Pro benefits",
+            },
+          },
+        },
+      ],
     },
   },
 ];

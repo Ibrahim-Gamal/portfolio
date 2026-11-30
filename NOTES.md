@@ -27,14 +27,22 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   rows revealed one by one, Before image (2048×862 WebP) in a white card with caption.
   Desktop within 4px of Figma, mobile within 3px.
 
+- **Section 4, Key decisions** (`CaseStudyDecisions.tsx`): five cards, tinted/white alternating (`tint`
+  per project), visuals are data-driven (roles diagram, one phone, three phones in container units).
+  Mobile within 2px of Figma; desktop card 01 is 15px taller (role texts wrap to 2 lines).
+  `remontada-videos-2` in Figma is the same file as `remontada-videos`, so it is reused.
+
 ### Next
-- Section 4: Key decisions. Then / Problem, Process, Visual language, Key screens,
+- Section 5: Process. Then Visual language, Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
 - The motion doc says the text-link underline is 1.5px; the site uses 1px (your earlier call). Kept 1px.
 - Figma lists "With: Dubisign · 2025": so Dubisign is real (open question from the logos is answered).
 - Figma's Next project shows "Nagwa · Design system · 2026"; the Home card says 2025. Which year?
+- Contrast (from Figma, kept as designed for now): white 12.5px text on #3478F5 is ~4.1:1 and the
+  chips on white/18 are lower (AA needs 4.5:1); the accent "01" on the tint is ~3.6:1. A darker accent
+  (around #2563d9) would pass.
 
 ---
 
