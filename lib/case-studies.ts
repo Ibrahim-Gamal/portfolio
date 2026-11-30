@@ -44,6 +44,13 @@ export type CaseStudy = {
     statement: string;
     items: { title: string; body: string; visual: DecisionVisual }[];
   };
+  process: {
+    statement: string;
+    phases: { title: string; body: string }[];
+    // Screenshots of the original working documents
+    slides: CaseImage[];
+    slidesNote: string;
+  };
 };
 
 const R = "/images/work/remontada/";
@@ -208,6 +215,39 @@ export const caseStudies: CaseStudy[] = [
           },
         },
       ],
+    },
+    process: {
+      statement: "Four phases, from understanding the app to rebuilding it.",
+      phases: [
+        {
+          title: "Understand the current state",
+          body: "Audited every screen, flow and feature. Mapped each user type’s goals and pain points. Gathered insights from stakeholders.",
+        },
+        {
+          title: "Define the core direction",
+          body: "Chose the primary audience, young players, and what the app helps them achieve: training, exposure and development.",
+        },
+        {
+          title: "Prioritize features",
+          body: "Matched features to each user type and ranked them by value and effort.",
+        },
+        {
+          title: "Rebuild the experience",
+          body: "Redesigned the flows and the UI around each main user type.",
+        },
+      ],
+      slides: [
+        "Strategy slide: the problem statement",
+        "Strategy slide: understanding the current state and defining the core direction",
+        "Strategy slide: prioritizing features and rebuilding the app experience",
+        "Strategy slide: recommended features for young players",
+      ].map((alt, i) => ({
+        src: `${R}remontada-strategy-slide-${i + 1}.webp`,
+        width: 536,
+        height: 311,
+        alt,
+      })),
+      slidesNote: "From the original working documents, 2025.",
     },
   },
 ];

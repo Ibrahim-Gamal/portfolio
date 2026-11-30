@@ -32,8 +32,11 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   Mobile within 2px of Figma; desktop card 01 is 15px taller (role texts wrap to 2 lines).
   `remontada-videos-2` in Figma is the same file as `remontada-videos`, so it is reused.
 
+- **Section 5, Process** (`CaseStudyProcess.tsx`): four phase cards (1 column mobile, 2 tablet, 4 desktop)
+  and the four strategy slides (536×311 WebP; 2×2 on mobile). Matches Figma within 1px on both sizes.
+
 ### Next
-- Section 5: Process. Then Visual language, Key screens,
+- Section 6: Visual language. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
