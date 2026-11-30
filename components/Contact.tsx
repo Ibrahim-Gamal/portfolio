@@ -13,6 +13,9 @@ import { emailAddress, links } from "@/lib/links";
 //
 // .on-night switches the keyboard focus ring to light sky blue so it stays
 // visible on the dark background (globals.css).
+//
+// Also used on case study pages, which pass base="/" so the Navigate links
+// point back to the Home sections (like SiteHeader).
 
 // Stars from Figma: [left, top, size] in px of each frame. Positions become
 // % so they spread the same way at any size. White, ~80%.
@@ -70,7 +73,7 @@ function ColumnLabel({ children }: { children: string }) {
   );
 }
 
-export function Contact() {
+export function Contact({ base = "" }: { base?: string }) {
   return (
     <footer
       id="contact"
@@ -146,7 +149,7 @@ export function Contact() {
               {navigate.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={base + item.href}
                   className="hover-underline w-fit text-base leading-[21px] font-medium text-white md:leading-normal"
                 >
                   {item.label}

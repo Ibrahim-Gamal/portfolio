@@ -7,6 +7,7 @@ import { CaseStudyNext } from "@/components/case-study/CaseStudyNext";
 import { CaseStudyProblem } from "@/components/case-study/CaseStudyProblem";
 import { CaseStudyProcess } from "@/components/case-study/CaseStudyProcess";
 import { CatCompanion } from "@/components/CatCompanion";
+import { Contact } from "@/components/Contact";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CaseStudyReflection } from "@/components/case-study/CaseStudyReflection";
 import { CaseStudyScreens } from "@/components/case-study/CaseStudyScreens";
@@ -18,7 +19,7 @@ import type { CaseStudy } from "@/lib/case-studies";
 // accent). The project's accent is set once here as --cs-accent, so every
 // section can use it (bg-(--cs-accent), text-(--cs-accent), ...).
 //
-// Built one section at a time; the next sections go below the hero.
+// Sections are in the same order as the Figma case study page.
 export function CaseStudyLayout({ study }: { study: CaseStudy }) {
   return (
     <div
@@ -42,7 +43,10 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
         <CaseStudyNext study={study} />
       </main>
 
-      {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}
+      {/* Same night sky footer as Home */}
+      <Contact base="/" />
+
+      {/* Same peeking cat as Home (uses #site-header and #contact) */}
       <CatCompanion />
     </div>
   );

@@ -65,8 +65,15 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   is the real link). Matches Figma exactly (602 / 468).
 - Card years confirmed by Ibrahim: Nagwa 2026, Remontada 2025 (`lib/projects.ts`).
 
+- **Section 12, Contact + footer:** the shared `Contact`, now with `base="/"` so Navigate links go to the
+  Home sections. The peeking cat hides there. **The Remontada page is complete.** Full height 12863px vs
+  Figma 12862 (desktop); mobile sections within 3px. `npm run build` passes.
+
 ### Next
-- Section 12: Contact + footer (the shared `Contact` component, unchanged).
+- Ibrahim reviews the whole Remontada page (real phone and tablet too; tablet widths were not checked).
+- Reduced motion has only been checked in the CSS rules, not with the setting turned on.
+- Push to GitHub when Ibrahim asks (the case study commits are local only).
+- Later: Nagwa case study on the same layout (add an entry to `lib/case-studies.ts`).
 
 ### Notes for Ibrahim
 - The motion doc says the text-link underline is 1.5px; the site uses 1px (your earlier call). Kept 1px.
