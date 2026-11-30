@@ -88,6 +88,12 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
   // back to the menu button at the top of the page, which would interrupt
   // a scroll that had already started, so the scroll waits one frame.
   function goTo(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    // A link to another page (like "/#work" from a case study): just close
+    // the menu and let the browser go there.
+    if (!href.startsWith("#")) {
+      closeNow();
+      return;
+    }
     event.preventDefault();
     closeNow();
     requestAnimationFrame(() => {

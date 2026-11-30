@@ -1,0 +1,29 @@
+import type { CSSProperties } from "react";
+import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
+import { CatCompanion } from "@/components/CatCompanion";
+import { SiteHeader } from "@/components/SiteHeader";
+import type { CaseStudy } from "@/lib/case-studies";
+
+// Shared case study page layout (Remontada first, Nagwa later with its own
+// accent). The project's accent is set once here as --cs-accent, so every
+// section can use it (bg-(--cs-accent), text-(--cs-accent), ...).
+//
+// Built one section at a time; the next sections go below the hero.
+export function CaseStudyLayout({ study }: { study: CaseStudy }) {
+  return (
+    <div
+      className="relative"
+      style={{ "--cs-accent": study.accent } as CSSProperties}
+    >
+      {/* Same header as Home; its links point back to the Home sections */}
+      <SiteHeader base="/" />
+
+      <main>
+        <CaseStudyHero study={study} />
+      </main>
+
+      {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}
+      <CatCompanion />
+    </div>
+  );
+}

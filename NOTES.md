@@ -4,6 +4,32 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-12-01: Remontada case study, section by section
+
+Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop 94:23, mobile 104:607.
+
+### Done
+- CLAUDE.md fixed: motion is plain CSS + IntersectionObserver (no motion library), logos full colour,
+  project card arrow white.
+- Shared layout: `components/case-study/CaseStudyLayout.tsx` (sets `--cs-accent` per project),
+  content in `lib/case-studies.ts`. `/work/[slug]` shows the layout when a case study exists, else the
+  placeholder (Nagwa still uses the placeholder).
+- **Section 1, Hero** (`CaseStudyHero.tsx`): back link (ArrowLeft nudges 2px left), accent dot tag, h1,
+  intro, three static phones cropped by the section. Matches Figma within 3px (desktop and 390px).
+- `SiteHeader` takes `base="/"` so its links go to `/#work` etc.; `MobileMenu` lets such links navigate.
+- Images: Figma fills are exactly 2x the desktop layer. Saved as WebP in `public/images/work/remontada/`.
+
+### Next
+- Section 2: Meta row. Then Context / Problem, Key decisions, Process, Visual language, Key screens,
+  All screens wall, Reflection, What landed, Next project, Contact.
+
+### Notes for Ibrahim
+- The motion doc says the text-link underline is 1.5px; the site uses 1px (your earlier call). Kept 1px.
+- Figma lists "With: Dubisign · 2025": so Dubisign is real (open question from the logos is answered).
+- Figma's Next project shows "Nagwa · Design system · 2026"; the Home card says 2025. Which year?
+
+---
+
 ## 2026-11-30: Peeking cat companion
 
 - `components/CatCompanion.tsx` (Home only): once the header (`#site-header`) has scrolled off screen the cat peeks in from the

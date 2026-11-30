@@ -6,13 +6,19 @@ import { Signature } from "@/components/Signature";
 // Sits on top of the hero sky, so it's positioned absolutely over it
 // instead of taking its own space.
 
-const navLinks = [
+const sections = [
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
 ];
 
-export function SiteHeader() {
+// base: "" on Home (in-page links like #work), "/" on other pages, so the
+// links go back to the Home sections (/#work).
+export function SiteHeader({ base = "" }: { base?: string }) {
+  const navLinks = sections.map((link) => ({
+    ...link,
+    href: base + link.href,
+  }));
   // Row starts 36px from the top on mobile, 28px on desktop (both Figma).
   // That leaves room above the pill, so the cat never gets cut off.
   return (
