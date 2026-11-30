@@ -74,6 +74,8 @@ export type CaseStudy = {
       image: CaseImage;
     }[];
   };
+  // Decorative wall of screens: image paths, one list per column
+  wall: { statement: string; columns: string[][] };
 };
 
 const R = "/images/work/remontada/";
@@ -357,6 +359,20 @@ export const caseStudies: CaseStudy[] = [
           ),
         },
       ],
+    },
+    wall: {
+      statement: "The whole app, at a glance.",
+      // Eight columns of three, left to right, as in Figma
+      columns: [
+        ["young-player-homepage-4", "menu", "choose-skill"],
+        ["coach-profile-3-dots", "young-player-profile-likes", "manage-video-comments-turned-on"],
+        ["gallery", "edit-video", "notifications"],
+        ["coach-profile-2", "upgrade-to-pro-2", "language-2"],
+        ["messages-2", "choose-video-type", "video-trimmer"],
+        ["young-player-profile-videos-4", "videos-4", "change-language"],
+        ["promote-video-2", "messages-list", "comments"],
+        ["search", "log-in-mobile", "club-2"],
+      ].map((column) => column.map((name) => `${R}remontada-${name}.webp`)),
     },
   },
 ];

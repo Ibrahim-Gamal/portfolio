@@ -48,6 +48,28 @@
      half its width lines the second copy up exactly where the first began,
      and the loop restarts without a visible jump. Gives `animate-marquee`. */
   --animate-marquee: marquee 40s linear infinite;
+  /* Case study screen wall: columns drift up and down, very slowly. Each
+     column holds its screens twice, so moving by half loops seamlessly. */
+  --animate-drift-up: drift-up 60s linear infinite;
+  --animate-drift-down: drift-down 60s linear infinite;
+}
+
+@keyframes drift-up {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -50%;
+  }
+}
+
+@keyframes drift-down {
+  from {
+    translate: 0 -50%;
+  }
+  to {
+    translate: 0 0;
+  }
 }
 
 @keyframes marquee {

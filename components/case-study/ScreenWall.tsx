@@ -1,0 +1,91 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+// The drifting wall of app screens (docs/case-study-motion.md, section 8).
+// The movement itself is plain CSS. This small script only does two cheap
+// things: load the images shortly before the wall appears (screens that
+// start outside the wall would otherwise pop in late), and pause the
+// movement while the wall is off screen.
+//
+// Sizes: 168px columns with 20px gaps on desktop, growing with the window
+// above 1440px so the wall always reaches both edges; 112px and 12px on
+// mobile. The wall is wider than the screen and centred, so the outer
+// columns are cut off, as in Figma.
+export function ScreenWall({ columns }: { columns: string[][] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const wall = ref.current;
+    if (!wall) return;
+
+    const loader = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        loader.disconnect();
+      },
+      { rootMargin: "600px" },
+    );
+    const player = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
+    loader.observe(wall);
+    player.observe(wall);
+
+    return () => {
+      loader.disconnect();
+      player.disconnect();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-paused={!visible}
+      className="group flex h-[620px] justify-center gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_140px,black_calc(100%-140px),transparent)] md:h-[980px] md:gap-[max(20px,1.39vw)] md:[mask-image:linear-gradient(to_bottom,transparent,black_220px,black_calc(100%-220px),transparent)]"
+    >
+      {columns.map((screens, col) => {
+        const odd = col % 2 === 0; // 1st, 3rd, 5th, 7th column
+        return (
+          // Mobile shows the first four columns only
+          <div
+            key={col}
+            className={`w-[112px] shrink-0 md:w-[max(168px,11.67vw)] ${col > 3 ? "hidden md:block" : ""} ${odd ? "-mt-[90px] md:-mt-[120px]" : "-mt-[10px] md:-mt-5"}`}
+          >
+            <div
+              className={`group-hover:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused] ${odd ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down"}`}
+            >
+              {/* The second copy makes the loop seamless; it is hidden
+                  when motion is reduced. Spacing is a margin on each
+                  screen so both halves are exactly the same height. */}
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className={copy === 1 ? "motion-reduce:hidden" : undefined}
+                >
+                  {screens.map((src) => (
+                    <Image
+                      key={src}
+                      src={src}
+                      alt=""
+                      width={336}
+                      height={747}
+                      sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                      loading={near ? "eager" : "lazy"}
+                      className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

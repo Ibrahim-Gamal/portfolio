@@ -44,8 +44,16 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   2 columns on mobile, 3 from tablet up. Mobile uses Figma's shorter captions (`shortCaption`).
   Within 1px of Figma on both sizes.
 
+- **Section 8, All screens wall** (`CaseStudyWall.tsx` + `ScreenWall.tsx`): 24 screens in 8 columns of 3
+  (mobile: first 4 columns). `drift-up` / `drift-down` keyframes in `globals.css`, 60s; pauses on hover
+  and off screen; images load shortly before the wall appears. Reduced motion: static, no duplicates
+  (checked in the CSS rules, not by emulating it). Above 1440px the columns grow to keep both edges
+  filled. Heights match Figma exactly (1198 / 803). Restart the dev server if new animations don't show.
+- Open: on touch screens there is no way to pause the drift (WCAG 2.2.2 asks for one on moving content
+  over 5s, same for the logos marquee). Reduced motion stops it. Add a small pause button?
+
 ### Next
-- Section 8: All screens wall. Then Key screens,
+- Section 9: Reflection. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
