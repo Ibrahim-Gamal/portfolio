@@ -16,7 +16,7 @@ export function SiteHeader() {
   // Row starts 36px from the top on mobile, 28px on desktop (both Figma).
   // That leaves room above the pill, so the cat never gets cut off.
   return (
-    <header className="absolute inset-x-0 top-9 z-10 md:top-7">
+    <header id="site-header" className="absolute inset-x-0 top-9 z-10 md:top-7">
       <div className="relative mx-auto flex max-w-[1120px] items-center justify-between px-5 md:px-10 xl:px-0">
         <Signature />
 

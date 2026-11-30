@@ -2,10 +2,10 @@
 
 // The cat companion (Figma "Cat companion", 19:28; peeking art 5:11).
 //
-// While the hero is on screen the cat sits on the Resume button (see
-// ResumeWithCat; the header scrolls away with the hero). Once the hero is
-// completely gone, the same cat peeks in from the bottom right edge and
-// stays. It tucks away again when you scroll back up to the hero, and when
+// While the header is on screen the cat sits on its Resume button (see
+// ResumeWithCat). As soon as the header has scrolled off the screen, the
+// same cat peeks in from the bottom right edge and stays. It tucks away
+// again when you scroll back up to the header, and when
 // the night-sky Contact section comes up: there it would cover the text, a
 // dark cat barely shows, and another cat already sleeps on the divider.
 //
@@ -34,19 +34,19 @@ function Part({ file, inset }: { file: string; inset: string }) {
 }
 
 export function CatCompanion() {
-  const [pastHero, setPastHero] = useState(false);
+  const [pastHeader, setPastHeader] = useState(false);
   const [atContact, setAtContact] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("hero");
+    const header = document.getElementById("site-header");
     const contact = document.getElementById("contact");
-    if (!hero) return;
+    if (!header) return;
 
     // IntersectionObserver tells us when these enter or leave the screen.
-    const heroObserver = new IntersectionObserver(([entry]) =>
-      setPastHero(!entry.isIntersecting),
+    const headerObserver = new IntersectionObserver(([entry]) =>
+      setPastHeader(!entry.isIntersecting),
     );
-    heroObserver.observe(hero);
+    headerObserver.observe(header);
 
     // The bottom 25% of the screen is ignored, so the cat stays until the
     // night sky is clearly on screen.
@@ -57,12 +57,12 @@ export function CatCompanion() {
     if (contact) contactObserver.observe(contact);
 
     return () => {
-      heroObserver.disconnect();
+      headerObserver.disconnect();
       contactObserver.disconnect();
     };
   }, []);
 
-  const peeking = pastHero && !atContact;
+  const peeking = pastHeader && !atContact;
 
   return (
     <div
@@ -72,7 +72,9 @@ export function CatCompanion() {
       // "invisible" is delayed by the transition, so it slides out first.
       className={`pointer-events-none fixed right-3 bottom-0 z-20 aspect-[84/56.61] w-14 transition-[translate,visibility] duration-500 select-none motion-reduce:transition-none md:right-8 md:w-[84px] ${
         peeking
-          ? "visible translate-y-0 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+          // ease-out: it rises straight into its place, with no overshoot
+          // (a bounce would lift it off the edge and show a gap under it)
+          ? "visible translate-y-0 ease-out"
           : "invisible translate-y-[110%] ease-in"
       }`}
     >
