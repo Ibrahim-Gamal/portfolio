@@ -4,6 +4,28 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-30: Mobile matched to Figma "Home — Mobile" (52:12), real logos
+
+### Done
+- Marquee uses the **real logos** (Figma 13:2 desktop, 52:13 mobile) in `public/images/logos/`; mobile is the
+  same art scaled to 0.72. Full colour as in Figma (CLAUDE.md still says muted grey, colour on hover: update it).
+- Mobile cards (caption + arrow, 22px radius, frame scales with card), Selected work, About (top line),
+  Experience (years top right), Know more (one column) and Contact spacing now follow the Figma frame.
+- Section heights at 390px (site / Figma): hero 735/738, logos 151/151, work 998/997, about 495/500,
+  experience 693/694, know more 422/422, contact 882/883. Desktop: logos 207, work 796, about 449,
+  experience 807 (809), know more 296, contact 640 (643). No sideways scroll.
+- Menu button stays 37px (Figma 39) by Ibrahim's earlier request.
+- Mobile menu and the other items under "Next" in older entries are unaffected.
+
+### Open questions
+- Confirm all logos are places Ibrahim really designed for. They differ from the experience list
+  (Orange Digital Center and Dubisign are gone from the design).
+- "Gold S" is only the Figma layer name: the company's real name is needed for its alt text.
+- Check the alt names: NovaStax, Nagwa, Ministry of Culture, Ministry of Human Resources and Social
+  Development (layer "HRSD"), Accor, Al-Eyada, Ideoz, Modern Skills, Legacy Properties, ROIA.
+
+---
+
 ## 2026-11-29: Step 5, review changes on the full page
 
 ### Done

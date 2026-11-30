@@ -66,7 +66,7 @@ const elsewhere = [
 
 function ColumnLabel({ children }: { children: string }) {
   return (
-    <p className="text-sm leading-normal text-night-muted">{children}</p>
+    <p className="text-sm leading-[18px] text-night-muted md:leading-normal">{children}</p>
   );
 }
 
@@ -147,7 +147,7 @@ export function Contact() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="hover-underline w-fit text-base leading-normal font-medium text-white"
+                  className="hover-underline w-fit text-base leading-[21px] font-medium text-white md:leading-normal"
                 >
                   {item.label}
                 </a>
@@ -162,7 +162,7 @@ export function Contact() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover-underline flex w-fit items-center gap-1 text-base leading-normal font-medium text-white"
+                  className="hover-underline flex w-fit items-center gap-1 text-base leading-[21px] font-medium text-white md:leading-normal"
                 >
                   {item.label}
                   <ArrowUpRight
@@ -178,10 +178,10 @@ export function Contact() {
 
             <div className="flex flex-col gap-3.5">
               <ColumnLabel>Based in</ColumnLabel>
-              <p className="text-base leading-normal font-medium text-white">
+              <p className="text-base leading-[21px] font-medium text-white md:leading-normal">
                 Cairo, Egypt
               </p>
-              <CairoTime className="font-mono text-[13px] leading-normal text-night-text" />
+              <CairoTime className="font-mono text-[13px] leading-[17px] text-night-text md:leading-normal" />
             </div>
           </div>
         </div>
@@ -216,11 +216,11 @@ export function Contact() {
               width={32}
               height={24}
             />
-            <p className="font-mono text-xs leading-normal text-night-muted">
+            <p className="font-mono text-xs leading-4 text-night-muted md:leading-normal">
               © 2026 Ibrahim Gamal
             </p>
           </div>
-          <p className="font-mono text-xs leading-normal text-night-muted">
+          <p className="font-mono text-xs leading-4 text-night-muted md:leading-normal">
             Designed and built by me, mostly at night.
           </p>
         </div>

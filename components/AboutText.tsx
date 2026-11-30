@@ -69,7 +69,7 @@ export function AboutText() {
 
   return (
     <div ref={ref} className="flex flex-col gap-5">
-      <p className="text-[19px] leading-[1.55] text-ink md:text-[22px]">
+      <p className="text-[19px] leading-normal text-ink md:text-[22px] md:leading-[1.55]">
         {first.slice(0, typed)}
         {typing && (
           <span
@@ -80,7 +80,7 @@ export function AboutText() {
         <span className="text-transparent">{first.slice(typed)}</span>
       </p>
       <p
-        className={`text-[17px] leading-[1.6] text-muted transition-opacity duration-700 ease-out md:text-lg ${
+        className={`text-base leading-[1.6] text-muted transition-opacity duration-700 ease-out md:text-lg ${
           done ? "opacity-100" : "opacity-0"
         }`}
       >

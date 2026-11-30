@@ -1,27 +1,187 @@
-// Logos marquee (Figma node 13:2): "Places I've designed for" and one slow,
-// endless row of company names. Pure CSS, no JavaScript.
+// Logos marquee. Desktop: Figma node 13:2. Mobile: Figma node 52:13.
+// "Places I've designed for" and one slow, endless row of logos. Pure CSS.
 //
 // - The list is rendered twice inside one track; the track slides left by
 //   half its width (one copy) every 40s, then repeats. Screen readers only
 //   get the first copy; the second is aria-hidden.
-// - Hover pauses the row; each name goes from muted grey to full ink.
-// - Edges fade out with a CSS mask, so the fade works on any background.
-// - prefers-reduced-motion: no movement. The duplicate is hidden and the
-//   names wrap, centred.
+// - Hover pauses the row. Logos are in full colour, as in Figma.
+// - Edges fade out with a CSS mask.
+// - prefers-reduced-motion: no movement; the logos wrap, centred.
 //
-// Names are text placeholders, exactly as in Figma. When the real logo files
-// arrive, each item becomes an image (alt = company name). Logos in their
-// real colours replace the grey-to-ink hover.
+// Each logo is drawn at its desktop size and scaled down on mobile (Figma's
+// mobile logos are exactly 0.72 of desktop), via the --s variable. Some
+// logos are two files, or a crop of a bigger image, placed as in Figma.
 
-const companies = [
-  "Nagwa",
-  "Orange Digital Center",
-  "Coduture",
-  "Senior Code",
-  "FoxForces",
-  "Graviton Ventures",
-  "Sequel Solutions",
-  "Dubisign",
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+const FILES = "/images/logos/";
+
+// An SVG that fills its slot (the slot carries Figma's size and position).
+function Svg({ file }: { file: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise
+    <img src={FILES + file} alt="" className="block size-full max-w-none" />
+  );
+}
+
+function Png({
+  file,
+  width,
+  height,
+  className = "size-full object-cover",
+}: {
+  file: string;
+  width: number;
+  height: number;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={FILES + file}
+      alt=""
+      width={width}
+      height={height}
+      loading="eager"
+      className={`absolute max-w-none ${className}`}
+    />
+  );
+}
+
+type Logo = { name: string; width: number; height?: number; art: ReactNode };
+
+const logos: Logo[] = [
+  {
+    name: "NovaStax",
+    width: 146,
+    art: (
+      <div className="absolute top-[17px] left-0 flex items-center gap-[9.4px]">
+        <div className="h-[30.18px] w-[31.12px]">
+          <Svg file="novastax-mark.svg" />
+        </div>
+        <div className="h-[19.88px] w-[105.27px]">
+          <Svg file="novastax-name.svg" />
+        </div>
+      </div>
+    ),
+  },
+  {
+    name: "Nagwa",
+    width: 112,
+    art: (
+      <div className="absolute top-3 left-0 h-[39.42px] w-[111.62px]">
+        <Svg file="nagwa.svg" />
+      </div>
+    ),
+  },
+  {
+    name: "Ministry of Culture",
+    width: 88,
+    art: (
+      <div className="absolute top-1 left-0 h-[55.56px] w-[87.84px]">
+        <Png file="ministry-of-culture.png" width={176} height={111} />
+      </div>
+    ),
+  },
+  {
+    name: "Ministry of Human Resources and Social Development",
+    width: 178,
+    art: (
+      <div className="absolute top-[7px] left-0 h-[49.16px] w-[177.14px]">
+        <Png file="hrsd.png" width={356} height={99} />
+      </div>
+    ),
+  },
+  {
+    name: "Accor",
+    width: 92,
+    height: 79,
+    art: (
+      <div className="absolute top-0 left-0 h-[78.3px] w-[91.48px]">
+        <Png file="accor.png" width={184} height={157} />
+      </div>
+    ),
+  },
+  {
+    name: "Al-Eyada",
+    width: 215,
+    art: (
+      <>
+        <div className="absolute inset-[38.76%_30.94%_38.48%_0]">
+          <Svg file="al-eyada-1.svg" />
+        </div>
+        <div className="absolute inset-[26.56%_-13.9%_26.27%_71.72%]">
+          <Svg file="al-eyada-2.svg" />
+        </div>
+      </>
+    ),
+  },
+  {
+    name: "Ideoz",
+    width: 107,
+    art: (
+      <div className="absolute top-[10px] left-0 h-[43.69px] w-[106.98px]">
+        <Png
+          file="ideoz.png"
+          width={214}
+          height={56}
+          className="size-full object-contain"
+        />
+      </div>
+    ),
+  },
+  {
+    name: "Modern Skills",
+    width: 130,
+    art: (
+      <div className="absolute top-3 left-0 h-[39.68px] w-[129.53px]">
+        <Png file="modern-skills.png" width={260} height={80} />
+      </div>
+    ),
+  },
+  {
+    name: "Legacy Properties",
+    width: 135,
+    art: (
+      <>
+        <div className="absolute top-4 left-0 h-[22.67px] w-[134.36px] overflow-hidden">
+          <Png
+            file="legacy.png"
+            width={600}
+            height={600}
+            className="top-[-555.41%] left-[-57.2%] h-[1274.52%] w-[215.16%]"
+          />
+        </div>
+        <div className="absolute top-[42.03px] left-[31.07px] h-[6.72px] w-[72.22px] overflow-hidden">
+          <Png
+            file="legacy.png"
+            width={600}
+            height={600}
+            className="top-[-1606.06%] left-[-96.63%] h-[3031.82%] w-[293.4%]"
+          />
+        </div>
+      </>
+    ),
+  },
+  {
+    name: "ROIA",
+    width: 125,
+    art: (
+      <div className="absolute top-[14px] left-0 h-[35.24px] w-[124.87px]">
+        <Svg file="roia.svg" />
+      </div>
+    ),
+  },
+  {
+    // The Figma layer is only called "Gold S": real name still needed.
+    name: "Gold S logo",
+    width: 46,
+    art: (
+      <div className="absolute top-0.5 left-0 size-[59.67px]">
+        <Png file="gold-s.png" width={120} height={120} />
+      </div>
+    ),
+  },
 ];
 
 function LogoList({ duplicate = false }: { duplicate?: boolean }) {
@@ -32,14 +192,29 @@ function LogoList({ duplicate = false }: { duplicate?: boolean }) {
         duplicate ? "motion-reduce:hidden" : ""
       }`}
     >
-      {companies.map((name) => (
+      {logos.map(({ name, width, height = 64, art }) => (
         <li
           key={name}
           // pr (not gap) so both copies end with the same space and the
-          // 50% slide lines up exactly. 72px desktop (Figma), 48px mobile.
-          className="pr-12 font-display text-xl leading-normal font-semibold md:leading-[31px] tracking-[-0.015em] whitespace-nowrap text-ink/40 transition-colors duration-200 hover:text-ink md:pr-[72px] md:text-[26px] motion-reduce:px-6 md:motion-reduce:px-9"
+          // 50% slide lines up exactly. 64px desktop, 40px mobile (Figma).
+          className="pr-10 md:pr-16 motion-reduce:px-5"
         >
-          {name}
+          <div
+            role="img"
+            aria-label={name}
+            className="relative overflow-hidden"
+            style={{
+              width: `calc(${width}px * var(--s))`,
+              height: `calc(${height}px * var(--s))`,
+            }}
+          >
+            <div
+              className="absolute top-0 left-0 origin-top-left [scale:var(--s)]"
+              style={{ width, height }}
+            >
+              {art}
+            </div>
+          </div>
         </li>
       ))}
     </ul>
@@ -51,19 +226,18 @@ export function LogosMarquee() {
     <section
       id="logos"
       aria-labelledby="logos-title"
-      className="pt-2 pb-14 md:pb-[72px]"
+      className="pt-2 pb-12 md:pb-[72px]"
     >
       <h2
         id="logos-title"
-        className="text-center text-sm leading-normal text-muted md:text-[15px] md:leading-5"
+        className="text-center text-sm leading-[18px] text-muted md:text-[15px] md:leading-5"
       >
         Places I’ve designed for
       </h2>
 
-      {/* Viewport: clips the track and fades both edges (48px mobile,
-          200px desktop as in Figma). "group" lets hover anywhere on the
-          row pause the track. */}
-      <div className="group mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_48px,black_calc(100%-48px),transparent)] md:mt-7 md:[mask-image:linear-gradient(to_right,transparent,black_200px,black_calc(100%-200px),transparent)] motion-reduce:[mask-image:none]">
+      {/* Viewport: clips the track and fades both edges (56px mobile,
+          200px desktop, as in Figma). Hovering the row pauses the track. */}
+      <div className="group mt-5 overflow-hidden [--s:0.72] [mask-image:linear-gradient(to_right,transparent,black_56px,black_calc(100%-56px),transparent)] md:mt-7 md:[--s:1] md:[mask-image:linear-gradient(to_right,transparent,black_200px,black_calc(100%-200px),transparent)] motion-reduce:[mask-image:none]">
         <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center">
           <LogoList />
           <LogoList duplicate />

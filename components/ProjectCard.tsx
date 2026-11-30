@@ -19,13 +19,13 @@ function BrowserMockup({ project }: { project: Project }) {
   return (
     <div
       // left 32, top 71, 488 × 380 of the 552 × 440 card
-      className="absolute top-[16.14%] left-[5.8%] h-[86.36%] w-[88.4%] overflow-hidden rounded-frame border-[6px] border-ink bg-surface shadow-[0_18px_44px_0_rgb(13_38_89/0.16)]"
+      className="absolute top-[16.14%] left-[5.8%] h-[86.36%] w-[88.4%] overflow-hidden rounded-[2.54cqw] border-[1.087cqw] border-ink bg-surface shadow-[0_18px_44px_0_rgb(13_38_89/0.16)]"
     >
       {/* Window dots (close / minimise / zoom) */}
-      <div aria-hidden="true" className="flex h-[25px] items-center gap-[5px] pl-4">
-        <span className="size-[9px] rounded-full bg-[#ff5f57]" />
-        <span className="size-[9px] rounded-full bg-[#febc2e]" />
-        <span className="size-[9px] rounded-full bg-[#28c840]" />
+      <div aria-hidden="true" className="flex h-[4.53cqw] items-center gap-[0.9cqw] pl-[2.9cqw]">
+        <span className="size-[1.63cqw] rounded-full bg-[#ff5f57]" />
+        <span className="size-[1.63cqw] rounded-full bg-[#febc2e]" />
+        <span className="size-[1.63cqw] rounded-full bg-[#28c840]" />
       </div>
       {/* Tall screenshot, showing its top part */}
       <Image
@@ -44,7 +44,7 @@ function PhoneMockup({ project }: { project: Project }) {
   return (
     <div
       // left 158, top 67, 236 × 500 of the 552 × 440 card (runs off the bottom)
-      className="absolute top-[15.23%] left-[28.62%] aspect-[236/500] w-[42.75%] rounded-[clamp(28px,7.6cqw,42px)] bg-ink p-[1.45cqw] shadow-[0_20px_48px_0_rgb(13_38_89/0.22)]"
+      className="absolute top-[15.23%] left-[28.62%] aspect-[236/500] w-[42.75%] rounded-[min(7.6cqw,42px)] bg-ink p-[1.45cqw] shadow-[0_20px_48px_0_rgb(13_38_89/0.22)]"
     >
       <Image
         src={project.screen.src}
@@ -52,7 +52,7 @@ function PhoneMockup({ project }: { project: Project }) {
         width={project.screen.width}
         height={project.screen.height}
         sizes="(min-width: 768px) 220px, 40vw"
-        className="size-full rounded-[clamp(22px,6.2cqw,34px)] object-cover object-top"
+        className="size-full rounded-[min(6.16cqw,34px)] object-cover object-top"
       />
       {/* Dynamic island */}
       <span
@@ -67,11 +67,11 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group/card block rounded-card focus-visible:outline-offset-4"
+      className="group/card block rounded-[22px] md:rounded-card focus-visible:outline-offset-4"
     >
       {/* @container: lets the phone's radii scale with the card (cqw) */}
       <div
-        className="@container relative aspect-[552/440] overflow-hidden rounded-card transition-[translate,box-shadow] duration-300 ease-out md:group-hover/card:-translate-y-1 md:group-hover/card:shadow-[0_16px_40px_-16px_rgb(13_38_89/0.25)] md:group-focus-visible/card:-translate-y-1 motion-reduce:transition-none motion-reduce:md:group-hover/card:translate-y-0 motion-reduce:md:group-focus-visible/card:translate-y-0"
+        className="@container relative aspect-[552/440] overflow-hidden rounded-[22px] md:rounded-card transition-[translate,box-shadow] duration-300 ease-out md:group-hover/card:-translate-y-1 md:group-hover/card:shadow-[0_16px_40px_-16px_rgb(13_38_89/0.25)] md:group-focus-visible/card:-translate-y-1 motion-reduce:transition-none motion-reduce:md:group-hover/card:translate-y-0 motion-reduce:md:group-focus-visible/card:translate-y-0"
         style={{ backgroundColor: project.coverBg }}
       >
         {/* Mockup: scales up a touch on hover / focus */}
@@ -104,14 +104,23 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Small screens: caption under the card */}
-      <div className="mt-4 md:hidden">
-        <p className="font-mono text-[13px] leading-normal text-muted">
+      {/* Small screens: caption under the card (Figma 52:42) */}
+      <div className="mt-3.5 flex flex-col gap-1.5 px-1 md:hidden">
+        <p className="font-mono text-[12.5px] leading-4 text-muted">
           {project.meta}
         </p>
-        <p className="mt-1 font-display text-[22px] leading-[1.15] font-semibold tracking-[-0.01em] text-ink">
-          {project.title}
-        </p>
+        <div className="flex items-start gap-3">
+          <p className="flex-1 font-display text-[21px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink">
+            {project.title}
+          </p>
+          <ArrowUpRight
+            aria-hidden="true"
+            size={20}
+            strokeWidth={1.5}
+            absoluteStrokeWidth
+            className="shrink-0 text-ink"
+          />
+        </div>
       </div>
     </Link>
   );
