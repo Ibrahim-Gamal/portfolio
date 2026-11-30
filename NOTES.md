@@ -6,20 +6,14 @@ How the next session picks up. Newest session on top.
 
 ## GitHub and working on another computer
 
-**Status (2026-11-30): not on GitHub yet.** Git is set up locally (branch `main`, no remote).
-Once the first push succeeds, replace this line with "On GitHub (private)" and the repo address.
-
-### First push (once, on this computer, in PowerShell)
-1. Install GitHub CLI: `winget install --id GitHub.cli -e`, then open a **new** terminal.
-2. Log in: `gh auth login` (GitHub.com, HTTPS, "Yes" to authenticate Git, "Login with a web browser").
-3. In the project folder: `gh repo create portfolio --private --source=. --remote=origin --push`
-4. Check: `gh repo view --web` (the page must say "Private").
+**On GitHub (private)** since 2026-11-30: https://github.com/Ibrahim-Gamal/portfolio
+Branch `main`, remote `origin`.
 
 ### Set up the other computer (once)
 1. `winget install --id Git.Git -e`, `winget install --id OpenJS.NodeJS.LTS -e`,
    `winget install --id GitHub.cli -e`, then open a new terminal.
 2. `gh auth login`
-3. `gh repo clone portfolio`, then `cd portfolio`
+3. `gh repo clone Ibrahim-Gamal/portfolio`, then `cd portfolio`
 4. Set your name and email for commits: `git config user.name "..."` and `git config user.email "..."`
 5. `npm install`, then `npm run dev` (http://localhost:3000)
 
