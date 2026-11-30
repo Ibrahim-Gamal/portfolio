@@ -104,16 +104,16 @@ const logos: Logo[] = [
   },
   {
     name: "Al-Eyada",
-    width: 215,
+    width: 97,
     art: (
-      <>
-        <div className="absolute inset-[38.76%_30.94%_38.48%_0]">
+      <div className="absolute top-3 left-0 h-10 w-[96.6px]">
+        <div className="absolute inset-[25.87%_39.37%_25.88%_0]">
           <Svg file="al-eyada-1.svg" />
         </div>
-        <div className="absolute inset-[26.56%_-13.9%_26.27%_71.72%]">
+        <div className="absolute inset-[0_0_0_62.96%]">
           <Svg file="al-eyada-2.svg" />
         </div>
-      </>
+      </div>
     ),
   },
   {
