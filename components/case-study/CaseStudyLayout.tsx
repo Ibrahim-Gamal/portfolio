@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { CaseStudyDecisions } from "@/components/case-study/CaseStudyDecisions";
 import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
+import { CaseStudyLanded } from "@/components/case-study/CaseStudyLanded";
 import { CaseStudyMeta } from "@/components/case-study/CaseStudyMeta";
 import { CaseStudyProblem } from "@/components/case-study/CaseStudyProblem";
 import { CaseStudyProcess } from "@/components/case-study/CaseStudyProcess";
@@ -36,6 +37,7 @@ export function CaseStudyLayout({ study }: { study: CaseStudy }) {
         <CaseStudyScreens study={study} />
         <CaseStudyWall study={study} />
         <CaseStudyReflection study={study} />
+        <CaseStudyLanded study={study} />
       </main>
 
       {/* Same peeking cat as Home (uses #site-header; #contact comes later) */}

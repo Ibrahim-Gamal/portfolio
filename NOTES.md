@@ -57,8 +57,11 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
 - **Section 9, Reflection** (`CaseStudyReflection.tsx`): "What got hard" and "What I'd do differently",
   two columns (stacked on mobile), one Reveal per column. Desktop within 1px of Figma, mobile within 2px.
 
+- **Section 10, What landed** (`CaseStudyLanded.tsx`): one big statement, one Reveal. Same line breaks as
+  Figma, within 2px. The facts in it (shipped on iOS in 2025, 61 screens) come from Figma.
+
 ### Next
-- Section 10: What landed. Then Key screens,
+- Section 11: Next project. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim

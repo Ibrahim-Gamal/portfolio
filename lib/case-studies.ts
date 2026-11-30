@@ -82,6 +82,7 @@ export type CaseStudy = {
   // Decorative wall of screens: image paths, one list per column
   wall: { statement: string; columns: string[][] };
   reflection: { hard: ReflectionColumn; differently: ReflectionColumn };
+  landed: string; // the outcome, in one statement
 };
 
 const R = "/images/work/remontada/";
@@ -380,6 +381,8 @@ export const caseStudies: CaseStudy[] = [
         ["search", "log-in-mobile", "club-2"],
       ].map((column) => column.map((name) => `${R}remontada-${name}.webp`)),
     },
+    landed:
+      "Shipped on iOS in 2025: a focused, bilingual app with 61 screens built around one young player’s journey.",
     reflection: {
       hard: {
         statement: "Three things made this project hard.",
