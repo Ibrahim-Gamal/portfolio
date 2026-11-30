@@ -21,6 +21,11 @@ export type DecisionVisual =
   | { kind: "phone"; image: CaseImage }
   | { kind: "phones"; items: { label: string; image: CaseImage }[] };
 
+export type ReflectionColumn = {
+  statement: string;
+  items: { title: string; body: string }[];
+};
+
 export type CaseStudy = {
   slug: string;
   accent: string; // per-project accent (tag dot, numbers, core card)
@@ -76,6 +81,7 @@ export type CaseStudy = {
   };
   // Decorative wall of screens: image paths, one list per column
   wall: { statement: string; columns: string[][] };
+  reflection: { hard: ReflectionColumn; differently: ReflectionColumn };
 };
 
 const R = "/images/work/remontada/";
@@ -373,6 +379,38 @@ export const caseStudies: CaseStudy[] = [
         ["promote-video-2", "messages-list", "comments"],
         ["search", "log-in-mobile", "club-2"],
       ].map((column) => column.map((name) => `${R}remontada-${name}.webp`)),
+    },
+    reflection: {
+      hard: {
+        statement: "Three things made this project hard.",
+        items: [
+          {
+            title: "Narrowing the audience",
+            body: "Choosing one core user meant other roles would get less attention at first. The case had to be made through the problem statement and the plan, not opinion.",
+          },
+          {
+            title: "One profile for many roles",
+            body: "Players, coaches and clubs need very different things. The challenge was one structure that still feels made for each of them.",
+          },
+          {
+            title: "Six feature lists, one clear app",
+            body: "Fans, players, coaches, academies, clubs and journalists each had their own list. Each feature had to earn its place by helping young players grow.",
+          },
+        ],
+      },
+      differently: {
+        statement: "Two things I’d change next time.",
+        items: [
+          {
+            title: "Test with real young players before handoff",
+            body: "Even five short sessions would have shown whether the home screen’s next steps were the right ones.",
+          },
+          {
+            title: "Agree on success measures up front",
+            body: "Such as videos uploaded or evaluations requested, so the impact could be measured after launch.",
+          },
+        ],
+      },
     },
   },
 ];

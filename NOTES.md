@@ -54,8 +54,11 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   focus-within of the moving area. Hidden with reduced motion (CSS rule checked, not emulated).
   `MarqueeTrack.tsx` is the small client part of the marquee. See `docs/case-study-motion.md`.
 
+- **Section 9, Reflection** (`CaseStudyReflection.tsx`): "What got hard" and "What I'd do differently",
+  two columns (stacked on mobile), one Reveal per column. Desktop within 1px of Figma, mobile within 2px.
+
 ### Next
-- Section 9: Reflection. Then Key screens,
+- Section 10: What landed. Then Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
