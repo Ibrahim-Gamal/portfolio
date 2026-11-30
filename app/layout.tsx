@@ -45,13 +45,39 @@ export const metadata: Metadata = {
     "Portfolio of Ibrahim Gamal, Senior UI/UX Designer and Design Engineer at Nagwa.",
 };
 
+// Refreshing starts at the top of the page. By default the browser jumps back
+// to where you were; on a reload only, this turns that off and drops any
+// "#section" from the address (which would jump there too). Back/forward and
+// normal links keep their usual behaviour, so "back" still returns you to
+// your place. It is an inline script so it runs before the browser scrolls;
+// "auto" is put back once the page has loaded.
+const startAtTopOnReload = `(function () {
+  var nav = performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  history.scrollRestoration = "manual";
+  var hadHash = !!location.hash;
+  if (hadHash) {
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
+  addEventListener("load", function () {
+    setTimeout(function () {
+      // The browser may already have picked up the "#section" to jump to
+      if (hadHash) scrollTo({ top: 0, behavior: "instant" });
+      history.scrollRestoration = "auto";
+    }, 0);
+  });
+})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${bricolage.variable} ${geist.variable} ${geistMono.variable} ${sacramento.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: startAtTopOnReload }} />
+        {children}
+      </body>
     </html>
   );
 }

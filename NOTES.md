@@ -74,6 +74,9 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
   pause it on touch screens (WCAG 2.2.2). The screen wall keeps its button, and now pauses on hovering a
   screen only, not the gaps.
 
+- Refreshing a page now starts at the top (inline script in `app/layout.tsx`, reload only; also drops a
+  `#section` from the address). Back/forward still restore the scroll position.
+
 ### Next
 - Ibrahim reviews the whole Remontada page (real phone and tablet too; tablet widths were not checked).
 - Reduced motion has only been checked in the CSS rules, not with the setting turned on.
