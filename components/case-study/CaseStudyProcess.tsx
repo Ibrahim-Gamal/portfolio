@@ -28,12 +28,12 @@ export function CaseStudyProcess({ study }: { study: CaseStudy }) {
         </Reveal>
 
         {/* Stacked on mobile, 2 columns on tablet, 4 on desktop */}
-        <ol className="grid items-start gap-5 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+        <ol className="grid gap-5 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {phases.map((phase, i) => (
             <li key={phase.title}>
               <Reveal
                 delay={i * 120}
-                className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-surface px-[22px] pt-[22px] pb-6 md:gap-3.5 md:rounded-3xl md:px-7 md:pt-7 md:pb-8"
+                className="flex h-full flex-col gap-2.5 rounded-[20px] border border-line bg-surface px-[22px] pt-[22px] pb-6 md:gap-3.5 md:rounded-3xl md:px-7 md:pt-7 md:pb-8"
               >
                 <p
                   aria-hidden="true"
@@ -67,7 +67,7 @@ export function CaseStudyProcess({ study }: { study: CaseStudy }) {
               </li>
             ))}
           </ul>
-          <p className="font-mono text-[13px] leading-[17px] text-muted">
+          <p className="text-center font-mono text-[13px] leading-[17px] text-muted">
             {slidesNote}
           </p>
         </Reveal>
