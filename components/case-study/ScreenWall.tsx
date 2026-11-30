@@ -8,8 +8,9 @@ import { useAnimationsPaused } from "@/lib/animation-pause";
 // The movement itself is plain CSS. This small script only does two cheap
 // things: load the images shortly before the wall appears (screens that
 // start outside the wall would otherwise pop in late), and pause the
-// movement while the wall is off screen. It also stops on hover, on focus
-// inside the wall, and with the pause button.
+// movement while the wall is off screen. It also stops while the pointer is
+// on a screen (not in the gaps between them), on focus inside the wall, and
+// with the pause button.
 //
 // Sizes: 168px columns with 20px gaps on desktop, growing with the window
 // above 1440px so the wall always reaches both edges; 112px and 12px on
@@ -61,7 +62,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
             className={`w-[112px] shrink-0 md:w-[max(168px,11.67vw)] ${col > 3 ? "hidden md:block" : ""} ${odd ? "-mt-[90px] md:-mt-[120px]" : "-mt-[10px] md:-mt-5"}`}
           >
             <div
-              className={`group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused] ${odd ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down"}`}
+              className={`group-focus-within:[animation-play-state:paused] [@media(hover:hover)]:group-has-[img:hover]:[animation-play-state:paused] group-data-[paused=true]:[animation-play-state:paused] ${odd ? "motion-safe:animate-drift-up" : "motion-safe:animate-drift-down"}`}
             >
               {/* The second copy makes the loop seamless; it is hidden
                   when motion is reduced. Spacing is a margin on each

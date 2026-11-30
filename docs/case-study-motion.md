@@ -33,7 +33,8 @@ and create only one new animation (the screen wall).** Figma: page "Case study Â
    - Each column is a CSS loop: the column's screens are rendered twice and the column slides by half its height, `linear infinite`.
      Odd columns move **up**, even columns move **down**, both very slow (~60s), so it feels like a calm drifting wall.
    - Pure CSS: add `--animate-drift-up` / `--animate-drift-down` + `@keyframes` in `globals.css` next to `marquee`.
-   - Hover over the wall pauses it (`hover:[animation-play-state:paused]` on the columns via a group).
+   - Hovering a **screen** pauses the whole wall; the gaps between screens don't
+     (`group-has-[img:hover]` on the columns, only on devices that can hover).
    - Top and bottom fade with `mask-image` (like the marquee edges), 220px.
    - Decorative: the wall is `aria-hidden="true"`, images `alt=""`; the section heading carries the meaning.
    - Reduced motion: no movement, duplicate copies hidden, static staggered columns (as in Figma).
@@ -55,7 +56,7 @@ Anything that moves on its own for more than 5s needs a way to pause it (WCAG 2.
 - One shared state for the whole site (`lib/animation-pause.ts`): pausing one pauses both. Saved in
   `localStorage` (`animations-paused`), wrapped in `try/catch`.
 - Hidden with reduced motion (nothing moves then).
-- Both also pause on hover and on focus-within of the moving area. The button sits outside that area, so a
+- Both also pause on hover (marquee: the row; wall: a screen) and on focus-within of the moving area. The button sits outside that area, so a
   focused "Play" button doesn't hold the animation still. (Neither area has focusable items today.)
 
 ## Rules
