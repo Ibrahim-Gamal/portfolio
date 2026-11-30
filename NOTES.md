@@ -15,7 +15,7 @@ How the next session picks up. Newest session on top.
   confirm, then update CLAUDE.md.
 - On phones it can pass over content at the right edge while scrolling (clicks go through it).
 - Not built: breathing / tail flick, eyes following the cursor, night state (dotLottie later).
-- HRSD logo re-pull: Figma returned the same image; waiting for a link to the new layer.
+- HRSD logo replaced with the new transparent PNG (Figma 79:22, `logos/hrsd-logo.png`).
 
 ---
 

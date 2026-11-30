@@ -85,10 +85,15 @@ const logos: Logo[] = [
   },
   {
     name: "Ministry of Human Resources and Social Development",
-    width: 178,
+    width: 179,
     art: (
-      <div className="absolute top-[7px] left-0 h-[49.16px] w-[177.14px]">
-        <Png file="hrsd.png" width={356} height={99} />
+      <div className="absolute top-[5px] left-0 h-[54px] w-[178.18px] overflow-hidden">
+        <Png
+          file="hrsd-logo.png"
+          width={448}
+          height={448}
+          className="top-[-161.13%] left-[-12.52%] h-[414.57%] w-[125.64%]"
+        />
       </div>
     ),
   },
