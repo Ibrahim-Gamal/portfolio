@@ -1,0 +1,94 @@
+"use client";
+
+// The cat companion (Figma "Cat companion", 19:28; peeking art 5:11).
+//
+// While the hero is on screen the cat sits on the Resume button (see
+// ResumeWithCat; the header scrolls away with the hero). Once the hero is
+// completely gone, the same cat peeks in from the bottom right edge and
+// stays. It tucks away again when you scroll back up to the hero, and when
+// the night-sky Contact section comes up: there it would cover the text, a
+// dark cat barely shows, and another cat already sleeps on the divider.
+//
+// - Decorative: aria-hidden, and pointer-events-none so it never blocks a
+//   click. No close button.
+// - 84px wide on desktop (Figma), 56px on small screens.
+// - prefers-reduced-motion: it appears and disappears without sliding.
+//
+// Temporary SVG art until the final dotLottie file.
+
+import { useEffect, useState } from "react";
+
+// One piece of the drawing. `inset` is its position inside the 84 × 56.6
+// frame, as in Figma (top right bottom left).
+function Part({ file, inset }: { file: string; inset: string }) {
+  return (
+    <div className="absolute" style={{ inset }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny SVG */}
+      <img
+        src={`/images/cat/${file}.svg`}
+        alt=""
+        className="absolute inset-0 block size-full max-w-none"
+      />
+    </div>
+  );
+}
+
+export function CatCompanion() {
+  const [pastHero, setPastHero] = useState(false);
+  const [atContact, setAtContact] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    const contact = document.getElementById("contact");
+    if (!hero) return;
+
+    // IntersectionObserver tells us when these enter or leave the screen.
+    const heroObserver = new IntersectionObserver(([entry]) =>
+      setPastHero(!entry.isIntersecting),
+    );
+    heroObserver.observe(hero);
+
+    // The bottom 25% of the screen is ignored, so the cat stays until the
+    // night sky is clearly on screen.
+    const contactObserver = new IntersectionObserver(
+      ([entry]) => setAtContact(entry.isIntersecting),
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    if (contact) contactObserver.observe(contact);
+
+    return () => {
+      heroObserver.disconnect();
+      contactObserver.disconnect();
+    };
+  }, []);
+
+  const peeking = pastHero && !atContact;
+
+  return (
+    <div
+      aria-hidden="true"
+      data-cat-companion={peeking ? "peeking" : "hidden"}
+      // translate-y-[110%] puts the whole cat (ears too) below the edge.
+      // "invisible" is delayed by the transition, so it slides out first.
+      className={`pointer-events-none fixed right-3 bottom-0 z-20 aspect-[84/56.61] w-14 transition-[translate,visibility] duration-500 select-none motion-reduce:transition-none md:right-8 md:w-[84px] ${
+        peeking
+          ? "visible translate-y-0 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+          : "invisible translate-y-[110%] ease-in"
+      }`}
+    >
+      {/* Ears (each SVG is a little larger than its box, for the stroke) */}
+      <Part file="peek-ear-left" inset="14.52% 53.18% 37.85% 25.28%" />
+      <Part file="peek-ear-right" inset="14.52% 27.29% 39.53% 51.88%" />
+      <Part file="peek-body" inset="34.38% 18.88% 0 17.71%" />
+      {/* Eyes, pupils, nose */}
+      <Part file="peek-eye" inset="58.44% 56.43% 27.19% 33.85%" />
+      <Part file="peek-eye" inset="58.44% 35.3% 27.19% 54.98%" />
+      <Part file="peek-pupil" inset="60% 58.97% 33.12% 36.38%" />
+      <Part file="peek-pupil" inset="60% 37.83% 33.12% 57.52%" />
+      <Part file="peek-nose" inset="76.56% 48.61% 19.53% 47.16%" />
+      {/* Paws on the screen edge */}
+      <Part file="peek-paw" inset="89.06% 63.41% -4.69% 15.46%" />
+      <Part file="peek-paw" inset="89.06% 16.91% -4.69% 61.96%" />
+    </div>
+  );
+}

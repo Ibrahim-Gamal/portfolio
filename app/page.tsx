@@ -2,6 +2,7 @@
 // Each section is its own component in components/, in the order from
 // CLAUDE.md.
 import { About } from "@/components/About";
+import { CatCompanion } from "@/components/CatCompanion";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
@@ -33,6 +34,9 @@ export default function Home() {
 
       {/* 8. Contact (night sky) + footer */}
       <Contact />
+
+      {/* Peeks in from the bottom right after the hero */}
+      <CatCompanion />
     </div>
   );
 }

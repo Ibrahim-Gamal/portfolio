@@ -4,6 +4,21 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-11-30: Peeking cat companion
+
+- `components/CatCompanion.tsx` (Home only): once the hero is fully off screen the cat peeks in from the
+  bottom right (art: Figma 5:11, SVG pieces in `public/images/cat/`). 84px desktop, 56px below 768px.
+  Slides with a small overshoot; no slide with reduced motion (not testable in the browser pane).
+  `aria-hidden`, `pointer-events: none`, no close button.
+- It tucks away at the hero **and at the night-sky Contact section** (my call: it covered footer text on
+  phones, was hard to see on dark blue, and the divider already has a cat). CLAUDE.md says it "stays":
+  confirm, then update CLAUDE.md.
+- On phones it can pass over content at the right edge while scrolling (clicks go through it).
+- Not built: breathing / tail flick, eyes following the cursor, night state (dotLottie later).
+- HRSD logo re-pull: Figma returned the same image; waiting for a link to the new layer.
+
+---
+
 ## GitHub and working on another computer
 
 **On GitHub (private)** since 2026-11-30: https://github.com/Ibrahim-Gamal/portfolio
