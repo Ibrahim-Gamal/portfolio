@@ -1,0 +1,30 @@
+import { Reveal } from "@/components/Reveal";
+import type { CaseStudy } from "@/lib/case-studies";
+
+// Meta row (Figma 94:485 desktop, 104:650 mobile): role, client, partner,
+// platform, status. A description list (<dl>), since each value has a label.
+// Desktop: one row spread across the width. Mobile: two columns.
+// Motion: one Reveal around the row (docs/case-study-motion.md).
+export function CaseStudyMeta({ study }: { study: CaseStudy }) {
+  return (
+    <section
+      aria-label="Project details"
+      className="border-y border-line px-5 py-9 md:px-10 md:py-14"
+    >
+      <Reveal className="mx-auto max-w-[1120px]">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:justify-between md:gap-6">
+          {study.meta.map(({ label, value }) => (
+            <div key={label} className="flex flex-col gap-1.5 md:gap-2">
+              <dt className="font-mono text-[13px] leading-[17px] text-muted md:text-sm md:leading-[18px]">
+                {label}
+              </dt>
+              <dd className="text-[15px] leading-[1.35] font-medium text-ink md:text-base md:leading-[21px] md:whitespace-nowrap">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </section>
+  );
+}

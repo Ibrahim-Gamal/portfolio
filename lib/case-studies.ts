@@ -21,6 +21,8 @@ export type CaseStudy = {
     // Three phones: left, centre (bigger, in front on mobile), right
     phones: [CaseImage, CaseImage, CaseImage];
   };
+  // Facts row under the hero: label + value
+  meta: { label: string; value: string }[];
 };
 
 const R = "/images/work/remontada/";
@@ -55,6 +57,13 @@ export const caseStudies: CaseStudy[] = [
         },
       ],
     },
+    meta: [
+      { label: "Role", value: "Product & UX/UI Designer" },
+      { label: "Client", value: "Remontada FC, Saudi Arabia" },
+      { label: "With", value: "Dubisign · 2025" },
+      { label: "Platform", value: "iOS & Android · English & Arabic" },
+      { label: "Status", value: "Shipped on iOS" },
+    ],
   },
 ];
 

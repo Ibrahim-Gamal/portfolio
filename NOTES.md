@@ -19,8 +19,12 @@ Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop
 - `SiteHeader` takes `base="/"` so its links go to `/#work` etc.; `MobileMenu` lets such links navigate.
 - Images: Figma fills are exactly 2x the desktop layer. Saved as WebP in `public/images/work/remontada/`.
 
+- **Section 2, Meta row** (`CaseStudyMeta.tsx`): a `<dl>`; one row on desktop, 2 columns on mobile; one Reveal.
+  Matches Figma within 1px. While it is the last section the page is too short for it to reveal
+  (fine once the next sections exist).
+
 ### Next
-- Section 2: Meta row. Then Context / Problem, Key decisions, Process, Visual language, Key screens,
+- Section 3: Context / The problem. Then / Problem, Key decisions, Process, Visual language, Key screens,
   All screens wall, Reflection, What landed, Next project, Contact.
 
 ### Notes for Ibrahim
