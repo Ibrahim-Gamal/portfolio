@@ -554,3 +554,6 @@ Figma "Project cover" variant Browser + Phone (235:22). New device type `"browse
 
 ## Re-exported images (Figma update)
 Replaced in place, same names: `public/images/work/nagwa-screen.png` (Home card website; the new Figma Screen image is a 1.46:1 page top, so it is now 976 × 692, the Screen layer's 488 × 346 at 2x, and the width / height in `lib/projects.ts` match), `nagwa/nagwa-website-browser.webp` (1760 × 1240) and `nagwa/m-hero-visual.webp` (700 × 350, transparent background). Made from the original images in Figma, scaled to the same pixel sizes the code already used.
+
+## Cat at the bottom is now a "Back to top" button
+`components/CatCompanion.tsx`: the peeking cat is a `<button aria-label="Back to top">` (click, tap, Enter or Space): smooth scroll to the top, instant with reduced motion. The drawing inside stays aria-hidden. Only the cat's own box takes clicks, so it still never covers other controls; while tucked away it is invisible, so it can't be clicked or tabbed to. This replaces the old "decorative, pointer-events-none" rule (Ibrahim's call). Works on Home and both case study layouts.
