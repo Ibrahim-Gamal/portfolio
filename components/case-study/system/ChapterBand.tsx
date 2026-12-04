@@ -186,7 +186,7 @@ function Deco({ chapter }: { chapter: Chapter }) {
         ))}
         <Image
           src={N + "ellipse-soft.svg"}
-          alt=""
+          alt="" aria-hidden="true"
           width={260}
           height={260}
           className="absolute -right-[60px] size-[260px] max-w-none"
@@ -194,7 +194,7 @@ function Deco({ chapter }: { chapter: Chapter }) {
         />
         <Image
           src={N + "ellipse-dashed.png"}
-          alt=""
+          alt="" aria-hidden="true"
           width={90}
           height={90}
           className="absolute -top-[30px] -left-[30px] size-[90px] max-w-none"

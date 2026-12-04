@@ -170,8 +170,7 @@ export function SystemIcons() {
         </ul>
 
         <p className="font-mono text-[13px] text-muted">
-          One component, 60 variants: 4 padding modes × the scale steps. The
-          icon itself is swapped with a property.
+          One component, 60 variants across padding modes and scale steps.
         </p>
       </div>
     </section>

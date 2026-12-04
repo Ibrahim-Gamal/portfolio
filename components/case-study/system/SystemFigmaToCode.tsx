@@ -17,7 +17,7 @@ const ICON = { size: 14, strokeWidth: 1.5, absoluteStrokeWidth: true } as const;
 
 const PAIRS: [string, string, string][] = [
   ["Pink 500 Primary", "--pink-500-primary", "bg-(--cs-pink)"],
-  ["Blue 500 Primary", "--blue-500-primary", "bg-(--cs-blue)"],
+  ["Blue 600 Primary", "--blue-600-primary", "bg-(--cs-blue)"],
   ["Spacing 16", "--spacing-16", "bg-muted/35 rounded-[3px]"],
   ["Radius full", "--radius-full", "bg-muted/35 rounded-[7px]"],
   ["Typo Size Font Base", "--typo-size-font-base", "bg-muted/35"],
@@ -137,10 +137,10 @@ export function SystemFigmaToCode() {
                     {name}
                   </span>
                   <span className="absolute left-[18.4%] top-[16%] block h-[64%] w-[63.2%]">
-                    <Image src={N + "motion-axes.svg"} alt="" width={96} height={96} className="absolute inset-0 size-full max-w-none" />
+                    <Image src={N + "motion-axes.svg"} alt="" aria-hidden="true" width={96} height={96} className="absolute inset-0 size-full max-w-none" />
                     <Image
                       src={N + src}
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={size}
                       height={size}
                       className="absolute inset-[-1.3%] size-[102.6%] max-w-none"

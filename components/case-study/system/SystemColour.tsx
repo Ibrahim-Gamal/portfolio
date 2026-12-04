@@ -62,7 +62,7 @@ export function SystemColour({ study }: { study: SystemCaseStudy }) {
                           <span className="sr-only">{scale.name} </span>
                           {step}
                           {primary ? (
-                            <span className="max-md:hidden"> · primary</span>
+                            <span aria-hidden="true" className="max-md:hidden"> · primary</span>
                           ) : null}
                           <span className="sr-only">
                             {primary ? " primary" : ""}, {hex}

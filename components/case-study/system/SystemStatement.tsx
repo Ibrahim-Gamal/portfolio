@@ -41,7 +41,7 @@ function FloatBox({
       <div className={`relative flex-none ${inner}`}>
         <Image
           src={N + src}
-          alt=""
+          alt="" aria-hidden="true"
           width={size[0]}
           height={size[1]}
           sizes="300px"
@@ -61,7 +61,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
       <div className="relative mx-auto flex max-w-[1120px] flex-col items-center gap-5 md:h-[560px] md:gap-0">
         <Image
           src={N + "nagwa-logo.svg"}
-          alt=""
+          alt="" aria-hidden="true"
           width={73}
           height={63}
           className="h-10 w-[46.35px] md:mt-[54px] md:h-[63px] md:w-[73px]"
@@ -76,7 +76,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
         <div aria-hidden="true" className="hidden lg:block">
           <Image
             src={N + "m-float-button.webp"}
-            alt=""
+            alt="" aria-hidden="true"
             width={412}
             height={162}
             className="absolute h-auto w-[142.22px] max-w-none"
@@ -84,7 +84,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
           />
           <Image
             src={N + "m-float-status-tag.webp"}
-            alt=""
+            alt="" aria-hidden="true"
             width={267}
             height={147}
             className="absolute h-auto w-[94.9px] max-w-none"
@@ -92,7 +92,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
           />
           <Image
             src={N + "m-float-toast.webp"}
-            alt=""
+            alt="" aria-hidden="true"
             width={1163}
             height={246}
             className="absolute h-auto w-[376px] max-w-none"
@@ -106,7 +106,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
             <Image
               key={file}
               src={N + file}
-              alt=""
+              alt="" aria-hidden="true"
               width={200}
               height={200}
               className="absolute size-[70px] rounded-full"
@@ -117,7 +117,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
             className="absolute flex items-start gap-1"
             style={{ left: pct(150), top: 120 }}
           >
-            <Image src={N + "cursor-designer.svg"} alt="" width={18} height={18} />
+            <Image src={N + "cursor-designer.svg"} alt="" aria-hidden="true" width={18} height={18} />
             <span className="rounded-md bg-(--cs-pink) px-2 py-1 text-[13px] leading-[normal] font-medium text-white">
               Designer
             </span>
@@ -126,7 +126,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
             className="absolute flex items-start gap-1"
             style={{ left: pct(900), top: 470 }}
           >
-            <Image src={N + "cursor-developer.svg"} alt="" width={18} height={18} />
+            <Image src={N + "cursor-developer.svg"} alt="" aria-hidden="true" width={18} height={18} />
             <span className="rounded-md bg-(--cs-blue) px-2 py-1 text-[13px] leading-[normal] font-medium text-white">
               Developer
             </span>

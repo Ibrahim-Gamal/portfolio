@@ -541,3 +541,10 @@ The phone row scrolls sideways only. `overflow-x: auto` makes the vertical axis 
 
 ## Figma to code: motion tiles on mobile
 The spec line ("240ms · ease-out") stays on one line, as in Figma: its size follows the tile width (`8.6cqw`, about 8px at 390, 7px at 360, 6px at 320). Open question for Ibrahim: this is very small text at 360 and below (AA does not set a minimum size, but legibility does); an option is to show one tile per row on the smallest phones.
+
+## Fixes: text, a11y, time
+- Figma to code: "Blue 600 Primary" / `--blue-600-primary`. Icons caption: "One component, 60 variants across padding modes and scale steps."
+- Colour table: the visible " · primary" is `aria-hidden`; the screen reader text carries it once.
+- Every image with `alt=""` (case study, contact, cat, menu, hero) also has `aria-hidden="true"`. Chapter shapes were already in an aria-hidden layer. The hero cloud loop: each copy is aria-hidden.
+- `CairoTime`: before the browser fills in the time, the line is invisible and aria-hidden (no "--:--" in the HTML).
+- "\## Foundations": the HTML already has plain "## Foundations", no backslash. Not changed; ask Ibrahim where he sees the backslash.

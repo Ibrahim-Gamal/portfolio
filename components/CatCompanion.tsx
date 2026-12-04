@@ -26,7 +26,7 @@ function Part({ file, inset }: { file: string; inset: string }) {
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny SVG */}
       <img
         src={`/images/cat/${file}.svg`}
-        alt=""
+        alt="" aria-hidden="true"
         className="absolute inset-0 block size-full max-w-none"
       />
     </div>

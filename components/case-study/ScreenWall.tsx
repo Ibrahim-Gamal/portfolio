@@ -76,7 +76,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
                     <Image
                       key={src}
                       src={src}
-                      alt=""
+                      alt="" aria-hidden="true"
                       width={336}
                       height={747}
                       sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"

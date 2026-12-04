@@ -94,7 +94,7 @@ export function Contact({ base = "" }: { base?: string }) {
         {/* Moon SVG includes its soft glow, so it's larger than the 48px moon */}
         <Image
           src="/images/contact/moon.svg"
-          alt=""
+          alt="" aria-hidden="true"
           width={120}
           height={120}
           className="absolute top-[114px] left-[80.83%] hidden w-[120px] md:block"
@@ -115,7 +115,7 @@ export function Contact({ base = "" }: { base?: string }) {
                 {/* 36px moon; the SVG adds 36px of glow on each side */}
                 <Image
                   src="/images/contact/moon-mobile.svg"
-                  alt=""
+                  alt="" aria-hidden="true"
                   width={108}
                   height={108}
                   className="absolute -inset-9 max-w-none"

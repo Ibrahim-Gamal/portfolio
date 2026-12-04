@@ -7,7 +7,8 @@ import type { SystemCaseStudy } from "@/lib/nagwa-design-system";
 // No entrance animation: it's on screen at load (docs/case-study-motion.md).
 //
 // The white clouds at the bottom (Figma frame "Clouds") drift right to left
-// forever: the track holds two copies of the art and moves by half its width
+// forever: the track holds two copies of the art (the second is only there
+// to make the loop seamless, so each copy is aria-hidden) and moves by half its width
 // (`animate-clouds`, 60s linear infinite, globals.css). Decorative
 // (aria-hidden). With reduced motion nothing moves (`motion-safe:`).
 //
@@ -45,7 +46,7 @@ export function SystemHero({ study }: { study: SystemCaseStudy }) {
           <div className="flex items-center gap-4">
             <Image
               src="/images/work/nagwa/nagwa-logo.svg"
-              alt=""
+              alt="" aria-hidden="true"
               width={37}
               height={32}
               className="h-8 w-[37.08px] shrink-0"
@@ -118,7 +119,7 @@ export function SystemHero({ study }: { study: SystemCaseStudy }) {
             />
             <Image
               src="/images/work/nagwa/phone-camera.svg"
-              alt=""
+              alt="" aria-hidden="true"
               width={8}
               height={8}
               className="absolute top-[1.271cqw] left-[12.625cqw] size-[0.658cqw]"
@@ -134,17 +135,17 @@ export function SystemHero({ study }: { study: SystemCaseStudy }) {
       >
         <div className="flex w-max motion-safe:animate-clouds md:-ml-10">
           {[0, 1].map((copy) => (
-            <div key={copy} className="shrink-0">
+            <div key={copy} className="shrink-0" aria-hidden="true">
               <Image
                 src="/images/work/nagwa/m-clouds.webp"
-                alt=""
+                alt="" aria-hidden="true"
                 width={1125}
                 height={110}
                 className="block h-[59px] w-[600px] max-w-none md:hidden"
               />
               <Image
                 src="/images/work/nagwa/clouds.svg"
-                alt=""
+                alt="" aria-hidden="true"
                 width={1632}
                 height={204}
                 className="hidden h-auto w-[max(1632px,100vw)] max-w-none md:block"

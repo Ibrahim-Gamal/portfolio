@@ -59,7 +59,7 @@ export function SystemProblem({ study }: { study: SystemCaseStudy }) {
               >
                 <Image
                   src={N + "problem-bullet.svg"}
-                  alt=""
+                  alt="" aria-hidden="true"
                   width={6}
                   height={14}
                   className="mt-[5px] h-3.5 w-1.5 shrink-0"
