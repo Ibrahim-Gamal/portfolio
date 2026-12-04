@@ -8,9 +8,12 @@ import { FA_DUOTONE_ORDER, FA_REGULAR_ORDER } from "@/lib/fa-icons";
 // outlined SVG paths (lib/fa-icons.ts) and are drawn live here (FaIcon.tsx).
 // The rest of the site uses Lucide; this page is the exception on purpose.
 // Everything is live: titles, labels, the Scale and Padding rows, the grids.
+// The three style cards sit side by side from 1024px, stacked below. Each grid
+// fills the card's inner width (6 equal columns, up to 304px), so the margins
+// are the same on both sides (Figma: 29px, cells 48.66px on mobile).
 
 const CARD =
-  "flex flex-col gap-3.5 rounded-3xl border border-line bg-surface p-5 md:p-7";
+  "flex flex-col gap-3.5 rounded-3xl border border-line bg-surface p-7";
 
 // The icon in the Scale and Padding rows is "screen-users", cropped to the
 // glyph itself (27.5 x 22 inside the 50 x 50 box).
@@ -137,7 +140,7 @@ export function SystemIcons() {
           </div>
         </Reveal>
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {STYLES.map(({ name, text, variant, names, alt }, i) => (
             <li key={name} className="flex">
               <Reveal delay={i * 120} className={`${CARD} w-full gap-6`}>
@@ -148,7 +151,7 @@ export function SystemIcons() {
                 <div
                   role="img"
                   aria-label={alt}
-                  className={`grid w-[300px] max-w-full grid-cols-6 ${
+                  className={`grid w-full max-w-[304px] grid-cols-6 ${
                     variant === "duotone" ? "text-(--cs-pink)" : "text-ink"
                   }`}
                 >

@@ -69,6 +69,9 @@ Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SV
 - Icons, Scale and Padding card: no scroll bar any more. Mobile follows Figma 199:127: 28px padding, pink glyphs,
   six scale steps (.75x to 3x), rows spread over the full width, smaller labels (10px, 11.5px). From 1024px all nine
   steps show, with dark glyphs as on desktop.
+- Icon style cards (Regular / Solid / Duotone): 28px padding on every size and the grid fills the inner width as six
+  equal columns (up to 304px), so the margins are equal on both sides (Figma 197:724: 29px, cells 48.66px). The
+  three cards sit side by side from 1024px and stack below.
 - Value not in the tokens: the dashed box in the Padding row is `#b9c8dc` (from Figma, inline).
 
 ### Known sideways overflow between the two designed sizes (not fixed, outside the Figma sizes)
