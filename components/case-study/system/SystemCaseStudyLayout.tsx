@@ -8,6 +8,7 @@ import {
 } from "@/components/case-study/system/SystemIntro";
 import { SystemAnatomy } from "@/components/case-study/system/SystemAnatomy";
 import { SystemBento } from "@/components/case-study/system/SystemBento";
+import { SystemButtonDocs } from "@/components/case-study/system/SystemButtonDocs";
 import { SystemColour } from "@/components/case-study/system/SystemColour";
 import { SystemHero } from "@/components/case-study/system/SystemHero";
 import { SystemIcons } from "@/components/case-study/system/SystemIcons";
@@ -53,6 +54,7 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemMap />
         <SystemAnatomy />
         <SystemBento />
+        <SystemButtonDocs />
       </main>
 
       <Contact base="/" />
