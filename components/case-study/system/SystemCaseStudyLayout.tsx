@@ -8,6 +8,7 @@ import {
 } from "@/components/case-study/system/SystemIntro";
 import { SystemColour } from "@/components/case-study/system/SystemColour";
 import { SystemHero } from "@/components/case-study/system/SystemHero";
+import { SystemIcons } from "@/components/case-study/system/SystemIcons";
 import { SystemLayoutScale } from "@/components/case-study/system/SystemLayoutScale";
 import { SystemStatement } from "@/components/case-study/system/SystemStatement";
 import { SystemTypography } from "@/components/case-study/system/SystemTypography";
@@ -44,6 +45,8 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemColour study={study} />
         <SystemTypography study={study} />
         <SystemLayoutScale />
+        <SystemIcons />
+        <ChapterBand chapter={2} />
       </main>
 
       <Contact base="/" />
