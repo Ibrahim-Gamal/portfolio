@@ -10,6 +10,7 @@ import { SystemColour } from "@/components/case-study/system/SystemColour";
 import { SystemHero } from "@/components/case-study/system/SystemHero";
 import { SystemIcons } from "@/components/case-study/system/SystemIcons";
 import { SystemLayoutScale } from "@/components/case-study/system/SystemLayoutScale";
+import { SystemMap } from "@/components/case-study/system/SystemMap";
 import { SystemStatement } from "@/components/case-study/system/SystemStatement";
 import { SystemTypography } from "@/components/case-study/system/SystemTypography";
 import { CatCompanion } from "@/components/CatCompanion";
@@ -47,6 +48,7 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemLayoutScale />
         <SystemIcons />
         <ChapterBand chapter={2} />
+        <SystemMap />
       </main>
 
       <Contact base="/" />

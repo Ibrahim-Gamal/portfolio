@@ -1,21 +1,8 @@
-import { Noto_Naskh_Arabic, Noto_Sans } from "next/font/google";
 import { Reveal } from "@/components/Reveal";
+import { naskh, notoSans } from "@/components/case-study/system/fonts";
 import { SectionHead } from "@/components/case-study/system/SectionHead";
 import type { SystemCaseStudy } from "@/lib/nagwa-design-system";
 
-// Only used for the type specimens in this section, so they aren't preloaded
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  preload: false,
-});
-// Droid Arabic Naskh (the font Nagwa uses) is not on Google Fonts; Noto Naskh
-// Arabic is its closest sibling.
-const naskh = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  weight: "700",
-  preload: false,
-});
 
 // Typography (Figma 119:263 desktop, 197:360 mobile): the type scale as a
 // specimen card. One Reveal on the header and one on the card.
