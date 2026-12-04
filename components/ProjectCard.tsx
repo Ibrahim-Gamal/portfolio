@@ -15,11 +15,19 @@ import type { Project } from "@/lib/projects";
 // On small screens (below 768px) there's no hover on touch, so the meta and
 // title sit under the card instead of inside it.
 
-function BrowserMockup({ project }: { project: Project }) {
+function BrowserMockup({
+  project,
+  withPhone = false,
+}: {
+  project: Project;
+  withPhone?: boolean;
+}) {
   return (
     <div
-      // left 32, top 71, 488 × 380 of the 552 × 440 card
-      className="absolute top-[16.14%] left-[5.8%] h-[86.36%] w-[88.4%] overflow-hidden rounded-[2.54cqw] border-[1.087cqw] border-ink bg-surface shadow-[0_18px_44px_0_rgb(13_38_89/0.16)]"
+      // Browser only: left 32, top 71, 488 × 380 of the 552 × 440 card.
+      // With the phone (Figma 235:22): the frame's outer edge is at left 18,
+      // top 65, 500 wide, running off the bottom.
+      className={`absolute overflow-hidden ${withPhone ? "top-[14.77%] left-[3.26%] h-[86.36%] w-[90.58%]" : "top-[16.14%] left-[5.8%] h-[86.36%] w-[88.4%]"} rounded-[2.54cqw] border-[1.087cqw] border-ink bg-surface shadow-[0_18px_44px_0_rgb(13_38_89/0.16)]`}
     >
       {/* Window dots (close / minimise / zoom) */}
       <div aria-hidden="true" className="flex h-[4.53cqw] items-center gap-[0.9cqw] pl-[2.9cqw]">
@@ -37,6 +45,33 @@ function BrowserMockup({ project }: { project: Project }) {
         className="h-auto w-full"
       />
     </div>
+  );
+}
+
+// The phone that overlaps the browser (Figma 235:22): left 396.54, top 193,
+// 135.46 × 287 of the 552 × 440 card, runs off the bottom. Everything inside
+// is in % / cqw of the card, so it scales with it and stays inside it.
+function BrowserPhoneMockup({ project }: { project: Project }) {
+  const screen = project.phoneScreen ?? project.screen;
+  return (
+    <>
+      <BrowserMockup project={project} withPhone />
+      <div className="absolute top-[43.86%] left-[71.84%] aspect-[135.464/287] w-[24.54%] rounded-[4.367cqw] bg-ink p-[0.832cqw] shadow-[0_2.08cqw_4.99cqw_0_rgb(13_38_89/0.22)]">
+        <Image
+          src={screen.src}
+          alt={screen.alt}
+          width={screen.width}
+          height={screen.height}
+          sizes="(min-width: 768px) 270px, 50vw"
+          className="size-full rounded-[3.535cqw] object-cover object-top"
+        />
+        {/* Dynamic island: left 47.64, top 10.33, 40.18 × 11.48 */}
+        <span
+          aria-hidden="true"
+          className="absolute top-[3.6%] left-[35.17%] h-[4%] w-[29.66%] rounded-[1.04cqw] bg-ink"
+        />
+      </div>
+    </>
   );
 }
 
@@ -76,7 +111,9 @@ export function ProjectCard({ project }: { project: Project }) {
       >
         {/* Mockup: scales up a touch on hover / focus */}
         <div className="absolute inset-0 origin-bottom transition-[scale] duration-500 ease-out md:group-hover/card:scale-[1.03] md:group-focus-visible/card:scale-[1.03] motion-reduce:transition-none motion-reduce:md:group-hover/card:scale-100 motion-reduce:md:group-focus-visible/card:scale-100">
-          {project.device === "browser" ? (
+          {project.device === "browser-phone" ? (
+            <BrowserPhoneMockup project={project} />
+          ) : project.device === "browser" ? (
             <BrowserMockup project={project} />
           ) : (
             <PhoneMockup project={project} />

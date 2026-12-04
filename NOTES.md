@@ -548,3 +548,6 @@ The spec line ("240ms · ease-out") stays on one line, as in Figma: its size fol
 - Every image with `alt=""` (case study, contact, cat, menu, hero) also has `aria-hidden="true"`. Chapter shapes were already in an aria-hidden layer. The hero cloud loop: each copy is aria-hidden.
 - `CairoTime`: before the browser fills in the time, the line is invisible and aria-hidden (no "--:--" in the HTML).
 - "\## Foundations": the HTML already has plain "## Foundations", no backslash. Not changed; ask Ibrahim where he sees the backslash.
+
+## Home: Nagwa card shows browser + phone
+Figma "Project cover" variant Browser + Phone (235:22). New device type `"browser-phone"` in `lib/projects.ts` with a second image (`phoneScreen`); only Nagwa uses it, Remontada is still `phone`. Browser outer edge at 18, 65 (500 wide) as in the variant; phone at 396.54, 193, 135.46 × 287, radius 24.1, shadow 0 11.48 27.55 .22, Dynamic Island 40.18 × 11.48, all in % / cqw of the card so it scales and stays inside. The variant's phone screen in Figma is an empty placeholder (#eef3fa), so the screen is the existing `nagwa/nagwa-app-home.webp` (Classes home).
