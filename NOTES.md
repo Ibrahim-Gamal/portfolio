@@ -12,7 +12,7 @@ Same pattern as Remontada, but this page has its own sections, so it has its own
 `SystemCaseStudyLayout.tsx` (order of sections). `lib/case-studies.ts` looks the slug up in both lists and
 `app/work/[slug]/page.tsx` picks the layout from `layout: "system"`. The Nagwa card on Home already links here.
 
-### Done (all 28 sections, in Figma order)
+### Done (all 26 sections, in Figma order)
 Hero (drifting clouds) → Statement → Meta → Context → The problem → Principles → Chapter 1 (pink) → Colour →
 Typography → Layout, spacing and radius → Icons → Chapter 2 (blue) → System map → Anatomy → Components bento →
 Button documentation → In the product (mobile: horizontal scroll-snap carousel) → On the website → Chapter 3
@@ -43,7 +43,7 @@ Other values used by this page that are **not** global tokens (each is commented
 - **Arabic**: Noto Naskh Arabic instead of Droid Arabic Naskh (not on Google Fonts).
 - **Mobile heights** that differ from Figma: Layout (mine 1548, Figma 1269: Figma shrinks the desktop cards to
   about 7px text; I kept it readable), Icons, System map, Components bento, Button documentation, Colour,
-  Typography, Principles (20 to 280px). The mobile art is otherwise the Figma export.
+  Typography, Principles (the rest within about 35px of Figma). The mobile art is otherwise the Figma export.
 - **Hero**: the phone image is 375×812 (1.5x of the layer, no bigger source). Desktop "statement" floats reuse the
   mobile art (no desktop image layers). The browser export in Figma was broken, so the raw 1760px image is used.
 - **Clouds**: two copies translate -50% (60s). The seam is invisible in my test, but check on a very wide screen.
