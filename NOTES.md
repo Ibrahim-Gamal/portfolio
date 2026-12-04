@@ -559,4 +559,4 @@ Replaced in place, same names: `public/images/work/nagwa-screen.png` (Home card 
 `components/CatCompanion.tsx`: the peeking cat is a `<button aria-label="Back to top">` (click, tap, Enter or Space): smooth scroll to the top, instant with reduced motion. The drawing inside stays aria-hidden. Only the cat's own box takes clicks, so it still never covers other controls; while tucked away it is invisible, so it can't be clicked or tabbed to. This replaces the old "decorative, pointer-events-none" rule (Ibrahim's call). Works on Home and both case study layouts.
 
 ## Gold S logo: transparent background
-Ibrahim removed the white background in Figma, but Figma still serves the old image (same file hash, white), so `public/images/logos/gold-s.png` was cut out here instead (edge-connected white made transparent, soft edges). When the transparent version is exported from Figma, replace the file (same name).
+Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PNG, 447 × 447): `public/images/logos/gold-s.png` replaced in place, and the marquee item width is 60 as in the new Figma frame (was 46). My earlier hand-made cutout is gone.

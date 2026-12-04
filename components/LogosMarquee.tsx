@@ -181,7 +181,7 @@ const logos: Logo[] = [
   {
     // The Figma layer is only called "Gold S": real name still needed.
     name: "Gold S logo",
-    width: 46,
+    width: 60, // Figma frame 240:802 (was 46)
     art: (
       <div className="absolute top-0.5 left-0 size-[59.67px]">
         <Png file="gold-s.png" width={120} height={120} />
