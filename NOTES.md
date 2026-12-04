@@ -34,7 +34,7 @@ Other values used by this page that are **not** global tokens (each is commented
   #EDF7E3 (pink, red, green code tints), #CC2626, #4D800F, #598C14, #E8F5DB, #333 (outline button), #040404 (phone notch).
 - Radii: 20 (cards in the documentation sections), 22 (journey phones), 24 (some cards), 17 (system-map phone),
   10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
-- Fonts used only for specimens: Noto Sans, Noto Naskh Arabic (`system/fonts.ts`, not preloaded).
+- Fonts used only for specimens: Noto Sans, and Droid Arabic Naskh from `app/fonts` via `next/font/local` (`system/fonts.ts`, not preloaded).
 
 ### Font Awesome on this page (exception to "Lucide only")
 Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**
@@ -51,7 +51,6 @@ Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SV
 ### Not matched with the design (also in the message to Ibrahim)
 - **Button documentation**: the property list uses Lucide icons instead of the typed glyphs (◇ ◉ ●), and the
   Do / Don't chips use Lucide Check / X instead of ✓ ✕. (Those glyphs are plain text in Figma, not Font Awesome.)
-- **Arabic**: Noto Naskh Arabic instead of Droid Arabic Naskh (not on Google Fonts).
 - **Mobile heights** that differ from Figma: Layout (mine 1548, Figma 1269: Figma shrinks the desktop cards to
   about 7px text; I kept it readable), Icons, System map, Components bento, Button documentation, Colour,
   Typography, Principles (the rest within about 35px of Figma). The mobile art is otherwise the Figma export.
