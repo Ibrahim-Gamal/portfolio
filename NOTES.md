@@ -551,3 +551,6 @@ The spec line ("240ms · ease-out") stays on one line, as in Figma: its size fol
 
 ## Home: Nagwa card shows browser + phone
 Figma "Project cover" variant Browser + Phone (235:22). New device type `"browser-phone"` in `lib/projects.ts` with a second image (`phoneScreen`); only Nagwa uses it, Remontada is still `phone`. Browser outer edge at 18, 65 (500 wide) as in the variant; phone at 396.54, 193, 135.46 × 287, radius 24.1, shadow 0 11.48 27.55 .22, Dynamic Island 40.18 × 11.48, all in % / cqw of the card so it scales and stays inside. The variant's phone screen in Figma is an empty placeholder (#eef3fa), so the screen is the existing `nagwa/nagwa-app-home.webp` (Classes home).
+
+## Re-exported images (Figma update)
+Replaced in place, same names: `public/images/work/nagwa-screen.png` (Home card website; the new Figma Screen image is a 1.46:1 page top, so it is now 976 × 692, the Screen layer's 488 × 346 at 2x, and the width / height in `lib/projects.ts` match), `nagwa/nagwa-website-browser.webp` (1760 × 1240) and `nagwa/m-hero-visual.webp` (700 × 350, transparent background). Made from the original images in Figma, scaled to the same pixel sizes the code already used.

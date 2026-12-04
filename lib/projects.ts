@@ -27,8 +27,8 @@ export const projects: Project[] = [
     device: "browser-phone",
     screen: {
       src: "/images/work/nagwa-screen.png",
-      width: 1305,
-      height: 4096,
+      width: 976,
+      height: 692,
       alt: "Screenshot of the Nagwa Classes website",
     },
     phoneScreen: {
