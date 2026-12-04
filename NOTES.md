@@ -535,3 +535,6 @@ Nav, Hero and mobile menu were **approved** by Ibrahim before this step.
 2. Clone or copy the repo, then run `npm install` in the project folder.
 3. `npm run dev` and open http://localhost:3000.
 - Note: `LayoutProps` type errors before the first `npm run dev` are normal; Next generates those types when it runs.
+
+## In the products carousel: no vertical scroll (mobile)
+The phone row scrolls sideways only. `overflow-x: auto` makes the vertical axis scroll too, and the cards' slide-up reveal made the content 20px taller than the row. Fixed with `overflow-y-hidden`, `touch-pan-x` and `overscroll-x-contain` below 768px (the phones have borders only, no shadows, so nothing is cut).

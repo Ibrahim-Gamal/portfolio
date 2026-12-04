@@ -45,7 +45,7 @@ export function SystemProducts() {
           <ol
             tabIndex={0}
             aria-label="The student journey, five screens"
-            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 md:mx-0 md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
+            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain touch-pan-x scroll-px-5 px-5 pb-1 md:mx-0 md:snap-none md:gap-0 md:overflow-visible md:touch-auto md:px-0 md:pb-0"
           >
             {STEPS.map(({ n, title, text, src, alt, notch }, i) => (
               <li key={n} className="flex shrink-0 snap-start md:contents">
