@@ -62,7 +62,7 @@ export function SystemFigmaToCode() {
           />
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Reveal className={`${CARD} gap-3.5`}>
             <h3 className="flex items-center gap-2 font-mono text-xs leading-[normal] text-muted">
               Figma variable
@@ -122,7 +122,7 @@ export function SystemFigmaToCode() {
           </p>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Reveal className={`${CARD} gap-3.5`}>
             <p className="font-mono text-xs leading-[normal] text-(--cs-pink)">{BUILT[0].n}</p>
             <h3 className="font-display text-[22px] leading-[normal] font-semibold text-ink">{BUILT[0].title}</h3>

@@ -19,6 +19,7 @@ import { SystemProducts } from "@/components/case-study/system/SystemProducts";
 import { SystemWebsite } from "@/components/case-study/system/SystemWebsite";
 import { SystemCode } from "@/components/case-study/system/SystemCode";
 import { SystemMigration } from "@/components/case-study/system/SystemMigration";
+import { SystemLanded, SystemReflection } from "@/components/case-study/system/SystemReflection";
 import { SystemStatement } from "@/components/case-study/system/SystemStatement";
 import { SystemTypography } from "@/components/case-study/system/SystemTypography";
 import { CatCompanion } from "@/components/CatCompanion";
@@ -66,6 +67,8 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemMigration />
         <SystemCode />
         <SystemFigmaToCode />
+        <SystemLanded />
+        <SystemReflection />
       </main>
 
       <Contact base="/" />

@@ -79,7 +79,7 @@ export function SystemIcons() {
           </div>
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {STYLES.map(({ name, text, src, alt }, i) => (
             <li key={name} className="flex">
               <Reveal delay={i * 120} className={`${CARD} w-full gap-6`}>

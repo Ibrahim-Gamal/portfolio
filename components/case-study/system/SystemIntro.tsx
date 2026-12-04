@@ -50,7 +50,7 @@ export function SystemProblem({ study }: { study: SystemCaseStudy }) {
             intro={intro}
           />
         </Reveal>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {points.map((point, i) => (
             <li key={point} className="flex">
               <Reveal
@@ -120,7 +120,7 @@ export function SystemPrinciples({ study }: { study: SystemCaseStudy }) {
           />
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {items.map((item, i) => (
             <li key={item.title} className="flex">
               <Reveal

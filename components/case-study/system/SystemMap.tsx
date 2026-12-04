@@ -102,7 +102,7 @@ export function SystemMap() {
             intro="The library is built in layers. Each layer is made only from the one before it, so a change at the bottom reaches every screen at the top."
           />
         </Reveal>
-        <ol className="grid gap-4 md:grid-cols-5">
+        <ol className="grid grid-cols-1 gap-4 md:grid-cols-5">
           {LAYERS.map(({ tag, title, text }, i) => (
             <li key={tag} className="flex">
               <Reveal

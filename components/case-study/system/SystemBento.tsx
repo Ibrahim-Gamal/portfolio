@@ -91,7 +91,7 @@ export function SystemBento() {
           Components
         </h2>
 
-        <div className="grid gap-4 md:grid-cols-[730fr_374fr]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[730fr_374fr]">
           <Tile
             title="Messages"
             count="100 variants"
@@ -131,7 +131,7 @@ export function SystemBento() {
           </Tile>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Tile
             title="Mobile navbar"
             count="12 variants"

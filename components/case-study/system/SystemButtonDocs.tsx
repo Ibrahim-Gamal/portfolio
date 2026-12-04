@@ -48,7 +48,7 @@ export function SystemButtonDocs() {
           />
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-[736fr_368fr]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[736fr_368fr]">
           <Reveal className={`${CARD} gap-[20px]`}>
             <h3 className={MONO}>Variants · Style × Size × Type</h3>
             <Image
@@ -87,7 +87,7 @@ export function SystemButtonDocs() {
           </Reveal>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-[368fr_360fr_360fr]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[368fr_360fr_360fr]">
           <Reveal className={`${CARD} gap-5`}>
             <h3 className={MONO}>One button · three products</h3>
             <ul className="flex flex-col gap-5">

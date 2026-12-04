@@ -49,7 +49,7 @@ export function SystemLayoutScale() {
           />
         </Reveal>
 
-        <div className="grid items-start gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           <Reveal className={`${CARD}`}>
             <h3 className={CARD_LABEL}>Grids</h3>
             {GRIDS.map(({ name, cols, gap, w, note }) => (

@@ -34,7 +34,7 @@ export function SystemWebsite() {
           />
         </Reveal>
 
-        <ul className="grid gap-3 md:grid-cols-6 md:gap-4">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-6 md:gap-4">
           {SCREENS.map(({ key, title, wide, alt }, i) => (
             <li key={key} className={`flex ${wide ? "md:col-span-3" : "md:col-span-2"}`}>
               <Reveal
