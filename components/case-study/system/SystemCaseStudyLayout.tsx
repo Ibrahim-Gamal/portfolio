@@ -6,6 +6,7 @@ import {
   SystemPrinciples,
   SystemProblem,
 } from "@/components/case-study/system/SystemIntro";
+import { SystemAnatomy } from "@/components/case-study/system/SystemAnatomy";
 import { SystemColour } from "@/components/case-study/system/SystemColour";
 import { SystemHero } from "@/components/case-study/system/SystemHero";
 import { SystemIcons } from "@/components/case-study/system/SystemIcons";
@@ -49,6 +50,7 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemIcons />
         <ChapterBand chapter={2} />
         <SystemMap />
+        <SystemAnatomy />
       </main>
 
       <Contact base="/" />
