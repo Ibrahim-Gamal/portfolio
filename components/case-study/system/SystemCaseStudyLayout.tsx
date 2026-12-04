@@ -11,6 +11,7 @@ import { SystemBento } from "@/components/case-study/system/SystemBento";
 import { SystemButtonDocs } from "@/components/case-study/system/SystemButtonDocs";
 import { SystemColour } from "@/components/case-study/system/SystemColour";
 import { SystemHero } from "@/components/case-study/system/SystemHero";
+import { SystemFigmaToCode } from "@/components/case-study/system/SystemFigmaToCode";
 import { SystemIcons } from "@/components/case-study/system/SystemIcons";
 import { SystemLayoutScale } from "@/components/case-study/system/SystemLayoutScale";
 import { SystemMap } from "@/components/case-study/system/SystemMap";
@@ -64,6 +65,7 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <ChapterBand chapter={3} />
         <SystemMigration />
         <SystemCode />
+        <SystemFigmaToCode />
       </main>
 
       <Contact base="/" />
