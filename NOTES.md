@@ -56,6 +56,9 @@ Other values used by this page that are **not** global tokens (each is commented
   desktop, the System map "Page" stage (its shadow tail also loses 8px at the very top on phones), and the phone
   in the "Next project" card. Chapter band circles are cut by the section itself, which is allowed.
 
+- Colour, token table on mobile (Figma 197:319): the three columns now stack inside each row (name with swatch, value,
+  use), header 76px, rows 82px, card 570px. Before, the cells sat side by side in one row.
+
 ### Font Awesome on this page (exception to "Lucide only")
 Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**
 (the glyphs are text layers in Figma; "export as SVG" outlines them). No package or kit was added.

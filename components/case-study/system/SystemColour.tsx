@@ -81,12 +81,12 @@ export function SystemColour({ study }: { study: SystemCaseStudy }) {
           <div className="overflow-hidden rounded-[20px] border border-line bg-surface">
             <table className="w-full border-collapse text-left max-md:block [&_tbody]:max-md:block [&_thead]:max-md:block [&_tr]:max-md:block">
               <thead>
-                <tr className="bg-bg font-mono text-xs leading-[normal] text-muted max-md:flex max-md:flex-col max-md:gap-0.5 max-md:px-6 max-md:py-3.5">
-                  <th className="font-normal md:w-[360px] md:px-6 md:py-3.5">
+                <tr className="bg-bg font-mono text-xs leading-[normal] text-muted max-md:flex max-md:flex-col max-md:px-6 max-md:py-3.5">
+                  <th className="font-normal max-md:block md:w-[360px] md:px-6 md:py-3.5">
                     Variable in Figma
                   </th>
-                  <th className="font-normal md:w-[200px] md:py-3.5">Value</th>
-                  <th className="font-normal md:px-0 md:py-3.5">Used for</th>
+                  <th className="font-normal max-md:block md:w-[200px] md:py-3.5">Value</th>
+                  <th className="font-normal max-md:block md:px-0 md:py-3.5">Used for</th>
                 </tr>
               </thead>
               <tbody>
@@ -95,7 +95,7 @@ export function SystemColour({ study }: { study: SystemCaseStudy }) {
                     key={name}
                     className="border-t border-line max-md:px-6 max-md:py-3.5"
                   >
-                    <td className="md:px-6 md:py-3.5">
+                    <td className="max-md:block md:px-6 md:py-3.5">
                       <span className="flex items-center gap-2.5 font-mono text-[13px] leading-[normal] font-medium whitespace-nowrap text-ink">
                         <span
                           aria-hidden="true"
@@ -105,10 +105,10 @@ export function SystemColour({ study }: { study: SystemCaseStudy }) {
                         {name}
                       </span>
                     </td>
-                    <td className="font-mono text-[13px] leading-[normal] text-muted max-md:mt-1 md:py-3.5">
+                    <td className="font-mono text-[13px] leading-[normal] text-muted max-md:block md:py-3.5">
                       {hex}
                     </td>
-                    <td className="text-sm leading-[normal] text-ink max-md:mt-1 md:py-3.5 md:pr-6">
+                    <td className="text-sm leading-[normal] text-ink max-md:block md:py-3.5 md:pr-6">
                       {use}
                     </td>
                   </tr>
