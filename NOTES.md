@@ -27,7 +27,7 @@ Button documentation → In the product (mobile: horizontal scroll-snap carousel
 
 ### Per-project tokens (decided with Ibrahim: not added to the global tokens)
 Set once on the page wrapper (`SystemCaseStudyLayout.tsx`, values in `lib/nagwa-design-system.ts`):
-`--cs-accent` / `--cs-pink` #E51D74, `--cs-blue` #026BB0, `--cs-green` #78B517, `--cs-divider` #CCD1DB.
+`--cs-accent` / `--cs-pink` #E51D74, `--cs-blue` #026BB0, `--cs-green` #78B517, `--cs-divider` #CCD1DB, `--cs-meta-bg` #F6F8FB (mobile background of the Meta row, added on request).
 Other values used by this page that are **not** global tokens (each is commented in its file):
 - Greys / tints: #F6F7F9 (stage and some section grey), #E0E3E8 (card border in Figma to code), #EEF6FC and
   #F6F9FD tints, #B9C8DC (bar grey), #16243A (code window header), #85CEFF (code headings), #FCEDF5 / #FCF0F0 /
@@ -35,6 +35,13 @@ Other values used by this page that are **not** global tokens (each is commented
 - Radii: 20 (cards in the documentation sections), 22 (journey phones), 24 (some cards), 17 (system-map phone),
   10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
 - Fonts used only for specimens: Noto Sans, and Droid Arabic Naskh from `app/fonts` via `next/font/local` (`system/fonts.ts`, not preloaded).
+
+### Mobile update (Statement and Meta)
+- Statement floats are now `m-float-join-session`, `m-float-today`, `m-float-toast-developer` (Figma 220:73, 220:77,
+  220:98), exported rotated (-6, 8, 2 degrees) and placed in their Figma boxes. The toast is anchored to the bottom
+  so it can't touch the text on small phones. Mobile padding is now 56 top / 96 bottom, as in Figma.
+  Desktop floats still use the earlier art (`m-float-button`, `m-float-status-tag`, `m-float-toast`).
+- Meta on mobile: #F6F8FB background, no top or bottom border, 32px padding. Desktop is unchanged.
 
 ### Font Awesome on this page (exception to "Lucide only")
 Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**

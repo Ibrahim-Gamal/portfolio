@@ -7,9 +7,10 @@ import type { SystemCaseStudy } from "@/lib/nagwa-design-system";
 // (a button, a status tag, a toast, subject icons, "Designer" / "Developer"
 // tags). The floating pieces are decoration only (aria-hidden).
 //
-// The button, tag and toast are the exported art "img / m-float-*" (the mobile
-// layers, already rotated). Desktop has no image layers for them, so the same
-// art is used there, bigger. Desktop-only: the subject icons and role tags.
+// Mobile: the exported art "img / m-float-join-session", "m-float-today" and
+// "m-float-toast-developer" (already rotated). Desktop has no image layers for
+// them, so it keeps the earlier art (m-float-button / status-tag / toast),
+// bigger. Desktop-only: the subject icons and role tags.
 // Below 1024px the desktop floats are hidden (they would sit on the text).
 // Motion: one Reveal on the sentence.
 
@@ -23,7 +24,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
   return (
     <section
       aria-label="About the system"
-      className="relative bg-surface px-5 pt-9 pb-[88px] md:px-10 md:pt-12 md:pb-[72px]"
+      className="relative bg-surface px-5 pt-14 pb-24 md:px-10 md:pt-12 md:pb-[72px]"
     >
       <div className="relative mx-auto flex max-w-[1120px] flex-col items-center gap-5 md:h-[560px] md:gap-0">
         <Image
@@ -101,28 +102,34 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
         </div>
       </div>
 
-      {/* Mobile floats (below 768px): same art, smaller, at the top and bottom */}
+      {/* Mobile floats (below 768px): "img / m-float-join-session", "m-float-today"
+          and "m-float-toast-developer" (Figma 220:73, 220:77, 220:98). The art
+          is exported already rotated (-6, 8 and 2 degrees), so each image sits
+          in its rotated box from Figma: width and position as designed. The
+          sides are anchored left / right, and the toast to the bottom (it sits
+          in the bottom padding), so a longer sentence on a small phone never
+          runs into them. */}
       <div aria-hidden="true" className="md:hidden">
         <Image
-          src={N + "m-float-button.webp"}
+          src={N + "m-float-join-session.webp"}
           alt=""
-          width={412}
-          height={162}
-          className="absolute top-[10.5px] left-[14px] h-auto w-[99.95px] max-w-none"
+          width={237}
+          height={118}
+          className="pointer-events-none absolute top-[6.08px] left-4 h-auto w-[118.29px] max-w-none"
         />
         <Image
-          src={N + "m-float-status-tag.webp"}
+          src={N + "m-float-today.webp"}
           alt=""
-          width={267}
-          height={147}
-          className="absolute top-[30px] right-[18.66px] h-auto w-[70.38px] max-w-none"
+          width={163}
+          height={107}
+          className="pointer-events-none absolute top-[22px] right-[22.74px] h-auto w-[81.25px] max-w-none"
         />
         <Image
-          src={N + "m-float-toast.webp"}
+          src={N + "m-float-toast-developer.webp"}
           alt=""
-          width={1163}
-          height={246}
-          className="absolute top-[306px] right-[16.3px] h-auto w-[233.15px] max-w-none"
+          width={546}
+          height={121}
+          className="pointer-events-none absolute right-[39.17px] bottom-[18.57px] h-auto w-[272.62px] max-w-none"
         />
       </div>
     </section>

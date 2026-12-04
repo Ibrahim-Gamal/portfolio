@@ -89,6 +89,7 @@ export const nagwaDesignSystem: SystemCaseStudy = {
     "--cs-blue": "#026bb0", // Nagwa Tutors primary (Blue-600)
     "--cs-green": "#78b517", // Nagwa Reports primary (Green-600)
     "--cs-divider": "#ccd1db", // thin divider next to the logo in the hero
+    "--cs-meta-bg": "#f6f8fb", // mobile background of the Meta row
   },
   hero: {
     client: "Nagwa",
