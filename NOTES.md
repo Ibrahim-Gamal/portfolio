@@ -36,10 +36,21 @@ Other values used by this page that are **not** global tokens (each is commented
   10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
 - Fonts used only for specimens: Noto Sans, Noto Naskh Arabic (`system/fonts.ts`, not preloaded).
 
+### Font Awesome on this page (exception to "Lucide only")
+Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**
+(the glyphs are text layers in Figma; "export as SVG" outlines them). No package or kit was added.
+- `lib/fa-icons.ts`: 24 regular, 24 solid and 24 duotone glyphs (50 x 50 box each), used by
+  `system/FaIcon.tsx` in the Icons section (grids, Scale and Padding rows are all live SVG now).
+- `lib/fa-deco.ts`: the 11 glyphs behind the chapter bands (palette, ruler, star, puzzle, cubes, shapes, layers,
+  code, graduation cap, pencil, rocket), turned upright and rotated again in CSS per chapter and screen size.
+- The five exported PNGs of the Icons section were removed.
+- Only the Nagwa case study uses them; the rest of the site stays on Lucide. Licence: check that Font Awesome Pro
+  allows these SVG paths in a public repo before this goes live.
+- Value not in the tokens: the dashed box in the Padding row is `border-muted/40` (Figma ~#aebbd4).
+
 ### Not matched with the design (also in the message to Ibrahim)
-- **Icons**: Figma uses Font Awesome Pro; the site only uses Lucide. The glyph grids are images. The property list
-  in Button documentation uses Lucide icons instead of the typed glyphs (◇ ◉ ●).
-- **Chapter bands**: decoration uses Lucide icons / text glyphs, not Font Awesome.
+- **Button documentation**: the property list uses Lucide icons instead of the typed glyphs (◇ ◉ ●), and the
+  Do / Don't chips use Lucide Check / X instead of ✓ ✕. (Those glyphs are plain text in Figma, not Font Awesome.)
 - **Arabic**: Noto Naskh Arabic instead of Droid Arabic Naskh (not on Google Fonts).
 - **Mobile heights** that differ from Figma: Layout (mine 1548, Figma 1269: Figma shrinks the desktop cards to
   about 7px text; I kept it readable), Icons, System map, Components bento, Button documentation, Colour,
@@ -63,7 +74,6 @@ Other values used by this page that are **not** global tokens (each is commented
 ### Open questions
 - Add the pause button to the hero clouds (same one as the marquee)?
 - OK to leave the contrast values as designed, or should I propose AA-safe versions (e.g. green 700 #518203 for text)?
-- Font Awesome Pro: keep the icon grids as images, or draw the Lucide equivalents?
 
 ---
 

@@ -1,20 +1,7 @@
-import {
-  Boxes,
-  Code,
-  GraduationCap,
-  Layers,
-  Palette,
-  Pencil,
-  Puzzle,
-  Rocket,
-  Ruler,
-  Shapes,
-  Star,
-  type LucideIcon,
-} from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
+import { faDeco } from "@/lib/fa-deco";
 
 // Chapter bands (Figma "Chapter 1 / 2 / 3": 119:77, 120:22, 122:5059 desktop,
 // 197:133, 197:909, 197:2092 mobile): a full-width colour band with a white
@@ -22,9 +9,9 @@ import { Reveal } from "@/components/Reveal";
 //
 // The shapes in the background are DECORATION ONLY: they sit in an
 // aria-hidden layer behind the text, at low opacity, and never take clicks.
-// In Figma they are Font Awesome glyphs; here they are Lucide icons (the only
-// icon set on the site), drawn bigger with a scaled stroke so they read as
-// shapes, not UI icons.
+// They are the Font Awesome glyphs from Figma (Nagwa's icon set), as outlined
+// SVG paths in lib/fa-deco.ts, turned upright and rotated again here. The rest
+// of the site uses Lucide; the case study uses the real glyphs on purpose.
 
 const N = "/images/work/nagwa/";
 
@@ -39,8 +26,24 @@ type Place = {
   opacity: number; // white at this opacity
 };
 
+// The size each glyph has in the desktop design (in px). A shape's `size`
+// scales the glyph against it, so the mobile shapes are the same glyphs, smaller.
+const DESKTOP_SIZE: Record<string, number> = {
+  palette: 64,
+  ruler: 74,
+  star: 57,
+  puzzle: 70,
+  cubes: 50,
+  shapes: 53,
+  layers: 87,
+  code: 70,
+  graduationCap: 51,
+  pencil: 83,
+  rocket: 74,
+};
+
 type Shape =
-  | ({ kind: "icon"; icon: LucideIcon; size: number } & Place)
+  | ({ kind: "icon"; icon: keyof typeof faDeco; size: number } & Place)
   | ({ kind: "text"; text: string; size: number } & Place);
 
 type Chapter = {
@@ -61,14 +64,14 @@ const CHAPTERS: Record<1 | 2 | 3, Chapter> = {
       { kind: "text", text: "π", size: 80, left: 20.04, top: 22, w: 68.87, h: 104.3, rotate: 12, opacity: 0.33 },
       { kind: "text", text: "Aa", size: 70, left: 60, top: 158, w: 88, h: 76, opacity: 0.31 },
       { kind: "text", text: "ض", size: 63, right: 119.1, top: 13.45, w: 90.86, h: 80.45, rotate: -3, opacity: 0.4 },
-      { kind: "icon", icon: Palette, size: 64, right: 37.7, top: 131.09, w: 72.28, h: 72.28, rotate: -8, opacity: 0.28 },
-      { kind: "icon", icon: Ruler, size: 74, right: 186, top: 191, w: 74, h: 74, opacity: 0.24 },
-      { kind: "icon", icon: Star, size: 57, right: 16, top: 5, w: 73.91, h: 67.42, rotate: 10, opacity: 0.35 },
+      { kind: "icon", icon: "palette", size: 64, right: 37.7, top: 131.09, w: 72.28, h: 72.28, rotate: -8, opacity: 0.28 },
+      { kind: "icon", icon: "ruler", size: 74, right: 186, top: 191, w: 74, h: 74, opacity: 0.24 },
+      { kind: "icon", icon: "star", size: 57, right: 16, top: 5, w: 73.91, h: 67.42, rotate: 10, opacity: 0.35 },
     ],
     mobile: [
-      { kind: "icon", icon: Palette, size: 46, right: 26, top: 14, w: 52, h: 52, rotate: 10, opacity: 0.28 },
+      { kind: "icon", icon: "palette", size: 46, right: 26, top: 14, w: 52, h: 52, rotate: 10, opacity: 0.28 },
       { kind: "text", text: "Aa", size: 48, right: 6, top: 87, w: 54, h: 53, rotate: -6, opacity: 0.31 },
-      { kind: "icon", icon: Star, size: 38, right: 98, top: 142, w: 42, h: 38, rotate: -10, opacity: 0.35 },
+      { kind: "icon", icon: "star", size: 38, right: 98, top: 142, w: 42, h: 38, rotate: -10, opacity: 0.35 },
     ],
   },
   2: {
@@ -78,16 +81,16 @@ const CHAPTERS: Record<1 | 2 | 3, Chapter> = {
       "Built the way products are built: small pieces that combine into bigger ones, all the way up to the screens people use every day.",
     colour: "var(--cs-blue)",
     desktop: [
-      { kind: "icon", icon: Puzzle, size: 70, left: 27.84, top: 53, w: 81.09, h: 81.09, rotate: 10, opacity: 0.32 },
-      { kind: "icon", icon: Boxes, size: 50, left: 60, top: 214.9, w: 60.61, h: 60.61, rotate: -14, opacity: 0.41 },
-      { kind: "icon", icon: Shapes, size: 53, right: 145.75, top: 31.18, w: 64.25, h: 64.25, rotate: -14, opacity: 0.31 },
+      { kind: "icon", icon: "puzzle", size: 70, left: 27.84, top: 53, w: 81.09, h: 81.09, rotate: 10, opacity: 0.32 },
+      { kind: "icon", icon: "cubes", size: 50, left: 60, top: 214.9, w: 60.61, h: 60.61, rotate: -14, opacity: 0.41 },
+      { kind: "icon", icon: "shapes", size: 53, right: 145.75, top: 31.18, w: 64.25, h: 64.25, rotate: -14, opacity: 0.31 },
       { kind: "text", text: "√x", size: 68, right: 28.2, top: 173.24, w: 81.81, h: 84.71, rotate: -2, opacity: 0.3 },
       { kind: "text", text: "+", size: 87, right: 217.7, top: 235, w: 60.41, h: 109.89, rotate: 10, opacity: 0.28 },
-      { kind: "icon", icon: Layers, size: 87, right: -6.15, top: -1, w: 98.26, h: 98.26, rotate: 8, opacity: 0.31 },
+      { kind: "icon", icon: "layers", size: 87, right: -6.15, top: -1, w: 98.26, h: 98.26, rotate: 8, opacity: 0.31 },
     ],
     mobile: [
-      { kind: "icon", icon: Puzzle, size: 46, right: 22, top: 8, w: 52, h: 52, rotate: 12, opacity: 0.32 },
-      { kind: "icon", icon: Boxes, size: 38, right: 26, top: 294, w: 44, h: 44, rotate: -14, opacity: 0.41 },
+      { kind: "icon", icon: "puzzle", size: 46, right: 22, top: 8, w: 52, h: 52, rotate: 12, opacity: 0.32 },
+      { kind: "icon", icon: "cubes", size: 38, right: 26, top: 294, w: 44, h: 44, rotate: -14, opacity: 0.41 },
       { kind: "text", text: "√x", size: 36, right: 105, top: 300, w: 45, h: 45, rotate: -2, opacity: 0.3 },
     ],
   },
@@ -98,20 +101,41 @@ const CHAPTERS: Record<1 | 2 | 3, Chapter> = {
       "The system only counts if it’s what people actually build with. So it moved twice: into every product’s design files, then into the codebase.",
     colour: "var(--cs-green)",
     desktop: [
-      { kind: "icon", icon: Code, size: 70, left: 27.84, top: 53, w: 89.96, h: 82.66, rotate: 10, opacity: 0.29 },
+      { kind: "icon", icon: "code", size: 70, left: 27.84, top: 53, w: 89.96, h: 82.66, rotate: 10, opacity: 0.29 },
       { kind: "text", text: "</>", size: 91, left: 52.4, top: 198, w: 127.31, h: 117.1, rotate: 4, opacity: 0.29 },
-      { kind: "icon", icon: GraduationCap, size: 51, right: 152.6, top: 45, w: 64.53, h: 58.58, rotate: 8, opacity: 0.41 },
-      { kind: "icon", icon: Pencil, size: 83, right: 27.8, top: 176, w: 93.74, h: 93.74, rotate: 8, opacity: 0.31 },
+      { kind: "icon", icon: "graduationCap", size: 51, right: 152.6, top: 45, w: 64.53, h: 58.58, rotate: 8, opacity: 0.41 },
+      { kind: "icon", icon: "pencil", size: 83, right: 27.8, top: 176, w: 93.74, h: 93.74, rotate: 8, opacity: 0.31 },
       { kind: "text", text: "{ }", size: 84, right: 172.7, top: 226.7, w: 87.34, h: 110.32, rotate: -8, opacity: 0.3 },
-      { kind: "icon", icon: Rocket, size: 74, right: 6.7, top: 5, w: 83.58, h: 83.58, rotate: 8, opacity: 0.25 },
+      { kind: "icon", icon: "rocket", size: 74, right: 6.7, top: 5, w: 83.58, h: 83.58, rotate: 8, opacity: 0.25 },
     ],
     mobile: [
-      { kind: "icon", icon: Code, size: 50, right: 16, top: 8, w: 58, h: 53, rotate: 10, opacity: 0.29 },
+      { kind: "icon", icon: "code", size: 50, right: 16, top: 8, w: 58, h: 53, rotate: 10, opacity: 0.29 },
       { kind: "text", text: "{ }", size: 40, right: 28, top: 326, w: 42, h: 51, rotate: -8, opacity: 0.3 },
-      { kind: "icon", icon: Rocket, size: 34, right: 113, top: 332, w: 37, h: 37, rotate: 8, opacity: 0.25 },
+      { kind: "icon", icon: "rocket", size: 34, right: 113, top: 332, w: 37, h: 37, rotate: 8, opacity: 0.25 },
     ],
   },
 };
+
+function FaDeco({
+  name,
+  scale,
+}: {
+  name: keyof typeof faDeco;
+  scale: number;
+}) {
+  const g = faDeco[name];
+  return (
+    <svg
+      viewBox={g.viewBox}
+      width={g.w * scale}
+      height={g.h * scale}
+      fill="currentColor"
+      focusable="false"
+    >
+      <path d={g.d} />
+    </svg>
+  );
+}
 
 function ShapeView({ shape }: { shape: Shape }) {
   const style: CSSProperties = {
@@ -129,7 +153,7 @@ function ShapeView({ shape }: { shape: Shape }) {
         style={{ rotate: shape.rotate ? `${shape.rotate}deg` : undefined }}
       >
         {shape.kind === "icon" ? (
-          <shape.icon size={shape.size} strokeWidth={1.5} />
+          <FaDeco name={shape.icon} scale={shape.size / DESKTOP_SIZE[shape.icon]} />
         ) : (
           <span
             className="font-display leading-none font-semibold whitespace-nowrap"

@@ -1,36 +1,65 @@
-import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { FaIcon } from "@/components/case-study/system/FaIcon";
 import { SectionHead } from "@/components/case-study/system/SectionHead";
+import { FA_DUOTONE_ORDER, FA_REGULAR_ORDER } from "@/lib/fa-icons";
 
-// Icons (Figma 119:434 desktop, 197:535 mobile). The glyphs are Font Awesome 7
-// Pro, which can't be drawn in code here (licensed font, and the site only
-// uses Lucide), so the glyph grids are exported from Figma as images. The
-// titles, descriptions and labels stay as live text.
+// Icons (Figma 119:434 desktop, 197:535 mobile). Nagwa uses Font Awesome 7 Pro,
+// so the case study shows the real glyphs: they were exported from Figma as
+// outlined SVG paths (lib/fa-icons.ts) and are drawn live here (FaIcon.tsx).
+// The rest of the site uses Lucide; this page is the exception on purpose.
+// Everything is live: titles, labels, the Scale and Padding rows, the grids.
 
-const N = "/images/work/nagwa/";
 const CARD =
   "flex flex-col gap-3.5 rounded-3xl border border-line bg-surface p-5 md:p-7";
+
+// The icon in the Scale and Padding rows is "screen-users", cropped to the
+// glyph itself (27.5 x 22 inside the 50 x 50 box).
+const GLYPH = "11.25 13.75 27.5 22";
+
+// Scale row: label, icon box width and height in px (Figma, 119:875).
+const SCALE = [
+  [".75x", 12, 12],
+  ["1x", 20, 16],
+  ["1.25x", 25, 20],
+  ["1.5x", 30, 24],
+  ["2x", 40, 32],
+  ["2.5x", 50, 40],
+  ["3x", 60, 48],
+  ["4x", 80, 64],
+  ["5x", 100, 80],
+] as const;
+
+// Padding row: label, box width, box height, glyph width (Figma, 119:940).
+const PADDING = [
+  ["None", 40, 32, 40],
+  ["Fixed Width", 40, 32, 40],
+  ["Square", 40, 40, 40],
+  ["Roomy", 48, 48, 40],
+] as const;
 
 const STYLES = [
   {
     name: "Regular",
     text: "Outlined, for most of the interface.",
-    src: "icons-regular.png",
+    variant: "regular",
+    names: FA_REGULAR_ORDER,
     alt: "24 outlined icons: classroom, graduation cap, book, calendar, clock, user, chat, bell, video, microphone, PDF file, pen, search, star, heart, gear, trophy, lightbulb, check, info, warning and wallet",
   },
   {
     name: "Solid",
     text: "Filled, for active and selected states.",
-    src: "icons-solid.png",
+    variant: "solid",
+    names: FA_REGULAR_ORDER,
     alt: "The same 24 icons, filled in",
   },
   {
     name: "Duotone",
     text: "Two tones, for empty states and highlights.",
-    src: "icons-duotone.png",
+    variant: "duotone",
+    names: FA_DUOTONE_ORDER,
     alt: "24 two-tone pink icons, with a bookmark and an award instead of the gear and wallet",
   },
-];
+] as const;
 
 export function SystemIcons() {
   return (
@@ -55,46 +84,75 @@ export function SystemIcons() {
             <div
               tabIndex={0}
               role="group"
-              aria-label="Icon scale, scrolls sideways"
+              aria-label="Icon scale from .75x to 5x, scrolls sideways"
               className="-mx-1 overflow-x-auto px-1"
             >
-              <Image
-                src={N + "icons-scale.png"}
-                width={2108}
-                height={210}
-                sizes="1054px"
-                alt="The same icon at nine sizes: .75x, 1x, 1.25x, 1.5x, 2x, 2.5x, 3x, 4x and 5x"
-                className="h-auto w-[1054px] max-w-none"
-              />
+              <div className="flex w-max items-end gap-7">
+                {SCALE.map(([label, w, h]) => (
+                  <div key={label} className="flex flex-col items-center gap-2.5">
+                    <FaIcon
+                      name="screen-users"
+                      variant="solid"
+                      viewBox={GLYPH}
+                      className="text-ink"
+                      style={{ width: w, height: h }}
+                    />
+                    <span className="font-mono text-[13px] leading-[15px] text-muted">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
             <h3 className="font-mono text-[13px] text-muted">Padding</h3>
-            <Image
-              src={N + "icons-padding.png"}
-              width={580}
-              height={146}
-              sizes="290px"
-              alt="The icon with four padding modes: None, Fixed Width, Square and Roomy"
-              className="h-auto w-[290px]"
-            />
+            <div className="flex items-end gap-7">
+              {PADDING.map(([label, w, h, glyph]) => (
+                <div key={label} className="flex flex-col items-center gap-2.5">
+                  <div
+                    className="flex items-center justify-center border border-dashed border-muted/40"
+                    style={{ width: w, height: h }}
+                  >
+                    <FaIcon
+                      name="screen-users"
+                      variant="solid"
+                      viewBox={GLYPH}
+                      className="text-ink"
+                      style={{ width: glyph, height: glyph * 0.8 }}
+                    />
+                  </div>
+                  <span className="font-mono text-[13px] leading-[15px] text-muted">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
 
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STYLES.map(({ name, text, src, alt }, i) => (
+          {STYLES.map(({ name, text, variant, names, alt }, i) => (
             <li key={name} className="flex">
               <Reveal delay={i * 120} className={`${CARD} w-full gap-6`}>
                 <div className="flex flex-col gap-1.5">
                   <h3 className="font-mono text-[13px] text-muted">{name}</h3>
                   <p className="text-sm leading-[normal] text-muted">{text}</p>
                 </div>
-                <Image
-                  src={N + src}
-                  width={608}
-                  height={400}
-                  sizes="304px"
-                  alt={alt}
-                  className="h-auto w-[304px] max-w-full"
-                />
+                <div
+                  role="img"
+                  aria-label={alt}
+                  className={`grid w-[300px] max-w-full grid-cols-6 ${
+                    variant === "duotone" ? "text-(--cs-pink)" : "text-ink"
+                  }`}
+                >
+                  {names.map((n) => (
+                    <FaIcon
+                      key={n}
+                      name={n}
+                      variant={variant}
+                      className="aspect-square w-full"
+                    />
+                  ))}
+                </div>
               </Reveal>
             </li>
           ))}
