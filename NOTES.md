@@ -538,3 +538,6 @@ Nav, Hero and mobile menu were **approved** by Ibrahim before this step.
 
 ## In the products carousel: no vertical scroll (mobile)
 The phone row scrolls sideways only. `overflow-x: auto` makes the vertical axis scroll too, and the cards' slide-up reveal made the content 20px taller than the row. Fixed with `overflow-y-hidden` and `overscroll-x-contain` (no `touch-pan-x`: it blocks vertical swipes, so the page could not scroll with a finger on the row) below 768px (the phones have borders only, no shadows, so nothing is cut).
+
+## Figma to code: motion tiles on mobile
+The spec line ("240ms · ease-out") stays on one line, as in Figma: its size follows the tile width (`8.6cqw`, about 8px at 390, 7px at 360, 6px at 320). Open question for Ibrahim: this is very small text at 360 and below (AA does not set a minimum size, but legibility does); an option is to show one tile per row on the smallest phones.

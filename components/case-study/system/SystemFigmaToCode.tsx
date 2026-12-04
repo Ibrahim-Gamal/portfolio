@@ -131,7 +131,7 @@ export function SystemFigmaToCode() {
               {CURVES.map(({ name, spec, src, size }) => (
                 <li
                   key={name}
-                  className="relative aspect-[152/150] rounded-xl bg-[#f6f7f9] md:aspect-auto md:h-[150px] md:w-[152px]"
+                  className="@container relative aspect-[152/150] rounded-xl bg-[#f6f7f9] md:aspect-auto md:h-[150px] md:w-[152px]"
                 >
                   <span className="absolute top-1 left-3 font-mono text-[10px] leading-[normal] font-medium text-ink md:text-[11px]">
                     {name}
@@ -146,7 +146,7 @@ export function SystemFigmaToCode() {
                       className="absolute inset-[-1.3%] size-[102.6%] max-w-none"
                     />
                   </span>
-                  <span className="absolute bottom-1.5 left-3 right-1 font-mono text-[10px] leading-[1.2] text-muted md:bottom-[8px] md:text-[11px]">
+                  <span className="absolute bottom-1.5 left-[8cqw] font-mono text-[8.6cqw] leading-[1.2] whitespace-nowrap text-muted md:bottom-[8px] md:left-3 md:text-[11px]">
                     {spec}
                   </span>
                 </li>
