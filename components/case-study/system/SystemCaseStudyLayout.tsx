@@ -22,6 +22,7 @@ import { SystemMigration } from "@/components/case-study/system/SystemMigration"
 import { SystemLanded, SystemReflection } from "@/components/case-study/system/SystemReflection";
 import { SystemStatement } from "@/components/case-study/system/SystemStatement";
 import { SystemTypography } from "@/components/case-study/system/SystemTypography";
+import { CaseStudyNext } from "@/components/case-study/CaseStudyNext";
 import { CatCompanion } from "@/components/CatCompanion";
 import { Contact } from "@/components/Contact";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -69,6 +70,7 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemFigmaToCode />
         <SystemLanded />
         <SystemReflection />
+        <CaseStudyNext study={study} />
       </main>
 
       <Contact base="/" />

@@ -38,6 +38,7 @@ export type SystemCaseStudy = {
     mobileVisual: CaseImage;
   };
   statement: string;
+  next: { slug: string; client: string };
   meta: { label: string; value: string }[];
   context: string;
   problem: { statement: string; intro: string; points: string[] };
@@ -114,6 +115,7 @@ export const nagwaDesignSystem: SystemCaseStudy = {
       alt: "The Nagwa Classes website in a browser window and the Nagwa app on a phone",
     },
   },
+  next: { slug: "remontada", client: "Remontada FC" },
   statement:
     "Nagwa System is one design system behind all our products. It gives designers and developers the same colours, the same components and the same names, from the first frame to production.",
   meta: [
