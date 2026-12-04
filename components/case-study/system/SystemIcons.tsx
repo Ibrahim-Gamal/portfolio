@@ -16,17 +16,19 @@ const CARD =
 // glyph itself (27.5 x 22 inside the 50 x 50 box).
 const GLYPH = "11.25 13.75 27.5 22";
 
-// Scale row: label, icon box width and height in px (Figma, 119:875).
+// Scale row: label, icon width and height in px (Figma 119:875 desktop,
+// 199:127 mobile). The last flag marks the steps the mobile design leaves out
+// (2.5x, 4x, 5x): they show from 1024px.
 const SCALE = [
-  [".75x", 12, 12],
-  ["1x", 20, 16],
-  ["1.25x", 25, 20],
-  ["1.5x", 30, 24],
-  ["2x", 40, 32],
-  ["2.5x", 50, 40],
-  ["3x", 60, 48],
-  ["4x", 80, 64],
-  ["5x", 100, 80],
+  [".75x", 15, 12, false],
+  ["1x", 20, 16, false],
+  ["1.25x", 25, 20, false],
+  ["1.5x", 30, 24, false],
+  ["2x", 40, 32, false],
+  ["2.5x", 50, 40, true],
+  ["3x", 60, 48, false],
+  ["4x", 80, 64, true],
+  ["5x", 100, 80, true],
 ] as const;
 
 // Padding row: label, box width, box height, glyph width (Figma, 119:940).
@@ -77,50 +79,56 @@ export function SystemIcons() {
           />
         </Reveal>
 
-        <Reveal className="rounded-3xl border border-line bg-surface p-5 md:p-8">
-          <div className="flex flex-col gap-[18px]">
-            <h3 className="font-mono text-[13px] text-muted">Scale</h3>
-            {/* the row is wider than a phone: it scrolls sideways there */}
+        {/* Scale and Padding (Figma 119:439 desktop, 199:127 mobile). Mobile:
+            28px padding, pink glyphs, smaller labels, the rows spread over
+            the full width, six scale steps. Desktop: dark glyphs, fixed
+            gaps, nine steps (the last three show from 1024px). Both fit the
+            card, so nothing scrolls. */}
+        <Reveal className="rounded-3xl border border-line bg-surface p-7 md:p-8">
+          <div className="flex flex-col gap-6 md:gap-[18px]">
+            <h3 className="font-mono text-[11px] text-muted md:text-[13px]">
+              Scale
+            </h3>
             <div
-              tabIndex={0}
               role="group"
-              aria-label="Icon scale from .75x to 5x, scrolls sideways"
-              className="-mx-1 overflow-x-auto px-1"
+              aria-label="Icon scale from .75x to 5x"
+              className="flex w-full items-end justify-between lg:justify-start lg:gap-7"
             >
-              <div className="flex w-max items-end gap-7">
-                {SCALE.map(([label, w, h]) => (
-                  <div key={label} className="flex flex-col items-center gap-2.5">
-                    <FaIcon
-                      name="screen-users"
-                      variant="solid"
-                      viewBox={GLYPH}
-                      className="text-ink"
-                      style={{ width: w, height: h }}
-                    />
-                    <span className="font-mono text-[13px] leading-[15px] text-muted">
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              {SCALE.map(([label, w, h, extra]) => (
+                <div
+                  key={label}
+                  className={`flex-col items-center gap-1.5 md:gap-2.5 ${extra ? "hidden lg:flex" : "flex"}`}
+                >
+                  <FaIcon
+                    name="screen-users"
+                    variant="solid"
+                    viewBox={GLYPH}
+                    className="text-(--cs-pink) md:text-ink"
+                    style={{ width: w, height: h }}
+                  />
+                  <span className="font-mono text-[10px] leading-[normal] text-muted md:text-[13px] md:leading-[15px]">
+                    {label}
+                  </span>
+                </div>
+              ))}
             </div>
             <h3 className="font-mono text-[13px] text-muted">Padding</h3>
-            <div className="flex items-end gap-7">
+            <div className="flex w-full items-end justify-between md:justify-start md:gap-7">
               {PADDING.map(([label, w, h, glyph]) => (
                 <div key={label} className="flex flex-col items-center gap-2.5">
                   <div
-                    className="flex items-center justify-center border border-dashed border-muted/40"
+                    className="flex items-center justify-center border border-dashed border-[#b9c8dc]"
                     style={{ width: w, height: h }}
                   >
                     <FaIcon
                       name="screen-users"
                       variant="solid"
                       viewBox={GLYPH}
-                      className="text-ink"
+                      className="text-(--cs-pink) md:text-ink"
                       style={{ width: glyph, height: glyph * 0.8 }}
                     />
                   </div>
-                  <span className="font-mono text-[13px] leading-[15px] text-muted">
+                  <span className="font-mono text-[11.5px] leading-[normal] text-muted md:text-[13px] md:leading-[15px]">
                     {label}
                   </span>
                 </div>

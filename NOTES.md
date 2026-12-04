@@ -66,7 +66,15 @@ Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SV
 - The five exported PNGs of the Icons section were removed.
 - Only the Nagwa case study uses them; the rest of the site stays on Lucide. Licence: check that Font Awesome Pro
   allows these SVG paths in a public repo before this goes live.
-- Value not in the tokens: the dashed box in the Padding row is `border-muted/40` (Figma ~#aebbd4).
+- Icons, Scale and Padding card: no scroll bar any more. Mobile follows Figma 199:127: 28px padding, pink glyphs,
+  six scale steps (.75x to 3x), rows spread over the full width, smaller labels (10px, 11.5px). From 1024px all nine
+  steps show, with dark glyphs as on desktop.
+- Value not in the tokens: the dashed box in the Padding row is `#b9c8dc` (from Figma, inline).
+
+### Known sideways overflow between the two designed sizes (not fixed, outside the Figma sizes)
+Found while checking the Scale row: the page is wider than the screen at 320px (the product chips in Principles,
+3px), at 768px (the Meta row, nowrap values) and at 1024px (the five phones in "In the products").
+390px and 1440px are fine. Needs a decision on the tablet layout.
 
 ### Not matched with the design (also in the message to Ibrahim)
 - **Button documentation**: the property list uses Lucide icons instead of the typed glyphs (◇ ◉ ●), and the
