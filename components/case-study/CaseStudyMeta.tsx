@@ -5,7 +5,13 @@ import type { CaseStudy } from "@/lib/case-studies";
 // platform, status. A description list (<dl>), since each value has a label.
 // Desktop: one row spread across the width. Mobile: two columns.
 // Motion: one Reveal around the row (docs/case-study-motion.md).
-export function CaseStudyMeta({ study }: { study: CaseStudy }) {
+export function CaseStudyMeta({
+  study,
+  wideFirst = false,
+}: {
+  study: Pick<CaseStudy, "meta">;
+  wideFirst?: boolean; // first item takes both mobile columns (long role)
+}) {
   return (
     <section
       aria-label="Project details"
@@ -13,8 +19,11 @@ export function CaseStudyMeta({ study }: { study: CaseStudy }) {
     >
       <Reveal className="mx-auto max-w-[1120px]">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:justify-between md:gap-6">
-          {study.meta.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-1.5 md:gap-2">
+          {study.meta.map(({ label, value }, i) => (
+            <div
+              key={label}
+              className={`flex flex-col gap-1.5 md:gap-2 ${wideFirst && i === 0 ? "col-span-2 md:col-span-1" : ""}`}
+            >
               <dt className="font-mono text-[13px] leading-[17px] text-muted md:text-sm md:leading-[18px]">
                 {label}
               </dt>

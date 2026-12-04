@@ -3,6 +3,12 @@
 // copy. Only real facts here: text comes from the Figma case study pages.
 //
 // Remontada: Figma page "Case study · Remontada" (desktop 94:23, mobile 104:607).
+// Nagwa Design System has its own file (different sections): lib/nagwa-design-system.ts.
+
+import {
+  nagwaDesignSystem,
+  type SystemCaseStudy,
+} from "@/lib/nagwa-design-system";
 
 export type CaseImage = {
   src: string;
@@ -27,6 +33,7 @@ export type ReflectionColumn = {
 };
 
 export type CaseStudy = {
+  layout: "product"; // the product layout (CaseStudyLayout.tsx)
   slug: string;
   accent: string; // per-project accent (tag dot, numbers, core card)
   tint: string; // light accent background (every other decision card)
@@ -99,6 +106,7 @@ const screen = (name: string, alt: string): CaseImage => ({
 
 export const caseStudies: CaseStudy[] = [
   {
+    layout: "product",
     slug: "remontada",
     accent: "#3478f5",
     tint: "#eaf1fe",
@@ -421,6 +429,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// Every case study page: the product layout (Remontada) or the system
+// layout (Nagwa Design System, content in lib/nagwa-design-system.ts).
+export type CaseStudyEntry = CaseStudy | SystemCaseStudy;
+
+const entries: CaseStudyEntry[] = [...caseStudies, nagwaDesignSystem];
+
 export function getCaseStudy(slug: string) {
-  return caseStudies.find((study) => study.slug === slug);
+  return entries.find((study) => study.slug === slug);
 }
