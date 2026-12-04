@@ -36,12 +36,25 @@ Other values used by this page that are **not** global tokens (each is commented
   10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
 - Fonts used only for specimens: Noto Sans, and Droid Arabic Naskh from `app/fonts` via `next/font/local` (`system/fonts.ts`, not preloaded).
 
-### Mobile update (Statement and Meta)
-- Statement floats are now `m-float-join-session`, `m-float-today`, `m-float-toast-developer` (Figma 220:73, 220:77,
-  220:98), exported rotated (-6, 8, 2 degrees) and placed in their Figma boxes. The toast is anchored to the bottom
-  so it can't touch the text on small phones. Mobile padding is now 56 top / 96 bottom, as in Figma.
-  Desktop floats still use the earlier art (`m-float-button`, `m-float-status-tag`, `m-float-toast`).
-- Meta on mobile: #F6F8FB background, no top or bottom border, 32px padding. Desktop is unchanged.
+### Mobile update (Statement, Meta, System map, Principles) and the shadow rule
+- Statement floats: `m-float-join-session`, `m-float-today`, `m-float-toast-developer` (Figma 220:73, 220:77, 220:98).
+  They are the raw Figma images (transparent space around the art, so shadows and strokes are whole), filled into
+  their Figma box and rotated in CSS (-6, 8, 2 degrees), placed by the rotated bounding box. The section does not
+  clip them. The toast is anchored to the bottom so it can't touch the text on small phones. Mobile padding is
+  56 top / 96 bottom, as in Figma. Desktop floats still use the earlier art (not changed on purpose).
+- Meta on mobile: #F6F8FB (`--cs-meta-bg`), no top or bottom border, 32px padding. Desktop is unchanged.
+- System map, Molecule: the stage is 180px high on mobile (it was 220), so the message image is centred
+  (Figma: 158 x 72 at 95, 54). Desktop stays 220. Tablets use 3 columns (5 columns from 1280px), because five
+  columns are narrower than the 150px phone.
+- Principles, "One colour per product": on mobile there is no card, the phones sit on the page like in Figma, so
+  their shadows (0 11 27.5) show in full. The card with the cropped phones is kept from the md breakpoint.
+- **Rule for this page:** anything with a shadow or a stroke must not have a parent that cuts it with
+  `overflow: hidden`. I checked every element with a shadow or border against every clipping parent (390, 768, 1024,
+  1280, 1440). Fixed: Principles card (mobile), Hero stage (now only the bottom is cropped, by clip-path with 80px
+  open on the other sides), the duplicate clip inside the chapter bands. Left on purpose, because the phone itself
+  is cropped there and only the shadow below the crop is lost: the Hero stage bottom, the Principles card bottom on
+  desktop, the System map "Page" stage (its shadow tail also loses 8px at the very top on phones), and the phone
+  in the "Next project" card. Chapter band circles are cut by the section itself, which is allowed.
 
 ### Font Awesome on this page (exception to "Lucide only")
 Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**

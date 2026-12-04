@@ -86,8 +86,10 @@ export function SystemHero({ study }: { study: SystemCaseStudy }) {
           className="block h-auto w-full md:hidden"
         />
 
-        {/* Desktop: browser + phone on a 1120 × 560 stage */}
-        <div className="@container relative hidden aspect-[1120/560] w-full overflow-hidden md:block">
+        {/* Desktop: browser + phone on a 1120 × 560 stage. Both rise out of the
+            clouds, so only the bottom edge crops them (clip-path). The sides
+            and top are left open (80px), so their shadows show in full. */}
+        <div className="@container relative hidden aspect-[1120/560] w-full [clip-path:inset(-80px_-80px_0_-80px)] md:block">
           <div className="absolute top-[12.857%] left-0 aspect-[880/620] w-[78.571%] overflow-hidden rounded-frame border-[1.5px] border-ink bg-surface shadow-[0_18px_44px_0_rgb(13_38_89/0.16)]">
             <Image
               src={browser.src}

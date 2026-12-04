@@ -153,30 +153,33 @@ export function SystemPrinciples({ study }: { study: SystemCaseStudy }) {
           ))}
         </ul>
 
-        {/* Principle 03 in practice: the same screen in two products */}
+        {/* Principle 03 in practice: the same screen in two products. On mobile
+            (Figma 197:103) the phones sit straight on the page, no card, so
+            nothing clips their shadows. From md the card crops the phones at
+            its bottom edge on purpose. */}
         <Reveal>
-          <div className="flex h-[640px] flex-col gap-6 overflow-hidden rounded-card border border-line bg-bg px-4 pt-8 md:h-[460px] md:flex-row md:px-10 md:pt-10">
-            <div className="flex flex-col gap-3 md:min-w-0 md:flex-1 md:pt-6">
+          <div className="flex flex-col gap-3 md:h-[460px] md:flex-row md:gap-6 md:overflow-hidden md:rounded-card md:border md:border-line md:bg-bg md:px-10 md:pt-10">
+            <div className="flex flex-col gap-3 pt-6 md:min-w-0 md:flex-1">
               <p className="font-mono text-[13px] leading-[normal] text-muted">
                 {practice.label}
               </p>
-              <h3 className="font-display text-[28px] leading-[normal] font-semibold tracking-[-0.025em] text-ink md:text-[32px]">
+              <h3 className="font-display text-[26px] leading-[normal] font-semibold tracking-[-0.025em] text-ink md:text-[32px]">
                 {practice.title}
               </h3>
               <p className="text-base leading-[1.55] text-muted">
                 {practice.body}
               </p>
             </div>
-            <div className="flex shrink-0 justify-center gap-3 md:gap-6">
+            <div className="flex shrink-0 justify-center gap-[13px] md:gap-6">
               {practice.phones.map(({ product, dot, image }) => (
                 <div
                   key={product}
-                  className="flex flex-col items-center gap-3"
+                  className="flex min-w-0 flex-1 flex-col items-center gap-2.5 md:flex-none md:gap-3"
                 >
                   <ProductChip dot={dot} tall>
                     {product}
                   </ProductChip>
-                  <div className="relative h-[357.5px] w-[165px] shrink-0 overflow-hidden rounded-[19px] border-[1.5px] border-ink shadow-[0_16px_40px_0_rgb(13_38_89/0.16)] md:h-[520px] md:w-[240px] md:rounded-[27px]">
+                  <div className="relative aspect-[165/357.5] w-full max-w-[165px] shrink-0 overflow-hidden rounded-[18.56px] border-[1.03px] border-ink shadow-[0_11px_27.5px_0_rgb(13_38_89/0.16)] md:aspect-auto md:h-[520px] md:w-[240px] md:max-w-none md:rounded-[27px] md:border-[1.5px] md:shadow-[0_16px_40px_0_rgb(13_38_89/0.16)]">
                     <Image
                       src={image.src}
                       alt={image.alt}

@@ -171,7 +171,7 @@ function Deco({ chapter }: { chapter: Chapter }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      className="pointer-events-none absolute inset-0 select-none"
     >
       {/* Mobile set */}
       <div className="absolute inset-0 md:hidden">

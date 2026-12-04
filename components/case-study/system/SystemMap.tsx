@@ -7,7 +7,9 @@ import { SectionHead } from "@/components/case-study/system/SectionHead";
 // token to a full page. The molecule, organism and page are screenshots
 // (img / … nodes); the token dot and the button are drawn in code.
 // Per-project values (not site tokens): the #f6f7f9 stage grey, 20px card
-// radius. Desktop: five columns; mobile: one column.
+// radius. Five columns from 1280px (three on tablets, where five would be narrower than the 150px phone), stage 220px high; mobile: one column, stage
+// 180px high, with the image centred in it (as Figma). The Page stage crops
+// the phone at its bottom edge on purpose (the phone "peeks").
 // Motion: one Reveal per card, 120ms apart.
 
 const N = "/images/work/nagwa/";
@@ -62,7 +64,7 @@ function Stage({ i }: { i: number }) {
       );
     default:
       return (
-        <div className="relative h-[196px] w-[150px] self-start translate-y-6">
+        <div className="relative h-[196px] w-[150px] translate-y-1 self-start md:translate-y-6">
           <div className="absolute inset-x-0 top-0 h-[240px] overflow-hidden rounded-[17px] shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
             <Image
               src={N + "nagwa-app-home.webp"}
@@ -102,14 +104,14 @@ export function SystemMap() {
             intro="The library is built in layers. Each layer is made only from the one before it, so a change at the bottom reaches every screen at the top."
           />
         </Reveal>
-        <ol className="grid grid-cols-1 gap-4 md:grid-cols-5">
+        <ol className="grid grid-cols-1 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {LAYERS.map(({ tag, title, text }, i) => (
             <li key={tag} className="flex">
               <Reveal
                 delay={i * 120}
                 className="flex w-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface"
               >
-                <div className="flex h-[220px] items-center justify-center overflow-hidden bg-[#f6f7f9]">
+                <div className="flex h-[180px] items-center justify-center overflow-hidden bg-[#f6f7f9] md:h-[220px]">
                   <Stage i={i} />
                 </div>
                 <div className="flex flex-col items-start gap-2 px-[18px] pt-4 pb-5">

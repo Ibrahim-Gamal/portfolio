@@ -20,6 +20,38 @@ const N = "/images/work/nagwa/";
 // (top), as in Figma.
 const pct = (px: number) => `${(px / 1120) * 100}%`;
 
+// One mobile float: the rotated bounding box from Figma (outer), the unrotated
+// image box turned by `inner` (rotation), the picture filling it like Figma's
+// "fill" mode (object-cover).
+function FloatBox({
+  className,
+  src,
+  size,
+  inner,
+}: {
+  className: string;
+  src: string;
+  size: [number, number];
+  inner: string;
+}) {
+  return (
+    <div
+      className={`pointer-events-none absolute flex items-center justify-center ${className}`}
+    >
+      <div className={`relative flex-none ${inner}`}>
+        <Image
+          src={N + src}
+          alt=""
+          width={size[0]}
+          height={size[1]}
+          sizes="300px"
+          className="absolute inset-0 size-full max-w-none object-cover"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function SystemStatement({ study }: { study: SystemCaseStudy }) {
   return (
     <section
@@ -103,33 +135,33 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
       </div>
 
       {/* Mobile floats (below 768px): "img / m-float-join-session", "m-float-today"
-          and "m-float-toast-developer" (Figma 220:73, 220:77, 220:98). The art
-          is exported already rotated (-6, 8 and 2 degrees), so each image sits
-          in its rotated box from Figma: width and position as designed. The
-          sides are anchored left / right, and the toast to the bottom (it sits
-          in the bottom padding), so a longer sentence on a small phone never
+          and "m-float-toast-developer" (Figma 220:73, 220:77, 220:98). Each
+          image has transparent space around the art, so its shadow and
+          strokes are whole; it fills its Figma box and is rotated in CSS
+          (-6, 8 and 2 degrees). The outer box is the rotated bounding box
+          from Figma. Nothing between the images and the section clips them
+          (no overflow-hidden here), and they are decoration only. The sides
+          are anchored left / right, and the toast to the bottom (it sits in
+          the bottom padding), so a longer sentence on a small phone never
           runs into them. */}
       <div aria-hidden="true" className="md:hidden">
-        <Image
-          src={N + "m-float-join-session.webp"}
-          alt=""
-          width={237}
-          height={118}
-          className="pointer-events-none absolute top-[6.08px] left-4 h-auto w-[118.29px] max-w-none"
+        <FloatBox
+          className="top-[-9.53px] left-1 h-[87.13px] w-[145.87px]"
+          src="m-float-join-session.webp"
+          size={[523, 283]}
+          inner="h-[73px] w-[139px] -rotate-6"
         />
-        <Image
-          src={N + "m-float-today.webp"}
-          alt=""
-          width={163}
-          height={107}
-          className="pointer-events-none absolute top-[22px] right-[22.74px] h-auto w-[81.25px] max-w-none"
+        <FloatBox
+          className="top-[10px] right-[9.99px] h-[81.53px] w-[110.47px]"
+          src="m-float-today.webp"
+          size={[381, 257]}
+          inner="h-[68px] w-[102px] rotate-8"
         />
-        <Image
-          src={N + "m-float-toast-developer.webp"}
-          alt=""
-          width={546}
-          height={121}
-          className="pointer-events-none absolute right-[39.17px] bottom-[18.57px] h-auto w-[272.62px] max-w-none"
+        <FloatBox
+          className="right-[27.18px] bottom-[5.79px] h-[84.22px] w-[296.4px]"
+          src="m-float-toast-developer.webp"
+          size={[1232, 308]}
+          inner="h-[74px] w-[294px] rotate-2"
         />
       </div>
     </section>
