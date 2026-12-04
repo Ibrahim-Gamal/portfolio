@@ -15,19 +15,19 @@ export function CaseStudyMeta({
   return (
     <section
       aria-label="Project details"
-      className="border-y border-line px-5 py-9 md:px-10 md:py-14"
+      className={`border-y border-line px-5 md:px-10 md:py-14 ${wideFirst ? "bg-surface py-[52px] md:bg-transparent" : "py-9"}`}
     >
       <Reveal className="mx-auto max-w-[1120px]">
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:justify-between md:gap-6">
+        <dl className={`grid grid-cols-2 gap-x-4 md:flex md:justify-between md:gap-6 ${wideFirst ? "gap-y-6" : "gap-y-5"}`}>
           {study.meta.map(({ label, value }, i) => (
             <div
               key={label}
               className={`flex flex-col gap-1.5 md:gap-2 ${wideFirst && i === 0 ? "col-span-2 md:col-span-1" : ""}`}
             >
-              <dt className="font-mono text-[13px] leading-[17px] text-muted md:text-sm md:leading-[18px]">
+              <dt className={`font-mono text-muted md:text-sm md:leading-[18px] ${wideFirst ? "text-sm leading-[18px]" : "text-[13px] leading-[17px]"}`}>
                 {label}
               </dt>
-              <dd className="text-[15px] leading-[1.35] font-medium text-ink md:text-base md:leading-[21px] md:whitespace-nowrap">
+              <dd className={`font-medium text-ink md:text-base md:leading-[21px] md:whitespace-nowrap ${wideFirst ? "text-base leading-[21px]" : "text-[15px] leading-[1.35]"}`}>
                 {value}
               </dd>
             </div>
