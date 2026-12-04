@@ -8,9 +8,14 @@ export type Project = {
   title: string; // card title
   meta: string; // "Category · Year"
   coverBg: string; // card background (per-project token)
-  device: "browser" | "phone";
-  screen: { src: string; width: number; height: number; alt: string };
+  // "browser-phone": the browser plus a phone overlapping its bottom right
+  // corner (Figma "Project cover", Device = "Browser + Phone", 235:22)
+  device: "browser" | "phone" | "browser-phone";
+  screen: Screen;
+  phoneScreen?: Screen; // the phone's screen, for "browser-phone"
 };
+
+type Screen = { src: string; width: number; height: number; alt: string };
 
 export const projects: Project[] = [
   {
@@ -19,12 +24,18 @@ export const projects: Project[] = [
     title: "One source of truth for design and code",
     meta: "Design system · 2026",
     coverBg: "#fce6f0",
-    device: "browser",
+    device: "browser-phone",
     screen: {
       src: "/images/work/nagwa-screen.png",
-      width: 1305,
-      height: 4096,
+      width: 976,
+      height: 692,
       alt: "Screenshot of the Nagwa Classes website",
+    },
+    phoneScreen: {
+      src: "/images/work/nagwa/nagwa-app-home.webp",
+      width: 600,
+      height: 1300,
+      alt: "Home screen of the Nagwa Classes mobile app",
     },
   },
   {

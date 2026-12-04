@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaseStudyLayout } from "@/components/case-study/CaseStudyLayout";
+import { SystemCaseStudyLayout } from "@/components/case-study/system/SystemCaseStudyLayout";
 import { Signature } from "@/components/Signature";
 import { Pill } from "@/components/ui/Pill";
 import { getCaseStudy } from "@/lib/case-studies";
@@ -46,6 +47,7 @@ async function CaseStudyRoute({
   if (!project) notFound();
 
   const study = getCaseStudy(slug);
+  if (study?.layout === "system") return <SystemCaseStudyLayout study={study} />;
   if (study) return <CaseStudyLayout study={study} />;
 
   return <Placeholder project={project} />;

@@ -9,8 +9,11 @@
 // the night-sky Contact section comes up: there it would cover the text, a
 // dark cat barely shows, and another cat already sleeps on the divider.
 //
-// - Decorative: aria-hidden, and pointer-events-none so it never blocks a
-//   click. No close button.
+// - It is now a "Back to top" button (Ibrahim's call): click, Enter or Space
+//   scrolls to the top of the page. The drawing inside is aria-hidden; the
+//   button has the label. Only the cat itself takes clicks (plus a few px
+//   around it), so it never covers other controls. While tucked away it is
+//   `invisible`, so it can't be clicked or tabbed to. No close button.
 // - 84px wide on desktop (Figma), 56px on small screens.
 // - prefers-reduced-motion: it appears and disappears without sliding.
 //
@@ -27,6 +30,7 @@ function Part({ file, inset }: { file: string; inset: string }) {
       <img
         src={`/images/cat/${file}.svg`}
         alt=""
+        aria-hidden="true"
         className="absolute inset-0 block size-full max-w-none"
       />
     </div>
@@ -64,33 +68,45 @@ export function CatCompanion() {
 
   const peeking = pastHeader && !atContact;
 
+  // Smooth scroll, or an instant jump when the visitor asks for less motion.
+  const toTop = () => {
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
-    <div
-      aria-hidden="true"
+    <button
+      type="button"
+      onClick={toTop}
+      aria-label="Back to top"
       data-cat-companion={peeking ? "peeking" : "hidden"}
       // translate-y-[110%] puts the whole cat (ears too) below the edge.
       // "invisible" is delayed by the transition, so it slides out first.
-      className={`pointer-events-none fixed right-3 bottom-0 z-20 aspect-[84/56.61] w-14 transition-[translate,visibility] duration-500 select-none motion-reduce:transition-none md:right-8 md:w-[84px] ${
+      className={`fixed right-3 bottom-0 z-20 block aspect-[84/56.61] w-14 cursor-pointer rounded-t-[20px] transition-[translate,visibility] duration-500 select-none motion-reduce:transition-none md:right-8 md:w-[84px] ${
         peeking
-          // ease-out: it rises straight into its place, with no overshoot
-          // (a bounce would lift it off the edge and show a gap under it)
-          ? "visible translate-y-0 ease-out"
+          ? // ease-out: it rises straight into its place, with no overshoot
+            // (a bounce would lift it off the edge and show a gap under it)
+            "visible translate-y-0 ease-out"
           : "invisible translate-y-[110%] ease-in"
       }`}
     >
-      {/* Ears (each SVG is a little larger than its box, for the stroke) */}
-      <Part file="peek-ear-left" inset="14.52% 53.18% 37.85% 25.28%" />
-      <Part file="peek-ear-right" inset="14.52% 27.29% 39.53% 51.88%" />
-      <Part file="peek-body" inset="34.38% 18.88% 0 17.71%" />
-      {/* Eyes, pupils, nose */}
-      <Part file="peek-eye" inset="58.44% 56.43% 27.19% 33.85%" />
-      <Part file="peek-eye" inset="58.44% 35.3% 27.19% 54.98%" />
-      <Part file="peek-pupil" inset="60% 58.97% 33.12% 36.38%" />
-      <Part file="peek-pupil" inset="60% 37.83% 33.12% 57.52%" />
-      <Part file="peek-nose" inset="76.56% 48.61% 19.53% 47.16%" />
-      {/* Paws on the screen edge */}
-      <Part file="peek-paw" inset="89.06% 63.41% -4.69% 15.46%" />
-      <Part file="peek-paw" inset="89.06% 16.91% -4.69% 61.96%" />
-    </div>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {/* Ears (each SVG is a little larger than its box, for the stroke) */}
+        <Part file="peek-ear-left" inset="14.52% 53.18% 37.85% 25.28%" />
+        <Part file="peek-ear-right" inset="14.52% 27.29% 39.53% 51.88%" />
+        <Part file="peek-body" inset="34.38% 18.88% 0 17.71%" />
+        {/* Eyes, pupils, nose */}
+        <Part file="peek-eye" inset="58.44% 56.43% 27.19% 33.85%" />
+        <Part file="peek-eye" inset="58.44% 35.3% 27.19% 54.98%" />
+        <Part file="peek-pupil" inset="60% 58.97% 33.12% 36.38%" />
+        <Part file="peek-pupil" inset="60% 37.83% 33.12% 57.52%" />
+        <Part file="peek-nose" inset="76.56% 48.61% 19.53% 47.16%" />
+        {/* Paws on the screen edge */}
+        <Part file="peek-paw" inset="89.06% 63.41% -4.69% 15.46%" />
+        <Part file="peek-paw" inset="89.06% 16.91% -4.69% 61.96%" />
+      </span>
+    </button>
   );
 }

@@ -52,6 +52,19 @@
      column holds its screens twice, so moving by half loops seamlessly. */
   --animate-drift-up: drift-up 60s linear infinite;
   --animate-drift-down: drift-down 60s linear infinite;
+  /* Nagwa case study hero: white clouds drift right to left, forever. The
+     track holds two copies, so moving by half lines the second copy up where
+     the first began. Gives `animate-clouds`. */
+  --animate-clouds: clouds 60s linear infinite;
+}
+
+@keyframes clouds {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
 }
 
 @keyframes drift-up {

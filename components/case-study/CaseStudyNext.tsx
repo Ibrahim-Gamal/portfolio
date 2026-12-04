@@ -10,7 +10,7 @@ import { getProject } from "@/lib/projects";
 // mobile, ProjectCard's own caption under the card is the whole text.
 // Motion (docs/case-study-motion.md): one Reveal around the row; the hover
 // comes from ProjectCard.
-export function CaseStudyNext({ study }: { study: CaseStudy }) {
+export function CaseStudyNext({ study }: { study: Pick<CaseStudy, "next"> }) {
   const project = getProject(study.next.slug);
   if (!project) return null;
 

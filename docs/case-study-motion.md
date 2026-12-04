@@ -1,5 +1,7 @@
 # Case study page: motion spec (Remontada first, then Nagwa)
 
+> Nagwa Design System follows the same rules. Its extras are listed at the bottom (hero clouds, journey carousel).
+
 Goal: the case study pages move exactly like the Home page. **Reuse what already exists, add no new libraries,
 and create only one new animation (the screen wall).** Figma: page "Case study · Remontada", frame 94:23.
 
@@ -68,3 +70,22 @@ Anything that moves on its own for more than 5s needs a way to pause it (WCAG 2.
 - App screens, slides and the Before image are images (`img / …` layers in Figma), shown with `next/image`.
   They are not UI to rebuild.
 - Build one section at a time and stop for review, as in CLAUDE.md.
+
+## Nagwa Design System: what is different
+
+Page: `/work/nagwa-design-system`, layout `components/case-study/system/SystemCaseStudyLayout.tsx`
+(Figma "Case study · Nagwa Design System", desktop 114:23, mobile 196:14475).
+
+- **Hero clouds** (the one new animation): white clouds along the bottom of the hero drift right → left, forever.
+  Two copies side by side in a `w-max` row, `translate: 0 → -50%`, **60s linear infinite** (`--animate-clouds` +
+  `@keyframes clouds` in `globals.css`). Only `motion-safe:` animates, so reduced motion is static.
+  Decorative: `aria-hidden`, `alt=""`.
+  Known gap: it moves for more than 5s, so WCAG 2.2.2 wants a pause control. Figma has none; not added (ask Ibrahim).
+- **Chapter bands** (pink, blue, green): the background shapes are decoration only (`aria-hidden`,
+  `pointer-events-none`, low opacity), static.
+- **In the product (mobile)**: the five phones are a horizontal carousel with `scroll-snap` (`snap-x snap-mandatory`,
+  `snap-start`). The scroller is a focusable `ol` (`tabIndex=0`, `aria-label`) so the keyboard can scroll it, and the
+  page itself never scrolls sideways. On desktop it is a plain row with chevrons between the steps.
+- **Icons "Scale" row** scrolls sideways inside its card on phones (same focusable-scroller pattern).
+- Stagger as elsewhere: cards `delay={i * 120}`; wider grids use `(i % columns) * 120`.
+- Everything else reuses `Reveal`, `ProjectCard` (next project: Remontada), `SiteHeader`, `CatCompanion`, `Contact`.

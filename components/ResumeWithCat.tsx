@@ -27,7 +27,7 @@ export function ResumeWithCat() {
             stay crisp at this size (CLAUDE.md). */}
         <Image
           src="/images/hero/cat-awake-48.svg"
-          alt=""
+          alt="" aria-hidden="true"
           width={48}
           height={29}
           className="h-auto w-full md:hidden"
@@ -36,14 +36,14 @@ export function ResumeWithCat() {
         {/* Desktop: sleeping, crossfades to awake on hover / focus */}
         <Image
           src="/images/hero/cat-sleeping.svg"
-          alt=""
+          alt="" aria-hidden="true"
           width={64}
           height={38}
           className="hidden h-auto w-full transition-opacity duration-200 group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none md:block"
         />
         <Image
           src="/images/hero/cat-awake.svg"
-          alt=""
+          alt="" aria-hidden="true"
           width={64}
           height={38}
           className="absolute inset-0 hidden h-auto w-full opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none md:block"

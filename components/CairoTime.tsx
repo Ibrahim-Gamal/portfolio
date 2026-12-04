@@ -26,8 +26,13 @@ export function CairoTime({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <span className={className}>
-      <time>{time ?? "--:--"}</time> local time
+    // Until the browser has the time, the line is invisible and hidden from
+    // screen readers (it keeps its size, so nothing jumps when it appears).
+    <span
+      className={`${className}${time ? "" : " invisible"}`}
+      aria-hidden={time ? undefined : true}
+    >
+      <time>{time ?? "00:00"}</time> local time
     </span>
   );
 }
