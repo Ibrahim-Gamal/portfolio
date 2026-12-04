@@ -15,6 +15,7 @@ import { SystemIcons } from "@/components/case-study/system/SystemIcons";
 import { SystemLayoutScale } from "@/components/case-study/system/SystemLayoutScale";
 import { SystemMap } from "@/components/case-study/system/SystemMap";
 import { SystemProducts } from "@/components/case-study/system/SystemProducts";
+import { SystemWebsite } from "@/components/case-study/system/SystemWebsite";
 import { SystemStatement } from "@/components/case-study/system/SystemStatement";
 import { SystemTypography } from "@/components/case-study/system/SystemTypography";
 import { CatCompanion } from "@/components/CatCompanion";
@@ -57,6 +58,8 @@ export function SystemCaseStudyLayout({ study }: { study: SystemCaseStudy }) {
         <SystemBento />
         <SystemButtonDocs />
         <SystemProducts />
+        <SystemWebsite />
+        <ChapterBand chapter={3} />
       </main>
 
       <Contact base="/" />
