@@ -4,6 +4,69 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-12-04: Nagwa Design System case study (`/work/nagwa-design-system`)
+
+Figma page "Case study · Nagwa Design System": desktop 114:23 (1440), mobile 196:14475 (390).
+Same pattern as Remontada, but this page has its own sections, so it has its own type and layout:
+`lib/nagwa-design-system.ts` (content), `components/case-study/system/*` (one file per section),
+`SystemCaseStudyLayout.tsx` (order of sections). `lib/case-studies.ts` looks the slug up in both lists and
+`app/work/[slug]/page.tsx` picks the layout from `layout: "system"`. The Nagwa card on Home already links here.
+
+### Done (all 28 sections, in Figma order)
+Hero (drifting clouds) → Statement → Meta → Context → The problem → Principles → Chapter 1 (pink) → Colour →
+Typography → Layout, spacing and radius → Icons → Chapter 2 (blue) → System map → Anatomy → Components bento →
+Button documentation → In the product (mobile: horizontal scroll-snap carousel) → On the website → Chapter 3
+(green) → Migration → Code → Figma to code → What landed → Reflection → Next project (Remontada) → Contact (shared).
+- Images: every `img / …` node exported from Figma (WebP in `public/images/work/nagwa/`). Sections that are live
+  component instances in Figma (Anatomy card, bento stages, button variants, icon grids) are exported the same way.
+- Reused: `Reveal`, `ProjectCard` (via `CaseStudyNext`), `SiteHeader`, `CatCompanion`, `Contact`, `hover-underline`.
+- `CaseStudyMeta` got a `wideFirst` option (Role takes both mobile columns, label 14 / value 16);
+  `CaseStudyNext` now needs only `{ next }`.
+- Checks: `npm run build` and ESLint pass; no console errors or 404s at 1440 and 390; no sideways scroll at 390;
+  one `h1`. Desktop section heights are within a few px of Figma (see "Not matched").
+
+### Per-project tokens (decided with Ibrahim: not added to the global tokens)
+Set once on the page wrapper (`SystemCaseStudyLayout.tsx`, values in `lib/nagwa-design-system.ts`):
+`--cs-accent` / `--cs-pink` #E51D74, `--cs-blue` #026BB0, `--cs-green` #78B517, `--cs-divider` #CCD1DB.
+Other values used by this page that are **not** global tokens (each is commented in its file):
+- Greys / tints: #F6F7F9 (stage and some section grey), #E0E3E8 (card border in Figma to code), #EEF6FC and
+  #F6F9FD tints, #B9C8DC (bar grey), #16243A (code window header), #85CEFF (code headings), #FCEDF5 / #FCF0F0 /
+  #EDF7E3 (pink, red, green code tints), #CC2626, #4D800F, #598C14, #E8F5DB, #333 (outline button), #040404 (phone notch).
+- Radii: 20 (cards in the documentation sections), 22 (journey phones), 24 (some cards), 17 (system-map phone),
+  10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
+- Fonts used only for specimens: Noto Sans, Noto Naskh Arabic (`system/fonts.ts`, not preloaded).
+
+### Not matched with the design (also in the message to Ibrahim)
+- **Icons**: Figma uses Font Awesome Pro; the site only uses Lucide. The glyph grids are images. The property list
+  in Button documentation uses Lucide icons instead of the typed glyphs (◇ ◉ ●).
+- **Chapter bands**: decoration uses Lucide icons / text glyphs, not Font Awesome.
+- **Arabic**: Noto Naskh Arabic instead of Droid Arabic Naskh (not on Google Fonts).
+- **Mobile heights** that differ from Figma: Layout (mine 1548, Figma 1269: Figma shrinks the desktop cards to
+  about 7px text; I kept it readable), Icons, System map, Components bento, Button documentation, Colour,
+  Typography, Principles (20 to 280px). The mobile art is otherwise the Figma export.
+- **Hero**: the phone image is 375×812 (1.5x of the layer, no bigger source). Desktop "statement" floats reuse the
+  mobile art (no desktop image layers). The browser export in Figma was broken, so the raw 1760px image is used.
+- **Clouds**: two copies translate -50% (60s). The seam is invisible in my test, but check on a very wide screen.
+- **Guessed values** (the Figma value was not read): Don't chip colours (taken from the red scale), window dots in
+  the SKILL.md card, anatomy callout radius, anatomy dot-grid colour (ink at 20%).
+- **Contrast (design values, not changed)**: white on green #78B517 is 2.49:1 (Chapter 3 band, "Enroll now" Reports
+  button); white on pink #E51D74 and pink text on white are 4.41:1; pink on its tint 3.9:1; Do chip 3.57:1;
+  "+ Now" label 4.31:1. Mobile labels in the motion curves are 10px.
+- **Pause control**: the clouds move for more than 5s, so WCAG 2.2.2 wants one (the logos marquee and the screen
+  wall have `PauseButton`). Figma has none for the clouds, so I did not add one.
+
+### Next
+- Ibrahim reviews the page on desktop and phone; decide on the contrast values and the clouds pause button.
+- Replace the mobile-only approximations above if the Figma mobile art for them is exported.
+- Real company logos for the Home marquee are still open (see older notes).
+
+### Open questions
+- Add the pause button to the hero clouds (same one as the marquee)?
+- OK to leave the contrast values as designed, or should I propose AA-safe versions (e.g. green 700 #518203 for text)?
+- Font Awesome Pro: keep the icon grids as images, or draw the Lucide equivalents?
+
+---
+
 ## 2026-12-01: Remontada case study, section by section
 
 Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop 94:23, mobile 104:607.
