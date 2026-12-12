@@ -73,7 +73,7 @@ export function NovastaxHero() {
             sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 29vw"
             border={2}
             preload
-            className="absolute top-[46.667%] left-[68%] w-[32%] md:top-[25%] md:left-[76.79%] md:w-[22.32%]"
+            className="absolute top-[46.667%] left-[67.3%] w-[32%] md:top-[25%] md:left-[76.79%] md:w-[22.32%]"
           />
         </div>
       </div>

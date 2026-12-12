@@ -87,8 +87,10 @@ export function ScreenWall({
                     figmaFrame ? (
                       <div
                         key={src}
-                        className="@container relative mb-3 aspect-[168/373] w-full overflow-hidden rounded-xl bg-white md:mb-[max(20px,1.39vw)] md:rounded-[18px]"
+                        className="@container relative mb-3 aspect-[168/373] w-full rounded-xl bg-white md:mb-[max(20px,1.39vw)] md:rounded-[18px]"
+                        style={{ boxShadow: "0 0 0 1.19cqw #101f38" }}
                       >
+                        <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
                         <Image
                           src={src}
                           alt="" aria-hidden="true"
@@ -100,10 +102,7 @@ export function ScreenWall({
                           className="absolute top-0 left-0 w-full object-cover object-top"
                           style={{ height: fullHeight.includes(src) ? "100%" : `${(364 / 373) * 100}%` }}
                         />
-                        <span
-                          className="pointer-events-none absolute inset-0 rounded-[inherit]"
-                          style={{ boxShadow: "inset 0 0 0 1.19cqw #101f38" }}
-                        />
+                        </div>
                       </div>
                     ) : (
                       <Image
