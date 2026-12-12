@@ -87,21 +87,25 @@ export function ScreenWall({
                     figmaFrame ? (
                       <div
                         key={src}
-                        className="@container relative mb-3 aspect-[168/373] w-full rounded-xl bg-white md:mb-[max(20px,1.39vw)] md:rounded-[18px]"
-                        style={{ boxShadow: "0 0 0 1.19cqw #101f38" }}
+                        className="@container mb-3 aspect-[390/844] w-full md:mb-[max(20px,1.39vw)]"
                       >
-                        <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-                        <Image
-                          src={src}
-                          alt="" aria-hidden="true"
-                          width={fullHeight.includes(src) ? 1024 : 1170}
-                          height={fullHeight.includes(src) ? 2274 : 2532}
-                          sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
-                          quality={90}
-                          loading={near ? "eager" : "lazy"}
-                          className="absolute top-0 left-0 w-full object-cover object-top"
-                          style={{ height: fullHeight.includes(src) ? "100%" : `${(364 / 373) * 100}%` }}
-                        />
+                        {/* The ring is drawn on the inner layer: cqw is measured
+                            against an ancestor container, so it has to sit
+                            inside the @container above, not on it. */}
+                        <div
+                          className="relative size-full overflow-hidden rounded-xl bg-white md:rounded-[18px]"
+                          style={{ boxShadow: "0 0 0 1.19cqw #101f38" }}
+                        >
+                          <Image
+                            src={src}
+                            alt="" aria-hidden="true"
+                            width={fullHeight.includes(src) ? 1024 : 1170}
+                            height={fullHeight.includes(src) ? 4096 : 2532}
+                            sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                            quality={90}
+                            loading={near ? "eager" : "lazy"}
+                            className="absolute inset-0 h-full w-full object-cover object-top"
+                          />
                         </div>
                       </div>
                     ) : (
