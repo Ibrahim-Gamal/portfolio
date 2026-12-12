@@ -15,6 +15,7 @@ type Props = {
   border?: number; // stroke as % of the width (2 in the hero, 1.67 elsewhere)
   preload?: boolean;
   rounded?: number; // corner radius as % of width
+  shadow?: [number, number]; // shadow offset and blur, as % of width
 };
 
 export function Phone({
@@ -27,6 +28,7 @@ export function Phone({
   border = 1.667,
   preload,
   rounded = 12,
+  shadow = [9.6, 19.2],
 }: Props) {
   return (
     <div className={`@container ${className}`}>
@@ -36,7 +38,7 @@ export function Phone({
           {
             border: `${border}cqw solid #101f38`,
             borderRadius: `${rounded}cqw`,
-            boxShadow: "0 9.6cqw 19.2cqw 0 #0f1f382e",
+            boxShadow: `0 ${shadow[0]}cqw ${shadow[1]}cqw 0 #0f1f382e`,
             aspectRatio: `${width} / ${height}`,
           } as CSSProperties
         }
