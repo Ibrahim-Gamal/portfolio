@@ -16,7 +16,18 @@ import { useAnimationsPaused } from "@/lib/animation-pause";
 // above 1440px so the wall always reaches both edges; 112px and 12px on
 // mobile. The wall is wider than the screen and centred, so the outer
 // columns are cut off, as in Figma.
-export function ScreenWall({ columns }: { columns: string[][] }) {
+export function ScreenWall({
+  columns,
+  figmaFrame = false,
+  fullHeight = [],
+}: {
+  columns: string[][];
+  // NovaStax draws each screen like Figma: the picture is 168x364 at the top
+  // of a 168x373 frame (white below), under a 2px ring. `fullHeight` lists
+  // pictures that were cropped to fill the whole frame.
+  figmaFrame?: boolean;
+  fullHeight?: string[];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -72,19 +83,42 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
                   key={copy}
                   className={copy === 1 ? "motion-reduce:hidden" : undefined}
                 >
-                  {screens.map((src) => (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt="" aria-hidden="true"
-                      width={336}
-                      height={747}
-                      sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
-                      quality={90}
-                      loading={near ? "eager" : "lazy"}
-                      className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
-                    />
-                  ))}
+                  {screens.map((src) =>
+                    figmaFrame ? (
+                      <div
+                        key={src}
+                        className="@container relative mb-3 aspect-[168/373] w-full overflow-hidden rounded-xl bg-white md:mb-[max(20px,1.39vw)] md:rounded-[18px]"
+                      >
+                        <Image
+                          src={src}
+                          alt="" aria-hidden="true"
+                          width={390}
+                          height={fullHeight.includes(src) ? 836 : 844}
+                          sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                          quality={90}
+                          loading={near ? "eager" : "lazy"}
+                          className="absolute top-0 left-0 w-full object-cover object-top"
+                          style={{ height: fullHeight.includes(src) ? "100%" : `${(364 / 373) * 100}%` }}
+                        />
+                        <span
+                          className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                          style={{ boxShadow: "inset 0 0 0 1.19cqw #101f38" }}
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        key={src}
+                        src={src}
+                        alt="" aria-hidden="true"
+                        width={336}
+                        height={747}
+                        sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                        quality={90}
+                        loading={near ? "eager" : "lazy"}
+                        className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
+                      />
+                    ),
+                  )}
                 </div>
               ))}
             </div>

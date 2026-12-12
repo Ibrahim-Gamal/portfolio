@@ -27,7 +27,7 @@ export function NovastaxWall() {
         </Reveal>
       </div>
       <div className="mt-6 md:mt-10">
-        <ScreenWall columns={COLUMNS} />
+        <ScreenWall columns={COLUMNS} figmaFrame fullHeight={[n(13)]} />
       </div>
     </section>
   );
