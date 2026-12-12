@@ -36,7 +36,7 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
         <div className="flex flex-col gap-4 md:gap-6">
           {/* Back link: the arrow nudges 2px left on hover (mirror of ↗) */}
           <Link
-            href="/#work"
+            href="/work"
             className="group flex w-fit items-center gap-1.5 text-sm leading-[18px] font-medium text-muted md:text-[15px] md:leading-5"
           >
             <ArrowLeft

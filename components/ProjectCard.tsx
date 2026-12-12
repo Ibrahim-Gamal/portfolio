@@ -106,10 +106,10 @@ function PhoneMockup({ project }: { project: Project }) {
   );
 }
 
-// The cover: a rounded box with the mockup, plus (on hover / focus, desktop)
+// The cover (also used by the /work rows): a rounded box with the mockup, plus (on hover / focus, desktop)
 // the gradient with meta, title and "View project". The radius is 28 of 552
 // (5.07cqw), so it is the same shape at every card width.
-function Cover({ project }: { project: Project }) {
+export function ProjectCover({ project }: { project: Project }) {
   const soon = project.soon;
   return (
     <div
@@ -198,7 +198,7 @@ export function ProjectCard({ project }: { project: Project }) {
   if (project.soon) {
     return (
       <div className="group/card @container cursor-default">
-        <Cover project={project} />
+        <ProjectCover project={project} />
         <Caption project={project} />
         {/* The desktop card only shows the mockup until hover, so say what it is */}
         <p className="sr-only">
@@ -215,7 +215,7 @@ export function ProjectCard({ project }: { project: Project }) {
         aria-label={`${project.name} case study: ${project.title}`}
         className="group/card block rounded-[5.07cqw] focus-visible:outline-offset-4"
       >
-        <Cover project={project} />
+        <ProjectCover project={project} />
         <Caption project={project} />
       </Link>
     </div>

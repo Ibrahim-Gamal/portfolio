@@ -29,7 +29,7 @@ export function SystemHero({ study }: { study: SystemCaseStudy }) {
         <div className="flex flex-col gap-4 pb-10 md:gap-6 md:pb-0">
           {/* Back link: the arrow nudges 2px left on hover (mirror of ↗) */}
           <Link
-            href="/#work"
+            href="/work"
             className="group flex w-fit items-center gap-1.5 text-[15px] leading-5 font-medium text-muted"
           >
             <ArrowLeft

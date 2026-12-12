@@ -572,3 +572,11 @@ Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PN
 
 ## NovaStax card website image re-exported
 `public/images/work/novastax-screen.webp` replaced from the new Figma Screen layer (4096 × 2904, already the 488 × 346 shape), scaled to the same 1024 × 726. Phone image unchanged.
+
+## /work is the real "All work" page (Figma 319:53 desktop, 315:114230 mobile)
+- `app/work/page.tsx`: header (eyebrow from the data: count and years, h1, intro), one row per project from `lib/projects.ts` (new fields `listMeta`, `description`, `tags`), "Earlier work" with the wide Behance card (`LinkCard wide`), then `Contact` and the cat. Metadata title "All work · Ibrahim Gamal" + description.
+- Rows: cover 57.14% of 1120 (640 at 1440) + info, gap 64, sides alternate from 1024px; below that they stack (cover max 640). Rows 96px apart (56 on mobile). The cover is `ProjectCover` (exported from `ProjectCard.tsx`), so hover, lift and the gradient are the same as Home. The whole row plays the cover hover.
+- Links: the title (an h2 inside its link) is the keyboard / screen reader link; the cover and "Read case study" are mouse-only duplicates (`aria-hidden`, `tabIndex={-1}`), as in "Next project". NovaStax (`soon`) has no link and no "Read case study"; TODO in the page and in `lib/projects.ts`.
+- Back links "All work" on both case study heroes now go to `/work` (the "Back to work" pill on the unbuilt-case-study placeholder still goes to `/#work`).
+- Figma mobile (node 321:46 in the brief does not exist; 315:114230 is the mobile frame) puts the nav 12px from the top; the shared header keeps its 36px (room for the cat) and the content starts at the same y as Figma (eyebrow at 104).
+- Tag pill border `#e0e5ed` is the Figma value (site token `line` is `#DCE6F3`).
