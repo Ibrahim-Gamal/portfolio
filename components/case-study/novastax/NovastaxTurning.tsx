@@ -134,10 +134,10 @@ export function NovastaxTurning() {
           </Reveal>
           <Reveal delay={120} className="w-[260px] shrink-0 md:w-[280px]">
             <Phone
-              src="/images/work/novastax/snap-camera.webp"
+              src="/images/work/novastax/snap-answered.webp"
               width={840}
               height={1818}
-              alt="The Snap camera screen of the NovaStax app, pointed at a maths textbook page"
+              alt="The Snap answer screen of the NovaStax app: a photographed triangle question, explained step by step, with a Listen button"
               sizes="280px"
               border={1.786}
               rounded={12.14}

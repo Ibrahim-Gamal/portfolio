@@ -11,7 +11,7 @@ export function NovastaxHero() {
   return (
     <section
       aria-labelledby="nx-title"
-      className="overflow-hidden bg-(--nx-cream) pt-[148px] pb-12 md:pt-[156px] md:pb-0"
+      className="overflow-hidden bg-(--nx-cream) pt-[148px] md:pt-[156px]"
     >
       <div className={WRAP}>
         <div className="flex flex-col gap-4 pb-20 md:gap-6 md:pb-14">
@@ -51,38 +51,29 @@ export function NovastaxHero() {
           </p>
         </div>
 
-        {/* Visual: 350×226 on mobile, 1120×600 on desktop */}
-        <div className="relative aspect-[350/226] w-full md:aspect-[1120/600]">
+        {/* Visual: 350×300 on mobile (devices cut off by the section edge), 1120×600 on desktop */}
+        <div className="relative aspect-[350/300] w-full overflow-hidden md:aspect-[1120/600] md:overflow-visible">
           <Browser
             src="/images/work/novastax/hero-landing.webp"
-            width={1800}
-            height={2730}
+            width={2000}
+            height={3033}
             alt="The NovaStax website landing page, in English: “Your textbooks now talk back!”"
-            sizes="(min-width: 1120px) 880px, (min-width: 768px) 79vw, 86vw"
+            sizes="(min-width: 1120px) 880px, (min-width: 768px) 79vw, 90vw"
             preload
-            ratio="880 / 573.023"
-            className="absolute top-0 left-0 w-[85.71%] md:top-[12%] md:w-[78.57%]"
+            ratio="var(--nx-hero-ratio)"
+            className="absolute top-0 left-0 w-[85.71%] [--nx-hero-ratio:300/320] md:top-[12%] md:w-[78.57%] md:[--nx-hero-ratio:880/573.023]"
           />
-          {/* Mobile shows the camera screen, desktop the explanation */}
+          {/* Same camera screen on both sizes. Mobile: 112 of 350 wide, at the
+              right edge, top at y 140 of 300. Desktop: 250 of 1120. */}
           <Phone
             src="/images/work/novastax/snap-camera.webp"
-            width={780}
-            height={1688}
+            width={400}
+            height={866}
             alt="The NovaStax app on a phone, on the Snap camera screen, ready to photograph a question"
-            sizes="30vw"
+            sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 29vw"
             border={2}
             preload
-            className="absolute top-0 left-[70.29%] w-[29.71%] md:hidden"
-          />
-          <Phone
-            src="/images/work/novastax/snap-chat.webp"
-            width={780}
-            height={1688}
-            alt="The NovaStax app on a phone: a photographed triangle question, explained step by step"
-            sizes="(min-width: 1120px) 250px, 22vw"
-            border={2}
-            preload
-            className="absolute top-[25%] left-[76.79%] hidden w-[22.32%] md:block"
+            className="absolute top-[46.667%] left-[68%] w-[32%] md:top-[25%] md:left-[76.79%] md:w-[22.32%]"
           />
         </div>
       </div>

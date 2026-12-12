@@ -93,15 +93,23 @@ export function Browser({
             borderRadius: u(6),
           }}
         >
-          {/* NovaStax favicon (Figma 280:86), a plain img since it is a tiny decorative svg */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/work/novastax/favicon.svg"
-            alt=""
+          {/* NovaStax mark (Figma 280:86): navy on an 11px white square, 2.5px radius. Inline svg so it stays sharp. */}
+          <svg
             aria-hidden="true"
+            viewBox="0 0 11 11"
             className="block shrink-0"
             style={{ width: u(11), height: u(11) }}
-          />
+          >
+            <rect width="11" height="11" rx="2.5" fill="white" />
+            <g fill="#182D50">
+              <path d="M2.96409 3.66874H1.5V9.37871H2.96409V3.66874Z" />
+              <path d="M4.79307 2.05938H3.32897V9.37985H4.79307V2.05938Z" />
+              <path d="M6.62547 4.25552H5.16138V9.37985H6.62547V4.25552Z" />
+              <path d="M7.68398 2.64237L6.27661 3.04593L8.09262 9.37913L9.5 8.97557L7.68398 2.64237Z" />
+              <path d="M8.08842 1.62015C8.20701 2.1604 8.20701 2.1604 8.74727 2.27899C8.20701 2.39758 8.20701 2.39758 8.08842 2.93784C7.96983 2.39758 7.96983 2.39758 7.42958 2.27899C7.96983 2.1604 7.96983 2.1604 8.08842 1.62015Z" />
+              <path d="M8.8207 2.76798C8.90342 3.14645 8.90342 3.14645 9.28189 3.22917C8.90342 3.31189 8.90342 3.31189 8.8207 3.69036C8.73798 3.31189 8.73798 3.31189 8.35951 3.22917C8.73798 3.14645 8.73798 3.14645 8.8207 2.76798Z" />
+            </g>
+          </svg>
           <span
             className="font-medium whitespace-nowrap text-white"
             style={{ fontSize: u(9) }}
