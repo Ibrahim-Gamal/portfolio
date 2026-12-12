@@ -580,3 +580,6 @@ Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PN
 - Back links "All work" on both case study heroes now go to `/work` (and so does the "Back to work" pill on the unbuilt-case-study placeholder).
 - Figma mobile (node 321:46 in the brief does not exist; 315:114230 is the mobile frame) puts the nav 12px from the top; the shared header keeps its 36px (room for the cat) and the content starts at the same y as Figma (eyebrow at 104).
 - Tag pill border `#e0e5ed` is the Figma value (site token `line` is `#DCE6F3`).
+
+## Cat goes back to sleep after clicking Resume
+`components/ResumeWithCat.tsx` (now a client component): the cat wakes on hover and on real keyboard focus (`:focus-visible`), no longer on any focus. A click puts it to sleep until the pointer leaves the pill (or focus leaves), so coming back from the resume tab finds it asleep even though the pointer still rests on the pill. Mobile cat unchanged (always awake).

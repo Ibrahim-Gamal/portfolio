@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { Pill } from "@/components/ui/Pill";
 import { links } from "@/lib/links";
 
@@ -10,10 +13,29 @@ import { links } from "@/lib/links";
 //   or the cat itself is hovered, or the pill gets keyboard focus. "group"
 //   is what lets the cat react to hover on anything inside this wrapper.
 //
+// After the pill is clicked (the resume opens in a new tab), the cat goes back
+// to sleep: when you return to the site the pointer still rests on the pill,
+// and the clicked link still has focus, which would keep the cat awake. So a
+// click puts it to sleep until the pointer leaves the pill (or focus leaves).
+// Keyboard focus wakes it only for real keyboard focus (:focus-visible), not
+// for a mouse click.
+//
 // Moves to the cat companion component in a later step.
 export function ResumeWithCat() {
+  const [clicked, setClicked] = useState(false);
+  const wake = clicked
+    ? ""
+    : "group-hover:opacity-100 group-has-[:focus-visible]:opacity-100";
+  const sleepFade = clicked
+    ? ""
+    : "group-hover:opacity-0 group-has-[:focus-visible]:opacity-0";
   return (
-    <div className="group relative">
+    <div
+      className="group relative"
+      onClick={() => setClicked(true)}
+      onPointerLeave={() => setClicked(false)}
+      onBlur={() => setClicked(false)}
+    >
       <Pill href={links.resume} size="nav" external>
         Resume
       </Pill>
@@ -39,14 +61,14 @@ export function ResumeWithCat() {
           alt="" aria-hidden="true"
           width={64}
           height={38}
-          className="hidden h-auto w-full transition-opacity duration-200 group-focus-within:opacity-0 group-hover:opacity-0 motion-reduce:transition-none md:block"
+          className={`hidden h-auto w-full transition-opacity duration-200 ${sleepFade} motion-reduce:transition-none md:block`}
         />
         <Image
           src="/images/hero/cat-awake.svg"
           alt="" aria-hidden="true"
           width={64}
           height={38}
-          className="absolute inset-0 hidden h-auto w-full opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none md:block"
+          className={`absolute inset-0 hidden h-auto w-full opacity-0 transition-opacity duration-200 ${wake} motion-reduce:transition-none md:block`}
         />
       </div>
     </div>
