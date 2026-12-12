@@ -92,6 +92,7 @@ export function NovastaxIdentity() {
               height={933}
               alt="Cover of the NovaStax Design System, version 1.0: “Foundations, components and patterns for app, iPad and web.”"
               sizes="(min-width: 1120px) 552px, (min-width: 768px) 50vw, 100vw"
+              quality={90}
               className="h-auto w-full rounded-[12.7px] md:rounded-[20px]"
             />
           </Reveal>

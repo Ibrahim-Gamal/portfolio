@@ -42,8 +42,8 @@ export function NovastaxEveryScreen() {
             <Reveal delay={120} className="flex flex-[204] flex-col items-center gap-3 md:flex-[277.5] md:gap-7">
               <Phone
                 src="/images/work/novastax/screen-ipad.webp"
-                width={833}
-                height={1110}
+                width={1024}
+                height={1366}
                 alt="The Snap camera screen on an iPad"
                 sizes="(min-width: 1120px) 278px, (min-width: 768px) 25vw, 50vw"
                 border={1.515}

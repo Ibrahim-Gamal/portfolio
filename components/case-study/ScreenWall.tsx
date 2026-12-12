@@ -80,6 +80,7 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
                       width={336}
                       height={747}
                       sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                      quality={90}
                       loading={near ? "eager" : "lazy"}
                       className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
                     />
