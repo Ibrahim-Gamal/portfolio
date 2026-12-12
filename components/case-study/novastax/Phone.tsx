@@ -17,6 +17,7 @@ type Props = {
   rounded?: number; // corner radius as % of width
   shadow?: [number, number]; // shadow offset and blur, as % of width
   island?: boolean; // the dynamic island (phones have one, the iPad does not)
+  fit?: boolean; // shrink the picture to sit inside the border, so the border never covers the status bar
 };
 
 export function Phone({
@@ -31,6 +32,7 @@ export function Phone({
   rounded = 12,
   shadow = [9.6, 19.2],
   island = true,
+  fit = false,
 }: Props) {
   return (
     <div className={`@container ${className}`}>
@@ -55,7 +57,11 @@ export function Phone({
           // As in Figma: the picture fills the whole frame (the border is a
           // stroke drawn over its edges), so nothing is cropped.
           className="absolute max-w-none object-cover"
-          style={{ inset: 0, width: "100%", height: "100%" }}
+          style={
+            fit
+              ? { left: `${border}cqw`, top: `${border}cqw`, width: `${100 - 2 * border}%`, height: `calc(100% - ${2 * border}cqw)` }
+              : { inset: 0, width: "100%", height: "100%" }
+          }
         />
         {/* The border is a ring drawn over the picture (not a CSS border), so
             there is no hairline gap between the border and the image at the

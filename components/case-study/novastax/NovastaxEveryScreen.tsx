@@ -47,10 +47,11 @@ export function NovastaxEveryScreen() {
                 alt="The Snap camera screen on an iPad"
                 sizes="(min-width: 1120px) 278px, (min-width: 768px) 25vw, 50vw"
                 border={1.515}
-                rounded={2.36}
+                rounded={5.05}
                 shadow={[6, 13.3]}
                 className="w-full"
                 island={false}
+                fit
               />
               <span className={LABEL}>iPad</span>
             </Reveal>
@@ -62,7 +63,7 @@ export function NovastaxEveryScreen() {
                 alt="The Snap camera screen on a phone"
                 sizes="(min-width: 1120px) 171px, (min-width: 768px) 16vw, 30vw"
                 border={1.5}
-                rounded={12}
+                rounded={8.2}
                 shadow={[10, 22]}
                 className="w-full"
               />
