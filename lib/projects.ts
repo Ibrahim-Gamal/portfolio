@@ -13,6 +13,9 @@ export type Project = {
   device: "browser" | "phone" | "browser-phone";
   screen: Screen;
   phoneScreen?: Screen; // the phone's screen, for "browser-phone"
+  // No case study page yet: the card is not a link (no hover arrow, default
+  // cursor) and the /work/[slug] page is not built.
+  soon?: boolean;
 };
 
 type Screen = { src: string; width: number; height: number; alt: string };
@@ -36,6 +39,29 @@ export const projects: Project[] = [
       width: 600,
       height: 1300,
       alt: "Home screen of the Nagwa Classes mobile app",
+    },
+  },
+  {
+    // TODO: link /work/novastax once that case study page exists (remove
+    // `soon`, add its case study in lib/case-studies.ts).
+    slug: "novastax",
+    name: "NovaStax",
+    title: "From explaining the book to explaining anything you snap",
+    meta: "Website & app · 2026",
+    coverBg: "#f5f2eb",
+    device: "browser-phone",
+    soon: true,
+    screen: {
+      src: "/images/work/novastax-screen.webp",
+      width: 1024,
+      height: 726,
+      alt: "The NovaStax website: “Your textbooks now talk back!”",
+    },
+    phoneScreen: {
+      src: "/images/work/novastax-phone.webp",
+      width: 600,
+      height: 1298,
+      alt: "The NovaStax app camera, pointed at a maths textbook page",
     },
   },
   {

@@ -16,7 +16,9 @@ import { getProject, projects, type Project } from "@/lib/projects";
 // (CLAUDE.md). generateStaticParams builds every page ahead of time.
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects
+    .filter((project) => !project.soon)
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -44,7 +46,7 @@ async function CaseStudyRoute({
 }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  if (!project || project.soon) notFound();
 
   const study = getCaseStudy(slug);
   if (study?.layout === "system") return <SystemCaseStudyLayout study={study} />;

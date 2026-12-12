@@ -560,3 +560,12 @@ Replaced in place, same names: `public/images/work/nagwa-screen.png` (Home card 
 
 ## Gold S logo: transparent background
 Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PNG, 447 × 447): `public/images/logos/gold-s.png` replaced in place, and the marquee item width is 60 as in the new Figma frame (was 46). My earlier hand-made cutout is gone.
+
+## Home "Selected work" rebuilt (Figma 12:28 desktop, 52:33 mobile)
+- Cards: Nagwa, NovaStax, Remontada (363 × 289 at 1440, all in cqw / % of the card so they scale), then the Behance and All work link cards (`components/LinkCard.tsx`) centred under them. 3 per row from 1024px, 2 per row from 768px (the odd one centred), one column below.
+- `lib/projects.ts`: NovaStax added (`browser-phone`, `soon: true`, images `novastax-screen.webp` 1024 × 726 and `novastax-phone.webp` 600 × 1298, from Figma). `soon` = not a link, no lift / arrow, `/work/novastax` is a 404 and not built. TODO there: link it when its case study exists (remove `soon`).
+- Browser + phone card: browser now at left 24 / top 71 (new design); the phone is the same size and place as before. Card radius is 28 of 552 (5.07cqw) everywhere, so the mobile Remontada card is now 17.75px like Nagwa (Figma had 22 on that one).
+- Card images use `preload`, so nothing renders blank when you scroll to them.
+- `/work` is a temporary grid of the same cards (`app/work/page.tsx`).
+- Route stays `/work/nagwa-design-system` (not `/work/nagwa`).
+- Contrast flag (Figma values, not changed): on the blue Behance card the label (70% white) is 3.1:1 and the description (75% white) is 3.3:1, below AA 4.5:1. White at about 90% would pass. Decision needed from Ibrahim.
