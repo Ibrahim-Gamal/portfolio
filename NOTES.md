@@ -609,3 +609,9 @@ Review NovaStax in the browser, add the Thmanyah font, then the remaining case s
 - Hero phone (`snap-camera.webp`) is now 750 × 1623 (Figma source is only 390 × 844, so it is upscaled with Lanczos, same as Figma shows it). `Phone` and `Browser` images use `quality={90}`; `next.config.ts` allows qualities 75 and 90.
 - Eyebrow lines and several small texts use `line-height: normal` like Figma (Tailwind's `leading-normal` is 1.5, not CSS normal). Desktop sections are within about 10px of Figma, mobile within about 10px per section (page is 28px taller on mobile overall).
 - If images look stale in dev after replacing a file with the same name, delete `.next/dev/cache` (the image optimizer cache).
+
+
+### NovaStax Every screen rebuild (latest)
+- Desktop: web 660 wide, iPad/phone share one height (313.6), 40px gaps, bottom aligned, labels 24px below. Mobile unchanged layout. All devices: same corner radius (14 desktop, 10 mobile); iPad and phone have a navy bezel (4 / 3px) and the screen sits inside it with radius = device radius - bezel, so status bars are never clipped.
+- `Browser.tsx` now has an outer size container and an inner frame (radius and border were being measured against the page, not the frame); new `radius` / `borderWidth` props.
+- Phone screen image: Figma's own image is only 400x866, so the phone uses the 780x1688 Snap camera screen (same screen). Replace in Figma at 2x if you want the exact source.

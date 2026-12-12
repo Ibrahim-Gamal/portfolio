@@ -22,6 +22,10 @@ type Props = {
   // Without it the frame is as tall as the image.
   ratio?: string;
   shadow?: boolean;
+  // Corner radius and border width as CSS lengths (default: the 880px design's
+  // 14.326 and 1.535). Pass `cqw` values: they are a % of the frame's own width.
+  radius?: string;
+  borderWidth?: string;
 };
 
 const TABS = ["Dribbble", "Behance", "Google", "Youtube"];
@@ -38,15 +42,21 @@ export function Browser({
   className = "",
   ratio,
   shadow = true,
+  radius,
+  borderWidth,
 }: Props) {
+  // Two layers: the outer one is the size container (and carries the size and
+  // ratio); the inner one draws the frame. `cqw` units are measured against an
+  // ANCESTOR container, so the radius and border must sit on the inner layer
+  // or they would be measured against the page instead of the frame.
   return (
+    <div className={`@container ${className}`} style={{ aspectRatio: ratio } as CSSProperties}>
     <div
-      className={`@container relative flex flex-col overflow-hidden bg-white ${className}`}
+      className="relative flex h-full flex-col overflow-hidden bg-white"
       style={
         {
-          border: `${u(1.535)} solid #0e1a2b`,
-          borderRadius: u(14.326),
-          aspectRatio: ratio,
+          border: `${borderWidth ?? u(1.535)} solid #0e1a2b`,
+          borderRadius: radius ?? u(14.326),
           boxShadow: shadow
             ? `0 ${u(24.558)} ${u(61.395)} 0 #0f1f3824`
             : undefined,
@@ -164,9 +174,10 @@ export function Browser({
           sizes={sizes}
           quality={90}
           preload={preload}
-          className="block h-auto w-full"
+          className={ratio ? "absolute inset-0 block h-full w-full object-cover object-top" : "block h-auto w-full"}
         />
       </div>
+    </div>
     </div>
   );
 }
