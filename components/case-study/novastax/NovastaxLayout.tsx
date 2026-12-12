@@ -6,6 +6,7 @@ import { fontVariables } from "./fonts";
 import { NovastaxBrief } from "./NovastaxBrief";
 import { NovastaxHero } from "./NovastaxHero";
 import { NovastaxMeta } from "./NovastaxMeta";
+import { NovastaxTurning } from "./NovastaxTurning";
 
 // NovaStax case study page. Its brand colours are CSS variables set on the
 // page root only (so nothing leaks to the other pages), and its fonts are
@@ -31,6 +32,7 @@ export function NovastaxLayout() {
         <NovastaxHero />
         <NovastaxMeta />
         <NovastaxBrief />
+        <NovastaxTurning />
       </main>
       <Contact base="/" />
       <CatCompanion />
