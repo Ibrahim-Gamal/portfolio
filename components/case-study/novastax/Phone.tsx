@@ -35,10 +35,9 @@ export function Phone({
   return (
     <div className={`@container ${className}`}>
       <div
-        className="relative overflow-hidden bg-white"
+        className="relative overflow-hidden bg-[#101f38]"
         style={
           {
-            border: `${border}cqw solid #101f38`,
             borderRadius: `${rounded}cqw`,
             boxShadow: `0 ${shadow[0]}cqw ${shadow[1]}cqw 0 #0f1f382e`,
             aspectRatio: `${width} / ${height}`,
@@ -55,13 +54,21 @@ export function Phone({
           preload={preload}
           className="block size-full object-cover"
         />
+        {/* The border is a ring drawn over the picture (not a CSS border), so
+            there is no hairline gap between the border and the image at the
+            rounded corners. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ borderRadius: `${rounded}cqw`, boxShadow: `inset 0 0 0 ${border}cqw #101f38` }}
+        />
         {island && (
         <span
           aria-hidden="true"
           className="absolute bg-black"
           style={{
-            left: "35.2cqw",
-            top: "3.2cqw",
+            left: `${35.2 + border}cqw`,
+            top: `${3.2 + border}cqw`,
             width: "30cqw",
             height: "8.4cqw",
             borderRadius: "99px",
