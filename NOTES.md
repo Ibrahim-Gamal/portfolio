@@ -583,3 +583,24 @@ Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PN
 
 ## Cat goes back to sleep after clicking Resume
 `components/ResumeWithCat.tsx` (now a client component): the cat wakes on hover and on real keyboard focus (`:focus-visible`), no longer on any focus. A click puts it to sleep until the pointer leaves the pill (or focus leaves), so coming back from the resume tab finds it asleep even though the pointer still rests on the pill. Mobile cat unchanged (always awake).
+
+## NovaStax case study built: /work/novastax (Figma 253:2463 desktop, 327:371 mobile)
+Everything lives in `components/case-study/novastax/` (own layout, not the shared Remontada/Nagwa data layout). Sections in order: Hero, Meta, Brief, Turning point (real `<table>` comparison), Snap end to end, Books, Identity (animated logo loader), Every screen, Two languages, Payment rules, All screens wall (reuses `ScreenWall` + `PauseButton`), Reflection, Next project (Nagwa, via `CaseStudyNext`, which now takes an optional `className`), then the shared Contact footer and cat.
+- Brand colours are CSS variables (`--nx-*`) set on the page root only; fonts (Gloock, Hanken Grotesk, Alexandria, Arabic title placeholder) are loaded in `fonts.ts` for this page only.
+- Reusable: `Browser.tsx` (Safari-dark frame, scales in cqw) and `Phone.tsx` (phone frame in cqw).
+- `lib/projects.ts`: NovaStax no longer `soon`, so Home and /work link to it. `app/work/[slug]/page.tsx` renders it before the data lookup and has its own metadata.
+- Images: `public/images/work/novastax/` (webp, exported at 2x or more). Wall: 24 screens `wall-01..24.webp`.
+- Checked at 1440 and 390: no horizontal overflow, no console errors; section heights are within a few px of Figma (Figma uses `line-height: normal` on small text, so those lines are set the same).
+
+### Open questions / flags for Ibrahim
+- Thmanyah Serif Display is not on Google Fonts: Arabic titles use Noto Naskh Arabic for now. Add the font file to `app/fonts` and swap it in `fonts.ts`.
+- Contrast: gold #E8B84F numbers and eyebrows on cream/white (Snap steps, payment rule numbers) are about 1.9:1, below AA. Kept as in Figma; needs a decision (a darker gold for text on light backgrounds?).
+- The logo loader loops for longer than 5 seconds and has no pause button of its own (it follows the global pause state; with reduced motion it shows frame 1). WCAG 2.2.2 would want a control.
+- Figma draws WEB / IPAD / PHONE and MIRRORS / STAYS / TYPE in capitals; they are sentence case here (no all-caps rule).
+- Mobile "Two languages" captions are 11px (Figma has 8.25px, too small to read).
+- The brief mentions "/work/nagwa"; the real route is `/work/nagwa-design-system` (the Next project link uses the real one).
+- Mobile "Next project" is about 13px shorter than Figma, "Meta" about 15px taller on mobile (text wrapping); not chased.
+- Still open from before: blue Behance card contrast, tablet overflow on the Nagwa page, hero clouds pause control, Font Awesome Pro licence, "\## Foundations" location, Gold S alt text.
+
+### Next
+Review NovaStax in the browser, add the Thmanyah font, then the remaining case study copy/images.

@@ -11,7 +11,11 @@ import { NovastaxLanguages } from "./NovastaxLanguages";
 import { NovastaxMeta } from "./NovastaxMeta";
 import { NovastaxBooks } from "./NovastaxBooks";
 import { NovastaxSnap } from "./NovastaxSnap";
+import { NovastaxPayments } from "./NovastaxPayments";
 import { NovastaxTurning } from "./NovastaxTurning";
+import { NovastaxWall } from "./NovastaxWall";
+import { NovastaxReflection } from "./NovastaxReflection";
+import { CaseStudyNext } from "@/components/case-study/CaseStudyNext";
 
 // NovaStax case study page. Its brand colours are CSS variables set on the
 // page root only (so nothing leaks to the other pages), and its fonts are
@@ -43,6 +47,13 @@ export function NovastaxLayout() {
         <NovastaxIdentity />
         <NovastaxEveryScreen />
         <NovastaxLanguages />
+        <NovastaxPayments />
+        <NovastaxWall />
+        <NovastaxReflection />
+        <CaseStudyNext
+          study={{ next: { slug: "nagwa-design-system", client: "Nagwa" } }}
+          className="px-5 pt-14 pb-14 md:px-10 md:py-24"
+        />
       </main>
       <Contact base="/" />
       <CatCompanion />

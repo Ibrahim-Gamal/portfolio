@@ -19,7 +19,7 @@ const PALETTE = [
 ];
 
 const CARD = "flex flex-col gap-4 rounded-3xl bg-(--nx-navy-800) px-5 py-6 md:flex-1 md:px-6 md:py-9";
-const LABEL = "font-mono text-xs text-(--nx-gold)";
+const LABEL = "font-mono text-xs leading-[normal] text-(--nx-gold)";
 
 export function NovastaxIdentity() {
   return (
@@ -43,16 +43,16 @@ export function NovastaxIdentity() {
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Titles · English</p>
               <p aria-hidden="true" className={`${T.title} text-[80px] leading-none text-white md:text-[120px]`}>Aa</p>
-              <p className={`${T.title} text-[22px] text-white md:text-[28px]`}>Gloock</p>
-              <p className={`${T.text} text-[15px] text-white/70 md:max-w-[276px]`}>The typeface from the logo, used for every title.</p>
+              <p className={`${T.title} text-[22px] leading-[normal] text-white md:text-[28px]`}>Gloock</p>
+              <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[276px]`}>The typeface from the logo, used for every title.</p>
             </div>
           </Reveal>
           <Reveal delay={120} className="md:flex md:flex-1">
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Titles · Arabic</p>
               <p aria-hidden="true" lang="ar" className={`${T.arTitle} h-20 text-[80px] leading-none font-bold text-white md:h-[120px] md:text-[101px] md:leading-[1.2]`}>أب</p>
-              <p className={`${T.title} text-[22px] text-white md:text-[28px]`}>Thmanyah Serif</p>
-              <p className={`${T.text} text-[15px] text-white/70 md:max-w-[270px]`}>A serif that matches Gloock&apos;s character in Arabic.</p>
+              <p className={`${T.title} text-[22px] leading-[normal] text-white md:text-[28px]`}>Thmanyah Serif</p>
+              <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[270px]`}>A serif that matches Gloock&apos;s character in Arabic.</p>
             </div>
           </Reveal>
           <Reveal delay={240} className="md:flex md:flex-1">
@@ -62,8 +62,8 @@ export function NovastaxIdentity() {
                 <span>Aa</span>
                 <span lang="ar" dir="rtl" className={`${T.ar} font-semibold`}>أب</span>
               </p>
-              <p className={`${T.title} text-[22px] text-white md:text-2xl`}>Hanken Grotesk · Alexandria</p>
-              <p className={`${T.text} text-[15px] text-white/70`}>Clear, friendly text faces for long explanations.</p>
+              <p className={`${T.title} text-[22px] leading-[normal] text-white md:text-2xl`}>Hanken Grotesk · Alexandria</p>
+              <p className={`${T.text} text-[15px] leading-[normal] text-white/70`}>Clear, friendly text faces for long explanations.</p>
             </div>
           </Reveal>
         </div>
@@ -75,8 +75,8 @@ export function NovastaxIdentity() {
               <li className="overflow-hidden rounded-[10px] border border-white/12 md:rounded-2xl">
                 <div className="h-14 md:h-[88px]" style={{ background: hex }} />
                 <div className="flex flex-col gap-0.5 bg-(--nx-navy-800) p-2.5 md:px-3.5 md:py-3">
-                  <span className={`${T.text} text-xs font-semibold whitespace-nowrap text-white md:text-[13px]`}>{name}</span>
-                  <span className="font-mono text-[10px] text-white/60 md:text-[11px]">{hex}</span>
+                  <span className={`${T.text} text-xs leading-[normal] font-semibold whitespace-nowrap text-white md:text-[13px]`}>{name}</span>
+                  <span className="font-mono text-[10px] leading-[normal] text-white/60 md:text-[11px]">{hex}</span>
                 </div>
               </li>
             </Reveal>
@@ -114,14 +114,14 @@ export function NovastaxIdentity() {
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-(--nx-navy-800) p-5 md:p-10 lg:min-h-[400px] lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pr-[100px]">
             <div className="flex w-full flex-col gap-4 lg:w-auto lg:flex-1 lg:items-start">
               <p className={LABEL}>Logo loader</p>
-              <h3 className={`${T.title} text-[22px] text-white md:max-w-[560px] md:text-[28px]`}>
+              <h3 className={`${T.title} text-[22px] leading-[normal] text-white md:max-w-[560px] md:text-[28px]`}>
                 While a book opens, the logo looks for it on the shelf.
               </h3>
-              <p className={`${T.text} text-[15px] text-white/70 md:max-w-[560px]`}>
+              <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[560px]`}>
                 Seven keyframes, smart-animated in a loop. The tilted book
                 straightens, each book lifts in turn, and the sparkle follows.
               </p>
-              <ol aria-label="The seven keyframes" className="flex w-full flex-wrap justify-center gap-1.5 md:mt-[52px] md:justify-start md:gap-3.5">
+              <ol aria-label="The seven keyframes" className="flex w-full flex-wrap justify-center gap-1.5 md:mt-8 md:justify-start md:gap-3.5">
                 {LOGO_FRAMES.map((frame, i) => (
                   <li
                     key={i}
@@ -142,7 +142,7 @@ export function NovastaxIdentity() {
             <div
               role="img"
               aria-label="A phone showing the loading screen: the animated logo above the words “Opening your book”"
-              className="@container relative mt-12 w-[130px] shrink-0 lg:mt-0 lg:w-[150px]"
+              className="@container relative w-[130px] shrink-0 lg:w-[150px]"
             >
               <div
                 className="relative aspect-[150/324.6] overflow-hidden border-[2cqw] border-(--nx-navy-900) bg-white"

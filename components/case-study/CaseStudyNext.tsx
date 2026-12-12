@@ -10,15 +10,18 @@ import { getProject } from "@/lib/projects";
 // mobile, ProjectCard's own caption under the card is the whole text.
 // Motion (docs/case-study-motion.md): one Reveal around the row; the hover
 // comes from ProjectCard.
-export function CaseStudyNext({ study }: { study: Pick<CaseStudy, "next"> }) {
+export function CaseStudyNext({
+  study,
+  className = "px-5 pb-[72px] md:px-10 md:pb-[120px]",
+}: {
+  study: Pick<CaseStudy, "next">;
+  className?: string;
+}) {
   const project = getProject(study.next.slug);
   if (!project) return null;
 
   return (
-    <section
-      aria-labelledby="next-title"
-      className="px-5 pb-[72px] md:px-10 md:pb-[120px]"
-    >
+    <section aria-labelledby="next-title" className={className}>
       <div className="mx-auto flex max-w-[1120px] flex-col gap-3.5 md:gap-6">
         <h2
           id="next-title"

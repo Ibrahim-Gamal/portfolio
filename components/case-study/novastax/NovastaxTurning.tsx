@@ -65,7 +65,7 @@ export function NovastaxTurning() {
 
         <Reveal>
           <div className="overflow-hidden rounded-[20px] bg-white">
-            <table className={`${T.text} w-full table-fixed border-collapse text-xs text-(--nx-navy-900) md:text-base`}>
+            <table className={`${T.text} w-full table-fixed border-collapse text-xs leading-[normal] text-(--nx-navy-900) md:text-base`}>
               <caption className="sr-only">
                 How NovaStax compares with Gauth, Solvely and Photomath
               </caption>
@@ -90,7 +90,7 @@ export function NovastaxTurning() {
               <tbody>
                 {ROWS.map((row) => (
                   <tr key={row.label} className="border-t border-(--nx-line)">
-                    <th scope="row" className="py-[18px] pr-1.5 pl-3.5 text-left font-medium md:px-6">
+                    <th scope="row" className="py-3 pr-1.5 pl-3.5 text-left font-medium md:px-6 md:py-[18px]">
                       {row.label}
                     </th>
                     {row.cells.map((cell, i) => (
