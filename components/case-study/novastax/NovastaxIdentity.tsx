@@ -50,7 +50,7 @@ export function NovastaxIdentity() {
           <Reveal delay={120} className="md:flex md:flex-1">
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Titles · Arabic</p>
-              <p aria-hidden="true" lang="ar" className={`${T.arTitle} h-20 text-[80px] leading-none font-bold text-white md:h-[120px] md:text-[101px] md:leading-[1.2]`}>أب</p>
+              <p aria-hidden="true" lang="ar" className={`${T.arTitle} h-20 pt-2 text-[64px] leading-none font-bold text-white md:h-[120px] md:pt-5 md:text-[82px] md:leading-[1.2]`}>أب</p>
               <p className={`${T.title} text-[22px] leading-[normal] text-white md:text-[28px]`}>Thmanyah Serif</p>
               <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[270px]`}>A serif that matches Gloock&apos;s character in Arabic.</p>
             </div>
