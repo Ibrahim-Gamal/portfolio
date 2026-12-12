@@ -52,7 +52,12 @@ export function Phone({
           sizes={sizes}
           quality={90}
           preload={preload}
-          className="block size-full object-cover"
+          // As in Figma: the picture starts inside the border (at its top-left
+          // corner) and is the size of the whole frame, so the right and bottom
+          // edges are cut off by the frame. This puts the screen's own buttons
+          // at the same place relative to the island as in the design.
+          className="absolute max-w-none object-cover"
+          style={{ left: `${border}cqw`, top: `${border}cqw`, width: "100%", height: "100%" }}
         />
         {/* The border is a ring drawn over the picture (not a CSS border), so
             there is no hairline gap between the border and the image at the
