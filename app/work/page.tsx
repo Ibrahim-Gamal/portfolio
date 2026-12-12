@@ -73,10 +73,10 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
                 aria-hidden="true"
                 className="block rounded-[5.07cqw]"
               >
-                <ProjectCover project={project} />
+                <ProjectCover project={project} allowLarge priority={index === 0} />
               </Link>
             ) : (
-              <ProjectCover project={project} />
+              <ProjectCover project={project} allowLarge priority={index === 0} />
             )}
           </div>
 

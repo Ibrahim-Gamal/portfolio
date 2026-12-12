@@ -12,18 +12,24 @@ export type Project = {
   listMeta: string;
   description: string;
   tags: string[];
-  coverBg: string; // card background (per-project token)
-  // "browser-phone": the browser plus a phone overlapping its bottom right
-  // corner (Figma "Project cover", Device = "Browser + Phone", 235:22)
-  device: "browser" | "phone" | "browser-phone";
-  screen: Screen;
-  phoneScreen?: Screen; // the phone's screen, for "browser-phone"
+  // Composed card artwork (Figma "Project thumbnail", 726 x 578 at 2x).
+  // small: any card up to about 400px wide (Home, /work below 1024px, mobile).
+  // large: only the 640px row on /work desktop (1024px and up).
+  thumbnail: Thumbnail;
   // No case study page yet: the card is not a link (no hover arrow, default
   // cursor) and the /work/[slug] page is not built.
   soon?: boolean;
 };
 
-type Screen = { src: string; width: number; height: number; alt: string };
+type Thumbnail = {
+  small: string;
+  large: string;
+  width: number; // intrinsic size of both files
+  height: number;
+  alt: string;
+};
+
+const THUMB = { width: 1452, height: 1156 } as const;
 
 export const projects: Project[] = [
   {
@@ -35,19 +41,11 @@ export const projects: Project[] = [
     description:
       "Rebuilt Nagwa's design system from Sketch to Figma and into code, for every product, in Arabic and English.",
     tags: ["Design system", "Web", "App", "Code"],
-    coverBg: "#fce6f0",
-    device: "browser-phone",
-    screen: {
-      src: "/images/work/nagwa-screen.png",
-      width: 976,
-      height: 692,
-      alt: "Screenshot of the Nagwa Classes website",
-    },
-    phoneScreen: {
-      src: "/images/work/nagwa/nagwa-app-home.webp",
-      width: 600,
-      height: 1300,
-      alt: "Home screen of the Nagwa Classes mobile app",
+    thumbnail: {
+      small: "/images/work/thumbs/nagwa-design-system-small.webp",
+      large: "/images/work/thumbs/nagwa-design-system-large.webp",
+      ...THUMB,
+      alt: "Nagwa: website and app preview",
     },
   },
   {
@@ -60,19 +58,11 @@ export const projects: Project[] = [
     description:
       "Sole designer of an AI study companion, from brand and design system to app, iPad and website.",
     tags: ["Brand", "Product", "iOS · Android · Web", "Arabic & English"],
-    coverBg: "#f5f2eb",
-    device: "browser-phone",
-    screen: {
-      src: "/images/work/novastax-screen.webp",
-      width: 1024,
-      height: 726,
-      alt: "The NovaStax website: “Your textbooks now talk back!”",
-    },
-    phoneScreen: {
-      src: "/images/work/novastax-phone.webp",
-      width: 600,
-      height: 1298,
-      alt: "The NovaStax app camera, pointed at a maths textbook page",
+    thumbnail: {
+      small: "/images/work/thumbs/novastax-small.webp",
+      large: "/images/work/thumbs/novastax-large.webp",
+      ...THUMB,
+      alt: "NovaStax: website and app preview",
     },
   },
   {
@@ -84,13 +74,11 @@ export const projects: Project[] = [
     description:
       "A football academy app connecting young players with verified coaches, evaluations and courses.",
     tags: ["Mobile app", "Product", "UX research"],
-    coverBg: "#e3edfd",
-    device: "phone",
-    screen: {
-      src: "/images/work/remontada-screen.png",
-      width: 360,
-      height: 800,
-      alt: "Home screen of the Remontada mobile app",
+    thumbnail: {
+      small: "/images/work/thumbs/remontada-small.webp",
+      large: "/images/work/thumbs/remontada-large.webp",
+      ...THUMB,
+      alt: "Remontada: app preview",
     },
   },
 ];

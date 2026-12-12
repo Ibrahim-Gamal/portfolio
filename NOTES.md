@@ -628,3 +628,6 @@ Next: OG images are page crops, regenerate if heroes change; Nagwa tablet is mos
 Open: OG image for /work is a crop of the page, may want a designed one.
 
 Thmanyah Serif Display now loaded with next/font/local (Regular, Medium, Bold woff2 from app/fonts). The unused .otf and Light/Black files can be deleted.
+
+## Project thumbnails (Figma "Project thumbnail" 412:5932)
+Six flattened 2x WebP files (1452x1156, q85) in `public/images/work/thumbs/{nagwa-design-system,novastax,remontada}-{small,large}.webp`. `lib/projects.ts` has `thumbnail {small, large, width, height, alt}` per project (old `device`/`screen`/`coverBg` removed). `ProjectCover` renders a `<picture>`: Large only where `/work` passes `allowLarge` and the viewport is 1024px+, Small everywhere else (Home, CaseStudyNext, /work below 1024). Old cover images deleted. Hover: image scales 1.02 (off with reduced motion). Note: the Nagwa artwork contains "Saturday 16 December 2023" in a screenshot (it is part of the product UI, not a project date).

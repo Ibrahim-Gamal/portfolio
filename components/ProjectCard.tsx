@@ -1,7 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+
+// /work shows the 640px row from 1024px (lg); everywhere else cards are small.
+const LARGE_FROM = "(min-width: 1024px)";
 
 // Project cover card (Figma component "Project cover", 33:2238).
 //
@@ -9,9 +11,11 @@ import type { Project } from "@/lib/projects";
 // state): the card lifts a little, the mockup scales up a touch, and a dark
 // gradient with meta, title and "View project ↗" fades in.
 //
-// Everything is placed in % of the 552 × 440 Figma card, so the card keeps
-// its proportions and the mockup sits in the same spot at any width (the
-// Home design draws it at 363 × 289, the same card scaled).
+// The artwork is one composed image per project (Figma "Project thumbnail",
+// 726 × 578), exported at 2x. Two files per project: Small (bigger text and
+// widgets) for any card up to about 400px wide, Large only for the 640px row
+// on /work desktop. A <picture> media query picks the file by the card's
+// real width, not by device.
 //
 // A project marked `soon` has no case study yet: it is not a link, has no
 // lift, no scale and no "View project" arrow, and the cursor stays default.
@@ -20,124 +24,50 @@ import type { Project } from "@/lib/projects";
 // On small screens (below 768px) there's no hover on touch, so the meta and
 // title sit under the card instead of inside it.
 
-function BrowserMockup({
-  project,
-  withPhone = false,
-}: {
-  project: Project;
-  withPhone?: boolean;
-}) {
-  return (
-    <div
-      // Browser only: left 32, top 71, 488 × 380 of the 552 × 440 card.
-      // With the phone (Figma 274:35): left 24, same top and size, running
-      // off the bottom.
-      className={`absolute overflow-hidden ${withPhone ? "top-[16.14%] left-[4.35%] h-[86.36%] w-[88.4%]" : "top-[16.14%] left-[5.8%] h-[86.36%] w-[88.4%]"} rounded-[2.54cqw] border-[1.087cqw] border-ink bg-surface shadow-[0_3.26cqw_7.97cqw_0_rgb(13_38_89/0.16)]`}
-    >
-      {/* Window dots (close / minimise / zoom) */}
-      <div aria-hidden="true" className="flex h-[4.53cqw] items-center gap-[0.9cqw] pl-[2.9cqw]">
-        <span className="size-[1.63cqw] rounded-full bg-[#ff5f57]" />
-        <span className="size-[1.63cqw] rounded-full bg-[#febc2e]" />
-        <span className="size-[1.63cqw] rounded-full bg-[#28c840]" />
-      </div>
-      {/* Tall screenshot, showing its top part */}
-      <Image
-        src={project.screen.src}
-        alt={project.screen.alt}
-        width={project.screen.width}
-        height={project.screen.height}
-        sizes="(min-width: 1024px) 640px, (min-width: 768px) 50vw, 90vw"
-        preload
-        className="h-auto w-full"
-      />
-    </div>
-  );
-}
-
-// The phone that overlaps the browser (Figma 235:22): left 396.54, top 193,
-// 135.46 × 287 of the 552 × 440 card, runs off the bottom. Everything inside
-// is in % / cqw of the card, so it scales with it and stays inside it.
-function BrowserPhoneMockup({ project }: { project: Project }) {
-  const screen = project.phoneScreen ?? project.screen;
-  return (
-    <>
-      <BrowserMockup project={project} withPhone />
-      <div className="absolute top-[43.86%] left-[71.84%] aspect-[135.464/287] w-[24.54%] rounded-[4.367cqw] bg-ink p-[0.832cqw] shadow-[0_2.08cqw_4.99cqw_0_rgb(13_38_89/0.22)]">
-        <Image
-          src={screen.src}
-          alt={screen.alt}
-          width={screen.width}
-          height={screen.height}
-          sizes="(min-width: 768px) 270px, 50vw"
-          preload
-          className="size-full rounded-[3.535cqw] object-cover object-top"
-        />
-        {/* Dynamic island: left 47.64, top 10.33, 40.18 × 11.48 */}
-        <span
-          aria-hidden="true"
-          className="absolute top-[3.6%] left-[35.17%] h-[4%] w-[29.66%] rounded-[1.04cqw] bg-ink"
-        />
-      </div>
-    </>
-  );
-}
-
-function PhoneMockup({ project }: { project: Project }) {
-  return (
-    <div
-      // left 158, top 67, 236 × 500 of the 552 × 440 card (runs off the bottom)
-      className="absolute top-[15.23%] left-[28.62%] aspect-[236/500] w-[42.75%] rounded-[min(7.6cqw,42px)] bg-ink p-[1.45cqw] shadow-[0_20px_48px_0_rgb(13_38_89/0.22)]"
-    >
-      <Image
-        src={project.screen.src}
-        alt={project.screen.alt}
-        width={project.screen.width}
-        height={project.screen.height}
-        sizes="(min-width: 768px) 220px, 40vw"
-        preload
-        className="size-full rounded-[min(6.16cqw,34px)] object-cover object-top"
-      />
-      {/* Dynamic island */}
-      <span
-        aria-hidden="true"
-        className="absolute top-[3.6%] left-1/2 h-[4%] w-[29.7%] -translate-x-1/2 rounded-[10px] bg-ink"
-      />
-    </div>
-  );
-}
-
 // The cover (also used by the /work rows): a rounded box with the mockup, plus (on hover / focus, desktop)
 // the gradient with meta, title and "View project". The radius is 28 of 552
 // (5.07cqw), so it is the same shape at every card width.
-export function ProjectCover({ project }: { project: Project }) {
+export function ProjectCover({
+  project,
+  allowLarge = false,
+  priority = false,
+}: {
+  project: Project;
+  // Only the /work rows pass this: their desktop card is 640px wide
+  allowLarge?: boolean;
+  // Above the fold: load now instead of lazily
+  priority?: boolean;
+}) {
   const soon = project.soon;
+  const t = project.thumbnail;
   return (
     <div
-      className={`relative aspect-[552/440] overflow-hidden rounded-[5.07cqw] ${
+      className={`relative aspect-[726/578] overflow-hidden rounded-[5.07cqw] bg-line ${
         soon
           ? ""
           : "transition-[translate,box-shadow] duration-300 ease-out md:group-hover/card:-translate-y-1 md:group-hover/card:shadow-[0_16px_40px_-16px_rgb(13_38_89/0.25)] md:group-focus-visible/card:-translate-y-1 motion-reduce:transition-none motion-reduce:md:group-hover/card:translate-y-0 motion-reduce:md:group-focus-visible/card:translate-y-0"
       }`}
-      style={{ backgroundColor: project.coverBg }}
     >
-      {/* Mockup (decorative: the link or the text carries the name). Scales
-          up a touch on hover / focus. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 origin-bottom ${
-          soon
-            ? ""
-            : "transition-[scale] duration-500 ease-out md:group-hover/card:scale-[1.03] md:group-focus-visible/card:scale-[1.03] motion-reduce:transition-none motion-reduce:md:group-hover/card:scale-100 motion-reduce:md:group-focus-visible/card:scale-100"
-        }`}
-      >
-        {project.device === "browser-phone" ? (
-          <BrowserPhoneMockup project={project} />
-        ) : project.device === "browser" ? (
-          <BrowserMockup project={project} />
-        ) : (
-          <PhoneMockup project={project} />
-        )}
-      </div>
+      {/* Artwork. Scales up a touch (1.02) on hover / focus. width + height
+          are the real file size, so the box is reserved before it loads. */}
+      <picture>
+        {allowLarge && <source media={LARGE_FROM} srcSet={t.large} />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={t.small}
+          alt={t.alt}
+          width={t.width}
+          height={t.height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={priority ? "high" : "auto"}
+          className={`absolute inset-0 size-full object-cover ${
+            soon
+              ? ""
+              : "transition-[scale] duration-500 ease-out md:group-hover/card:scale-[1.02] md:group-focus-visible/card:scale-[1.02] motion-reduce:transition-none motion-reduce:md:group-hover/card:scale-100 motion-reduce:md:group-focus-visible/card:scale-100"
+          }`}
+        />
+      </picture>
 
       {/* Hover layer (desktop): gradient + meta, title, View project ↗.
           Sizes follow the card width, with a floor so text stays readable. */}
