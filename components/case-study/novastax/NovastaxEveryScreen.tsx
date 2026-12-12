@@ -30,8 +30,8 @@ export function NovastaxEveryScreen() {
           <Reveal className="flex flex-col items-center gap-3 md:flex-[579] md:gap-7">
             <Browser
               src="/images/work/novastax/screen-web.webp"
-              width={1739}
-              height={1036}
+              width={1800}
+              height={1074}
               alt="The Snap screen on the NovaStax website: “Snap it or type it. Get it explained.”"
               sizes="(min-width: 1120px) 580px, (min-width: 768px) 52vw, 100vw"
               className="w-full"
