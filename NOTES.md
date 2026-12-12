@@ -615,3 +615,9 @@ Review NovaStax in the browser, add the Thmanyah font, then the remaining case s
 - Desktop: web 660 wide, iPad/phone share one height (313.6), 40px gaps, bottom aligned, labels 24px below. Mobile unchanged layout. All devices: same corner radius (14 desktop, 10 mobile); iPad and phone have a navy bezel (4 / 3px) and the screen sits inside it with radius = device radius - bezel, so status bars are never clipped.
 - `Browser.tsx` now has an outer size container and an inner frame (radius and border were being measured against the page, not the frame); new `radius` / `borderWidth` props.
 - Phone screen image: Figma's own image is only 400x866, so the phone uses the 780x1688 Snap camera screen (same screen). Replace in Figma at 2x if you want the exact source.
+
+
+### NovaStax full image re-export
+- Every phone screen re-exported from Figma at 1170x2532 (ratio 390:844), WebP q85, no upscaling. Phone images use `object-fit: cover; object-position: top` inside a frame whose ratio comes from the file. Web screens/iPad use their own ratio. Hero landing is the Figma page raw (cap 4096px tall), cropped to the node with cover/top.
+- Figma's pitch phone is now the camera screen, so `snap-answered.webp` was removed.
+- Phone screen in 'Every screen' is only 400x866 in Figma; the 1170x2532 camera screen is used instead.

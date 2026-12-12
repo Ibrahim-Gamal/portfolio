@@ -56,7 +56,7 @@ export function Phone({
           preload={preload}
           // As in Figma: the picture fills the whole frame (the border is a
           // stroke drawn over its edges), so nothing is cropped.
-          className="absolute max-w-none object-cover"
+          className="absolute max-w-none object-cover object-top"
           style={
             fit
               ? { left: `${border}cqw`, top: `${border}cqw`, width: `${100 - 2 * border}%`, height: `calc(100% - ${2 * border}cqw)` }

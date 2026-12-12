@@ -32,8 +32,8 @@ export function NovastaxBooks() {
         <Reveal className="flex flex-col items-center gap-5 md:flex-row md:items-end md:gap-8">
           <Browser
             src="/images/work/novastax/books-web.webp"
-            width={3000}
-            height={1403}
+            width={3600}
+            height={1684}
             alt="The book reader on the NovaStax website: a school book page on the left, its explanation with an audio player on the right"
             sizes="(min-width: 1120px) 728px, (min-width: 768px) 65vw, 100vw"
             className="w-full md:flex-[728]"
@@ -41,8 +41,8 @@ export function NovastaxBooks() {
           <div className="flex w-full gap-5 md:flex-[360]">
             <Phone
               src="/images/work/novastax/app-stax.webp"
-              width={780}
-              height={1688}
+              width={1170}
+              height={2532}
               alt="The Stax screen of the app: My books and My photos"
               sizes="(min-width: 1120px) 170px, 45vw"
               border={1.875}
@@ -52,8 +52,8 @@ export function NovastaxBooks() {
             />
             <Phone
               src="/images/work/novastax/app-explore.webp"
-              width={780}
-              height={1688}
+              width={1170}
+              height={2532}
               alt="The Explore screen of the app: books by grade and subject"
               sizes="(min-width: 1120px) 170px, 45vw"
               border={1.875}

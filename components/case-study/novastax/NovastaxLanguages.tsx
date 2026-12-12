@@ -43,8 +43,8 @@ export function NovastaxLanguages() {
           <Reveal delay={120} className="flex max-w-[260px] flex-1 flex-col items-center gap-2.5 md:gap-4">
             <Phone
               src="/images/work/novastax/lang-en.webp"
-              width={780}
-              height={1689}
+              width={1170}
+              height={2532}
               alt="The Stax screen of the app in English, reading left to right"
               sizes="(min-width: 1120px) 260px, 165px"
               border={1.538}
@@ -59,8 +59,8 @@ export function NovastaxLanguages() {
           <Reveal delay={240} className="flex max-w-[260px] flex-1 flex-col items-center gap-2.5 md:gap-4">
             <Phone
               src="/images/work/novastax/lang-ar.webp"
-              width={780}
-              height={1689}
+              width={1170}
+              height={2532}
               alt="The same Stax screen in Arabic, mirrored to read right to left"
               sizes="(min-width: 1120px) 260px, 165px"
               border={1.538}

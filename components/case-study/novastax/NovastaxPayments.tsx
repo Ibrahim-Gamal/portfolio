@@ -53,8 +53,8 @@ export function NovastaxPayments() {
               <li className="flex flex-col items-center gap-2.5 md:gap-3">
                 <Phone
                   src={`/images/work/novastax/${img}.webp`}
-                  width={780}
-                  height={1688}
+                  width={1170}
+                  height={2532}
                   alt={alt}
                   sizes="(min-width: 768px) 196px, 165px"
                   border={2.04}

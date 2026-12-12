@@ -55,8 +55,8 @@ export function NovastaxHero() {
         <div className="relative aspect-[350/300] w-full overflow-hidden md:aspect-[1120/600] md:overflow-visible">
           <Browser
             src="/images/work/novastax/hero-landing.webp"
-            width={2000}
-            height={3033}
+            width={3000}
+            height={3100}
             alt="The NovaStax website landing page, in English: “Your textbooks now talk back!”"
             sizes="(min-width: 1120px) 880px, (min-width: 768px) 79vw, 90vw"
             preload
@@ -67,8 +67,8 @@ export function NovastaxHero() {
               right edge, top at y 140 of 300. Desktop: 250 of 1120. */}
           <Phone
             src="/images/work/novastax/snap-camera.webp"
-            width={780}
-            height={1688}
+            width={1170}
+            height={2532}
             alt="The NovaStax app on a phone, on the Snap camera screen, ready to photograph a question"
             sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 29vw"
             border={2}

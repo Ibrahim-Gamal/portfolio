@@ -92,8 +92,8 @@ export function ScreenWall({
                         <Image
                           src={src}
                           alt="" aria-hidden="true"
-                          width={780}
-                          height={fullHeight.includes(src) ? 1732 : 1688}
+                          width={fullHeight.includes(src) ? 1024 : 1170}
+                          height={fullHeight.includes(src) ? 2274 : 2532}
                           sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
                           quality={90}
                           loading={near ? "eager" : "lazy"}

@@ -35,8 +35,8 @@ export function NovastaxSnap() {
               <li className="flex flex-col gap-4">
                 <Phone
                   src={`/images/work/novastax/${step.img}.webp`}
-                  width={780}
-                  height={1688}
+                  width={1170}
+                  height={2532}
                   alt={step.alt}
                   sizes="(min-width: 768px) 168px, 45vw"
                   border={1.786}

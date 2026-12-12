@@ -49,8 +49,8 @@ export function NovastaxBrief() {
         <Reveal delay={120} className="w-[260px] shrink-0 md:w-[300px]">
           <Phone
             src="/images/work/novastax/pdf-viewer-playing.webp"
-            width={600}
-            height={1299}
+            width={1170}
+            height={2532}
             alt="A school book page on the NovaStax app, with the explanation playing and the seek bar, speed and page tag below it"
             sizes="(min-width: 768px) 300px, 260px"
             className="w-full"

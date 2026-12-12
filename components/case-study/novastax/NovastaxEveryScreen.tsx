@@ -55,7 +55,7 @@ function Device({
           alt={alt}
           sizes={sizes}
           quality={90}
-          className="absolute max-w-none object-cover [top:var(--dv-b)] [left:var(--dv-b)] [width:calc(100%-2*var(--dv-b))] [height:calc(100%-2*var(--dv-b))] [border-radius:var(--dv-sr)] md:[top:var(--dv-bd)] md:[left:var(--dv-bd)] md:[width:calc(100%-2*var(--dv-bd))] md:[height:calc(100%-2*var(--dv-bd))] md:[border-radius:var(--dv-srd)]"
+          className="absolute max-w-none object-cover object-top [top:var(--dv-b)] [left:var(--dv-b)] [width:calc(100%-2*var(--dv-b))] [height:calc(100%-2*var(--dv-b))] [border-radius:var(--dv-sr)] md:[top:var(--dv-bd)] md:[left:var(--dv-bd)] md:[width:calc(100%-2*var(--dv-bd))] md:[height:calc(100%-2*var(--dv-bd))] md:[border-radius:var(--dv-srd)]"
           style={{ "--dv-b": m.b, "--dv-bd": d.b, "--dv-sr": m.sr, "--dv-srd": d.sr } as CSSProperties}
         />
         {island && (
@@ -123,8 +123,8 @@ export function NovastaxEveryScreen() {
             <Reveal delay={240} className="flex flex-[125.774] flex-col items-center gap-3 md:flex-none md:basis-[12.9313%] md:gap-6">
               <Device
                 src="/images/work/novastax/screen-phone.webp"
-                width={780}
-                height={1688}
+                width={1170}
+                height={2532}
                 alt="The Snap camera screen on a phone"
                 sizes="(min-width: 1120px) 145px, (min-width: 768px) 13vw, 30vw"
                 size={{ m: 125.774, d: 144.831 }}
