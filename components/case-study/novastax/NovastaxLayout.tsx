@@ -5,7 +5,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { fontVariables } from "./fonts";
 import { NovastaxBrief } from "./NovastaxBrief";
 import { NovastaxHero } from "./NovastaxHero";
+import { NovastaxEveryScreen } from "./NovastaxEveryScreen";
 import { NovastaxIdentity } from "./NovastaxIdentity";
+import { NovastaxLanguages } from "./NovastaxLanguages";
 import { NovastaxMeta } from "./NovastaxMeta";
 import { NovastaxBooks } from "./NovastaxBooks";
 import { NovastaxSnap } from "./NovastaxSnap";
@@ -39,6 +41,8 @@ export function NovastaxLayout() {
         <NovastaxSnap />
         <NovastaxBooks />
         <NovastaxIdentity />
+        <NovastaxEveryScreen />
+        <NovastaxLanguages />
       </main>
       <Contact base="/" />
       <CatCompanion />

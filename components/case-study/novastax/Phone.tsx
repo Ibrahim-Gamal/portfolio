@@ -16,6 +16,7 @@ type Props = {
   preload?: boolean;
   rounded?: number; // corner radius as % of width
   shadow?: [number, number]; // shadow offset and blur, as % of width
+  island?: boolean; // the dynamic island (phones have one, the iPad does not)
 };
 
 export function Phone({
@@ -29,6 +30,7 @@ export function Phone({
   preload,
   rounded = 12,
   shadow = [9.6, 19.2],
+  island = true,
 }: Props) {
   return (
     <div className={`@container ${className}`}>
@@ -52,6 +54,7 @@ export function Phone({
           preload={preload}
           className="block size-full object-cover"
         />
+        {island && (
         <span
           aria-hidden="true"
           className="absolute bg-black"
@@ -63,6 +66,7 @@ export function Phone({
             borderRadius: "99px",
           }}
         />
+        )}
       </div>
     </div>
   );
