@@ -11,7 +11,7 @@ import type { SystemCaseStudy } from "@/lib/nagwa-design-system";
 // "m-float-toast-developer" (already rotated). Desktop has no image layers for
 // them, so it keeps the earlier art (m-float-button / status-tag / toast),
 // bigger. Desktop-only: the subject icons and role tags.
-// Below 1024px the desktop floats are hidden (they would sit on the text).
+// Below 1280px the desktop floats are hidden (they would sit on the text).
 // Motion: one Reveal on the sentence.
 
 const N = "/images/work/nagwa/";
@@ -58,7 +58,7 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
       aria-label="About the system"
       className="relative bg-surface px-5 pt-14 pb-24 md:px-10 md:pt-12 md:pb-[72px]"
     >
-      <div className="relative mx-auto flex max-w-[1120px] flex-col items-center gap-5 md:h-[560px] md:gap-0">
+      <div className="relative mx-auto flex max-w-[1120px] flex-col items-center gap-5 md:gap-0 xl:h-[560px]">
         <Image
           src={N + "nagwa-logo.svg"}
           alt="" aria-hidden="true"
@@ -72,8 +72,8 @@ export function SystemStatement({ study }: { study: SystemCaseStudy }) {
           </p>
         </Reveal>
 
-        {/* Desktop floats (from 1024px) */}
-        <div aria-hidden="true" className="hidden lg:block">
+        {/* Desktop floats (from 1280px) */}
+        <div aria-hidden="true" className="hidden xl:block">
           <Image
             src={N + "m-float-button.webp"}
             alt="" aria-hidden="true"
