@@ -264,3 +264,36 @@ html {
 .on-night :focus-visible {
   outline-color: var(--sky-top);
 }
+
+/* NovaStax logo loader (components/case-study/novastax/LogoLoader.tsx).
+   The seven keyframes are stacked; each one is visible for a seventh of the
+   loop (0.35s) and fades out as the next fades in. The delay is set per frame
+   in the component. Reduced motion shows keyframe 1 only. */
+@keyframes nx-loader-frame {
+  0%,
+  12% {
+    opacity: 1;
+  }
+  16%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.nx-loader-frame {
+  animation: nx-loader-frame 2.45s ease-in-out infinite;
+}
+[data-paused="true"] .nx-loader-frame {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-loader-frame {
+    animation: none;
+    opacity: 0;
+  }
+  .nx-loader-frame:first-child {
+    opacity: 1;
+  }
+}
