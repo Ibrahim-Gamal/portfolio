@@ -75,7 +75,7 @@ export function NovastaxTurning() {
               </colgroup>
               <thead>
                 <tr>
-                  <td className="h-16 md:h-16" />
+                  <td className="h-[54px] md:h-16" />
                   {COLS.map((c) => (
                     <th
                       key={c}
@@ -89,8 +89,8 @@ export function NovastaxTurning() {
               </thead>
               <tbody>
                 {ROWS.map((row) => (
-                  <tr key={row.label} className="border-t border-(--nx-line)">
-                    <th scope="row" className="py-3 pr-1.5 pl-3.5 text-left font-medium md:px-6 md:py-[18px]">
+                  <tr key={row.label} className="h-[53px] border-t border-(--nx-line) md:h-auto">
+                    <th scope="row" className="py-2.5 pr-1.5 pl-3.5 text-left font-medium md:px-6 md:py-[18px]">
                       {row.label}
                     </th>
                     {row.cells.map((cell, i) => (

@@ -5,7 +5,7 @@ export const T = {
   text: "font-[family-name:var(--font-hanken)]",
   ar: "font-[family-name:var(--font-alexandria)]",
   arTitle: "font-[family-name:var(--font-arabic-title)]",
-  eyebrow: "font-mono text-[13px] leading-normal",
+  eyebrow: "font-mono text-[13px] leading-[normal]",
 } as const;
 // Same column as the rest of the site: 1120px, 20px / 40px side padding.
 export const WRAP = "mx-auto w-full max-w-[1120px] px-5 md:px-10 xl:px-0";

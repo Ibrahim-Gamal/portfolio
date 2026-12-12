@@ -604,3 +604,8 @@ Everything lives in `components/case-study/novastax/` (own layout, not the share
 
 ### Next
 Review NovaStax in the browser, add the Thmanyah font, then the remaining case study copy/images.
+
+## NovaStax: image quality and spacing pass
+- Hero phone (`snap-camera.webp`) is now 750 × 1623 (Figma source is only 390 × 844, so it is upscaled with Lanczos, same as Figma shows it). `Phone` and `Browser` images use `quality={90}`; `next.config.ts` allows qualities 75 and 90.
+- Eyebrow lines and several small texts use `line-height: normal` like Figma (Tailwind's `leading-normal` is 1.5, not CSS normal). Desktop sections are within about 10px of Figma, mobile within about 10px per section (page is 28px taller on mobile overall).
+- If images look stale in dev after replacing a file with the same name, delete `.next/dev/cache` (the image optimizer cache).

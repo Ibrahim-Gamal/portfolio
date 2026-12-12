@@ -51,6 +51,7 @@ export function Phone({
           height={height}
           alt={alt}
           sizes={sizes}
+          quality={90}
           preload={preload}
           className="block size-full object-cover"
         />

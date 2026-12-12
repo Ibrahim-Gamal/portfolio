@@ -14,7 +14,7 @@ export function NovastaxHero() {
       className="overflow-hidden bg-(--nx-cream) pt-[148px] md:pt-[156px]"
     >
       <div className={WRAP}>
-        <div className="flex flex-col gap-4 pb-20 md:gap-6 md:pb-14">
+        <div className="flex flex-col gap-4 pb-[76px] md:gap-6 md:pb-[59px]">
           <Link
             href="/work"
             className="group flex w-fit items-center gap-1.5 text-[15px] leading-5 font-medium text-muted"
@@ -29,7 +29,7 @@ export function NovastaxHero() {
             <span className="hover-underline">All work</span>
           </Link>
 
-          <p className="flex items-center gap-2.5 font-mono text-[13px] leading-normal text-(--nx-navy-900)">
+          <p className="flex items-center gap-2.5 font-mono text-[13px] leading-[normal] text-(--nx-navy-900)">
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-(--nx-gold)" />
             NovaStax · Website &amp; app · 2026
           </p>
@@ -67,8 +67,8 @@ export function NovastaxHero() {
               right edge, top at y 140 of 300. Desktop: 250 of 1120. */}
           <Phone
             src="/images/work/novastax/snap-camera.webp"
-            width={400}
-            height={866}
+            width={750}
+            height={1623}
             alt="The NovaStax app on a phone, on the Snap camera screen, ready to photograph a question"
             sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 29vw"
             border={2}

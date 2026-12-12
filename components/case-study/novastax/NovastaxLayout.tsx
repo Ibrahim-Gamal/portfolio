@@ -52,7 +52,7 @@ export function NovastaxLayout() {
         <NovastaxReflection />
         <CaseStudyNext
           study={{ next: { slug: "nagwa-design-system", client: "Nagwa" } }}
-          className="px-5 pt-14 pb-14 md:px-10 md:py-24"
+          className="px-5 pt-14 pb-[69px] md:px-10 md:py-24"
         />
       </main>
       <Contact base="/" />

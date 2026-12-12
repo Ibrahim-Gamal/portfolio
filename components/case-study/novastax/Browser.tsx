@@ -162,6 +162,7 @@ export function Browser({
           height={height}
           alt={alt}
           sizes={sizes}
+          quality={90}
           preload={preload}
           className="block h-auto w-full"
         />

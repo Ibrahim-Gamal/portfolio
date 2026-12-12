@@ -44,8 +44,8 @@ export function NovastaxSnap() {
                   shadow={[11.9, 23.8]}
                 />
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono text-xs text-(--nx-gold)">0{i + 1}</span>
-                  <h3 className={`${T.text} text-[15px] leading-normal font-semibold text-(--nx-navy-900) md:text-base`}>
+                  <span className="font-mono text-xs leading-[normal] text-(--nx-gold)">0{i + 1}</span>
+                  <h3 className={`${T.text} text-[15px] leading-[normal] font-semibold text-(--nx-navy-900) md:text-base`}>
                     {step.title}
                   </h3>
                   <p className={`${T.text} text-sm leading-[1.45] text-(--nx-grey)`}>{step.text}</p>
