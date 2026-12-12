@@ -132,7 +132,7 @@ export function NovastaxTurning() {
               became the fastest way in.
             </p>
           </Reveal>
-          <Reveal delay={120} className="w-[260px] shrink-0 md:w-[280px]">
+          <Reveal delay={120} className="w-full max-w-[260px] min-w-0 md:max-w-[280px] tab:w-[280px] tab:shrink-0">
             <Phone
               src="/images/work/novastax/snap-answered.webp"
               width={1170}

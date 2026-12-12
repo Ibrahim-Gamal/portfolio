@@ -14,7 +14,7 @@ export function NovastaxBrief() {
   return (
     <section aria-labelledby="nx-brief" className="bg-(--nx-cream) py-[72px] md:py-[120px]">
       <div className={`${WRAP} flex flex-col items-center gap-10 tab:flex-row tab:justify-between tab:gap-12`}>
-        <Reveal className="flex w-full flex-col gap-7 tab:w-auto tab:min-w-0 tab:flex-1 lg:w-[680px] lg:flex-none">
+        <Reveal className="flex w-full flex-col gap-7 tab:w-auto tab:min-w-0 tab:flex-1 xl:w-[680px] xl:flex-none">
           <div className="flex flex-col gap-4">
             <p className={`${T.eyebrow} text-(--nx-grey)`}>Where it started</p>
             <h2
@@ -46,7 +46,7 @@ export function NovastaxBrief() {
             </ul>
           </div>
         </Reveal>
-        <Reveal delay={120} className="w-[260px] shrink-0 md:w-[300px]">
+        <Reveal delay={120} className="w-full max-w-[260px] min-w-0 md:max-w-[300px] tab:w-[300px] tab:shrink-0">
           <Phone
             src="/images/work/novastax/pdf-viewer-playing.webp"
             width={1170}

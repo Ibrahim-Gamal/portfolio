@@ -12,7 +12,7 @@ const COLUMNS = [0, 1, 2, 3, 4, 5, 6, 7].map((c) => [1, 2, 3].map((r) => n(c * 3
 
 export function NovastaxWall() {
   return (
-    <section aria-labelledby="nx-wall" className="bg-(--nx-cream-100) pt-16 md:pt-24">
+    <section aria-labelledby="nx-wall" className="overflow-x-clip bg-(--nx-cream-100) pt-16 md:pt-24">
       <div className={`${WRAP} relative`}>
         <div className="absolute top-0 right-5 z-10 flex h-[17px] items-center md:right-10 md:h-[18px] xl:right-0">
           <PauseButton />
