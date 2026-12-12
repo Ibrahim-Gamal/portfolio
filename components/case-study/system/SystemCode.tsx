@@ -36,7 +36,7 @@ export function SystemCode() {
       <h2 id="code-title" className="sr-only">
         Code
       </h2>
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-4 md:flex-row md:items-start">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-4 lg:flex-row md:items-start">
         <div className="flex flex-col gap-4 md:min-w-0 md:flex-1">
           <Reveal className="flex flex-col gap-[18px] rounded-3xl border border-line bg-surface p-6 md:p-7">
             <h3 className="font-mono text-[13px] leading-[normal] font-normal text-muted">

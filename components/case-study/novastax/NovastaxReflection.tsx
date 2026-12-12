@@ -25,7 +25,7 @@ export function NovastaxReflection() {
             update, not a restart.
           </p>
         </Reveal>
-        <ul className="flex flex-col gap-3 md:flex-row md:gap-4">
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:flex lg:flex-row max-lg:sm:[&>:last-child:nth-child(odd)]:col-span-2">
           {LESSONS.map(([title, text], i) => (
             <li key={title} className="flex-1">
               <Reveal delay={i * 120} className="flex h-full flex-col gap-2.5 rounded-[20px] bg-(--nx-navy-800) px-5 py-6 md:p-7">

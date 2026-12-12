@@ -11,7 +11,7 @@ import { SectionHead } from "@/components/case-study/system/SectionHead";
 const N = "/images/work/nagwa/";
 
 // Desktop two-column grid: 280px label + 120px gap + 720px content
-const ROW = "grid md:grid-cols-[280px_minmax(0,720px)] md:gap-[120px]";
+const ROW = "grid lg:grid-cols-[280px_minmax(0,720px)] md:gap-[120px]";
 
 export function SystemContext({ study }: { study: SystemCaseStudy }) {
   return (
@@ -50,7 +50,7 @@ export function SystemProblem({ study }: { study: SystemCaseStudy }) {
             intro={intro}
           />
         </Reveal>
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {points.map((point, i) => (
             <li key={point} className="flex">
               <Reveal
@@ -120,7 +120,7 @@ export function SystemPrinciples({ study }: { study: SystemCaseStudy }) {
           />
         </Reveal>
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <li key={item.title} className="flex">
               <Reveal
@@ -158,7 +158,7 @@ export function SystemPrinciples({ study }: { study: SystemCaseStudy }) {
             nothing clips their shadows. From md the card crops the phones at
             its bottom edge on purpose. */}
         <Reveal>
-          <div className="flex flex-col gap-3 md:h-[460px] md:flex-row md:gap-6 md:overflow-hidden md:rounded-card md:border md:border-line md:bg-bg md:px-10 md:pt-10">
+          <div className="flex flex-col gap-3 lg:h-[460px] lg:flex-row lg:gap-6 lg:overflow-hidden lg:rounded-card lg:border lg:border-line lg:bg-bg lg:px-10 lg:pt-10">
             <div className="flex flex-col gap-3 pt-6 md:min-w-0 md:flex-1">
               <p className="font-mono text-[13px] leading-[normal] text-muted">
                 {practice.label}

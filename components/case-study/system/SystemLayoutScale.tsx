@@ -49,7 +49,7 @@ export function SystemLayoutScale() {
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
           <Reveal className={`${CARD}`}>
             <h3 className={CARD_LABEL}>Grids</h3>
             {GRIDS.map(({ name, cols, gap, w, note }) => (
@@ -120,7 +120,7 @@ export function SystemLayoutScale() {
                     className="block h-16 w-full max-w-[120px] rounded-xl bg-surface"
                     style={{ boxShadow: shadow }}
                   />
-                  <span className="font-mono text-[11.5px] text-muted md:whitespace-nowrap">
+                  <span className="font-mono text-[11.5px] text-muted lg:whitespace-nowrap">
                     {name}
                   </span>
                 </li>

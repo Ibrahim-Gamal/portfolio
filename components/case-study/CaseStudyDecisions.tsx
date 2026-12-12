@@ -140,13 +140,13 @@ export function CaseStudyDecisions({ study }: { study: CaseStudy }) {
             <li key={item.title}>
               <Reveal>
                 <article
-                  className="flex flex-col gap-3 overflow-hidden rounded-[22px] border border-line px-6 pt-7 md:flex-row md:gap-20 md:rounded-card md:px-[72px] md:pt-16"
+                  className="flex flex-col gap-3 overflow-hidden rounded-[22px] border border-line px-6 pt-7 md:rounded-card md:px-[72px] md:pt-16 lg:flex-row lg:gap-20"
                   // Odd decisions (01, 03, 05) use the project tint
                   style={{
                     backgroundColor: i % 2 === 0 ? study.tint : "var(--color-surface)",
                   }}
                 >
-                  <div className="flex flex-col gap-3 md:flex-1 md:gap-4 md:pb-16">
+                  <div className="flex flex-col gap-3 md:gap-4 md:pb-10 lg:flex-1 lg:pb-16">
                     <p className="font-mono text-[13px] leading-[17px] font-medium text-(--cs-accent) md:text-sm md:leading-[18px]">
                       {String(i + 1).padStart(2, "0")}
                     </p>
@@ -157,7 +157,7 @@ export function CaseStudyDecisions({ study }: { study: CaseStudy }) {
                       {item.body}
                     </p>
                   </div>
-                  <div className="md:w-[440px] md:shrink-0">
+                  <div className="mx-auto w-full max-w-[440px] lg:mx-0 lg:w-[440px] lg:shrink-0">
                     <Visual visual={item.visual} />
                   </div>
                 </article>

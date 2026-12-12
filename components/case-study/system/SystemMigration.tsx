@@ -23,7 +23,7 @@ export function SystemMigration() {
       <h2 id="migration-title" className="sr-only">
         Migration
       </h2>
-      <ol className="mx-auto flex max-w-[1120px] flex-col gap-3 md:flex-row md:items-stretch">
+      <ol className="mx-auto flex max-w-[1120px] flex-col gap-3 lg:flex-row md:items-stretch">
         {STEPS.map(({ n, title, text, colour }, i) => (
           <li key={n} className="flex flex-col items-center gap-3 md:contents">
             <Reveal

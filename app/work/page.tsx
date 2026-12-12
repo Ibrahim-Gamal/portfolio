@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   title: "All work · Ibrahim Gamal",
   description:
     "Case studies by Ibrahim Gamal, a senior UI/UX designer and design engineer in Cairo: products designed end to end, told through the decisions behind them.",
+  openGraph: { images: [{ url: "/og/work.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/og/work.png"] },
 };
 
 // "3 case studies · 2025 – 2026": the count and the years come from the data

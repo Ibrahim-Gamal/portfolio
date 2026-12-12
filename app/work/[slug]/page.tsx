@@ -27,18 +27,28 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (project?.slug === "novastax") {
-    return {
-      title: "NovaStax · Ibrahim Gamal",
-      description: project.description,
-      openGraph: {
-        title: "NovaStax · Ibrahim Gamal",
-        description: project.description,
-        images: ["/images/work/novastax/hero-landing.webp"],
-      },
-    };
-  }
-  return { title: project ? `${project.name} — Ibrahim Gamal` : "Not found" };
+  if (!project) return { title: "Not found" };
+  // Description comes from the hero intro (real copy), falling back to the
+  // short project description. One 1200x630 image per project in /public/og.
+  const description = getCaseStudy(slug)?.hero.intro ?? project.description;
+  const title = `${project.name} · Ibrahim Gamal`;
+  const image = {
+    url: `/og/${project.slug}.png`,
+    width: 1200,
+    height: 630,
+    alt: `${project.name} case study preview`,
+  };
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "article", images: [image] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
+    },
+  };
 }
 
 // Reading `params` happens inside <Suspense>, as Next.js 16 asks (Cache

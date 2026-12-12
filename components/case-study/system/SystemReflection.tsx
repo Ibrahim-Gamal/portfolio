@@ -52,7 +52,7 @@ export function SystemLanded() {
             statement="One system, from the first frame to production."
           />
         </Reveal>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 md:gap-4">
           {NUMBERS.map(({ tag, n, text }, i) => (
             <li key={text} className="flex">
               <Reveal
@@ -98,7 +98,7 @@ export function SystemReflection() {
       aria-label="Reflection"
       className="px-5 py-14 md:px-10 md:py-24"
     >
-      <div className="mx-auto grid grid-cols-1 max-w-[1120px] gap-12 md:grid-cols-2 md:gap-16">
+      <div className="mx-auto grid grid-cols-1 max-w-[1120px] gap-12 lg:grid-cols-2 md:gap-16">
         {[HARD, DIFFERENT].map(({ label, title, notes }, c) => (
           <Reveal key={label} delay={c * 120} className="flex flex-col gap-5">
             <h2 className="font-mono text-sm leading-[normal] text-muted">{label}</h2>

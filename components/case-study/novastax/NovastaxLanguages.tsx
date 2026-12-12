@@ -16,8 +16,8 @@ const RULES = [
 export function NovastaxLanguages() {
   return (
     <section aria-labelledby="nx-lang" className="bg-white py-[72px] md:py-[120px]">
-      <div className={`${WRAP} flex flex-col items-center gap-10 md:flex-row md:gap-10 lg:gap-20`}>
-        <Reveal className="flex w-full flex-col gap-10 md:w-[45%] md:shrink-0 lg:w-[480px]">
+      <div className={`${WRAP} flex flex-col items-center gap-10 tab:flex-row tab:gap-10 lg:gap-20`}>
+        <Reveal className="flex w-full flex-col gap-10 tab:w-[45%] tab:shrink-0 lg:w-[480px]">
           <div className="flex flex-col gap-4">
             <p className={`${T.eyebrow} text-(--nx-grey)`}>Two languages, two directions</p>
             <h2 id="nx-lang" className={`${T.title} text-[30px] leading-[1.1] text-(--nx-navy-900) md:text-5xl`}>

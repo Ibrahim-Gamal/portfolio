@@ -19,11 +19,11 @@ export function NovastaxMeta() {
       className="border-y border-(--nx-line) bg-white py-8 md:py-10"
     >
       <Reveal className={WRAP}>
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:justify-between md:gap-6">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-6">
           {META.map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-1.5">
               <dt className="font-mono text-xs leading-[normal] text-(--nx-grey)">{label}</dt>
-              <dd className={`${T.text} text-base leading-[normal] font-medium text-(--nx-navy-900) md:whitespace-nowrap`}>
+              <dd className={`${T.text} text-base leading-[normal] font-medium text-(--nx-navy-900) lg:whitespace-nowrap`}>
                 {value}
               </dd>
             </div>

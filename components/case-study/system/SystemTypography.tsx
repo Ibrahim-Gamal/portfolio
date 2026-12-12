@@ -29,7 +29,7 @@ export function SystemTypography({ study }: { study: SystemCaseStudy }) {
             {scale.map(({ name, size, sample, weight, px, mobilePx }, i) => (
               <li
                 key={name}
-                className={`flex flex-col gap-1 py-3.5 md:flex-row md:items-center md:gap-6 ${i > 0 ? "border-t border-line" : ""}`}
+                className={`flex flex-col gap-1 py-3.5 lg:flex-row md:items-center md:gap-6 ${i > 0 ? "border-t border-line" : ""}`}
               >
                 <p className="font-mono text-[12.5px] text-muted md:w-[120px] md:shrink-0">
                   {name}
@@ -50,7 +50,7 @@ export function SystemTypography({ study }: { study: SystemCaseStudy }) {
                 </p>
               </li>
             ))}
-            <li className="flex flex-col gap-1 border-t border-line pt-[18px] pb-3.5 md:flex-row md:items-center md:gap-6">
+            <li className="flex flex-col gap-1 border-t border-line pt-[18px] pb-3.5 lg:flex-row md:items-center md:gap-6">
               <p className="font-mono text-[12.5px] text-muted md:w-[120px] md:shrink-0">
                 {arabic.name}
               </p>

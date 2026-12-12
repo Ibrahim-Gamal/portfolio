@@ -29,7 +29,7 @@ export function NovastaxSnap() {
           </p>
         </Reveal>
 
-        <ol className="grid grid-cols-2 justify-items-center gap-x-5 gap-y-8 md:grid-cols-6 md:justify-between md:gap-x-4">
+        <ol className="grid grid-cols-2 justify-items-center gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-6 lg:justify-between lg:gap-x-4">
           {STEPS.map((step, i) => (
             <Reveal key={step.img} delay={(i % 6) * 120} className="w-full max-w-[168px]">
               <li className="flex flex-col gap-4">

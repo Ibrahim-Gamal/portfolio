@@ -30,7 +30,7 @@ export function SystemColour({ study }: { study: SystemCaseStudy }) {
             {scales.map((scale) => (
               <li
                 key={scale.name}
-                className="flex flex-col gap-2 md:flex-row md:items-center md:gap-1.5"
+                className="flex flex-col gap-2 lg:flex-row md:items-center md:gap-1.5"
               >
                 <p className="text-sm leading-[normal] font-medium text-ink md:w-[150px] md:shrink-0">
                   {scale.name}

@@ -70,7 +70,7 @@ export function NovastaxTurning() {
                 How NovaStax compares with Gauth, Solvely and Photomath
               </caption>
               <colgroup>
-                <col className="w-[110px] md:w-[400px]" />
+                <col className="w-[110px] md:w-[220px] lg:w-[400px]" />
                 <col /><col /><col /><col />
               </colgroup>
               <thead>
@@ -80,7 +80,7 @@ export function NovastaxTurning() {
                     <th
                       key={c}
                       scope="col"
-                      className={`p-0 text-center text-[11px] md:px-6 md:text-[15px] ${c === "NovaStax" ? `${T.title} bg-(--nx-gold-100) md:text-xl` : "font-semibold"}`}
+                      className={`p-0 text-center text-[11px] md:px-2 md:text-[15px] lg:px-6 ${c === "NovaStax" ? `${T.title} bg-(--nx-gold-100) md:text-xl` : "font-semibold"}`}
                     >
                       {c}
                     </th>
@@ -90,13 +90,13 @@ export function NovastaxTurning() {
               <tbody>
                 {ROWS.map((row) => (
                   <tr key={row.label} className="h-[53px] border-t border-(--nx-line) md:h-auto">
-                    <th scope="row" className="py-2.5 pr-1.5 pl-3.5 text-left font-medium md:px-6 md:py-[18px]">
+                    <th scope="row" className="py-2.5 pr-1.5 pl-3.5 text-left font-medium md:px-4 lg:px-6 md:py-[18px]">
                       {row.label}
                     </th>
                     {row.cells.map((cell, i) => (
                       <td
                         key={i}
-                        className={`p-0 text-center md:px-6 ${i === 3 ? "bg-(--nx-gold-100)" : ""}`}
+                        className={`p-0 text-center md:px-2 lg:px-6 ${i === 3 ? "bg-(--nx-gold-100)" : ""}`}
                       >
                         <Mark value={cell} />
                       </td>
@@ -108,9 +108,9 @@ export function NovastaxTurning() {
           </div>
         </Reveal>
 
-        <ul className="flex flex-col gap-3 md:flex-row md:gap-4">
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:flex lg:flex-row max-lg:sm:[&>:last-child:nth-child(odd)]:col-span-2">
           {INSIGHTS.map(([title, body], i) => (
-            <Reveal key={title} delay={i * 120} className="md:flex-1">
+            <Reveal key={title} delay={i * 120} className="lg:flex-1">
               <li className="flex h-full flex-col gap-2.5 rounded-[20px] bg-(--nx-navy-800) px-5 py-6 md:p-7">
                 <span className={`${T.eyebrow} text-(--nx-gold)`}>0{i + 1}</span>
                 <h3 className={`${T.title} text-[22px] leading-[1.2] text-white md:text-2xl`}>{title}</h3>
@@ -120,7 +120,7 @@ export function NovastaxTurning() {
           ))}
         </ul>
 
-        <div className="flex flex-col items-center gap-10 pt-10 md:flex-row md:gap-16">
+        <div className="flex flex-col items-center gap-10 pt-10 tab:flex-row tab:gap-12 lg:gap-16">
           <Reveal className="flex flex-1 flex-col gap-5">
             <p className={`${T.eyebrow} text-(--nx-gold)`}>The pitch</p>
             <h3 className={`${T.title} text-[30px] leading-[1.15] text-white md:max-w-[620px] md:text-[40px]`}>

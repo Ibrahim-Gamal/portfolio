@@ -38,8 +38,8 @@ export function NovastaxIdentity() {
         </Reveal>
 
         {/* Type specimens */}
-        <div className="flex flex-col gap-3 md:flex-row md:gap-4">
-          <Reveal className="md:flex md:flex-1">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:flex lg:flex-row max-lg:sm:[&>:last-child:nth-child(odd)]:col-span-2">
+          <Reveal className="lg:flex lg:flex-1">
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Titles · English</p>
               <p aria-hidden="true" className={`${T.title} text-[80px] leading-none text-white md:text-[120px]`}>Aa</p>
@@ -47,7 +47,7 @@ export function NovastaxIdentity() {
               <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[276px]`}>The typeface from the logo, used for every title.</p>
             </div>
           </Reveal>
-          <Reveal delay={120} className="md:flex md:flex-1">
+          <Reveal delay={120} className="lg:flex lg:flex-1">
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Titles · Arabic</p>
               <p aria-hidden="true" lang="ar" className={`${T.arTitle} h-20 pt-2 text-[64px] leading-none font-bold text-white md:h-[120px] md:pt-5 md:text-[82px] md:leading-[1.2]`}>أب</p>
@@ -55,7 +55,7 @@ export function NovastaxIdentity() {
               <p className={`${T.text} text-[15px] leading-[normal] text-white/70 md:max-w-[270px]`}>A serif that matches Gloock&apos;s character in Arabic.</p>
             </div>
           </Reveal>
-          <Reveal delay={240} className="md:flex md:flex-1">
+          <Reveal delay={240} className="lg:flex lg:flex-1">
             <div className={`${CARD} w-full`}>
               <p className={LABEL}>Text</p>
               <p aria-hidden="true" className={`${T.text} flex h-auto items-center gap-4 text-[56px] leading-none font-semibold text-white md:h-[120px] md:text-[72px]`}>
@@ -84,8 +84,8 @@ export function NovastaxIdentity() {
         </ul>
 
         {/* Design system */}
-        <div className="flex flex-col gap-3 md:flex-row md:gap-4">
-          <Reveal className="md:w-[552px] md:shrink-0">
+        <div className="flex flex-col gap-3 tab:flex-row tab:gap-4">
+          <Reveal className="tab:w-1/2 tab:shrink-0 lg:w-[552px]">
             <Image
               src="/images/work/novastax/ds-cover.webp"
               width={1656}
@@ -96,7 +96,7 @@ export function NovastaxIdentity() {
               className="h-auto w-full rounded-[12.7px] md:rounded-[20px]"
             />
           </Reveal>
-          <Reveal delay={120} className="md:flex md:flex-1">
+          <Reveal delay={120} className="tab:flex tab:flex-1">
             <div className="flex w-full flex-col justify-center gap-4 rounded-3xl bg-(--nx-navy-800) px-5 py-6 md:p-9">
               <p className={LABEL}>Design system</p>
               <h3 className={`${T.title} text-[22px] leading-[1.15] text-white md:max-w-[440px] md:text-[32px]`}>

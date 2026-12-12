@@ -25,6 +25,9 @@
 }
 
 @theme {
+  /* Tablet: side-by-side blocks return from 880px (md is 768px, sm 640px) */
+  --breakpoint-tab: 55rem;
+
   /* Colours */
   --color-brand: #176fd0; /* Ibrahim's brand blue */
   --color-brand-strong: #0f4f99;

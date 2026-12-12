@@ -91,7 +91,7 @@ export function SystemBento() {
           Components
         </h2>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-[730fr_374fr]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[730fr_374fr]">
           <Tile
             title="Messages"
             count="100 variants"
@@ -131,7 +131,7 @@ export function SystemBento() {
           </Tile>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Tile
             title="Mobile navbar"
             count="12 variants"
@@ -157,7 +157,7 @@ export function SystemBento() {
           </Tile>
         </div>
 
-        <Reveal className="relative flex flex-col gap-5 overflow-hidden rounded-[28px] border border-line bg-bg p-6 md:flex-row md:items-center md:gap-10 md:px-8 md:py-7">
+        <Reveal className="relative flex flex-col gap-5 overflow-hidden rounded-[28px] border border-line bg-bg p-6 lg:flex-row md:items-center md:gap-10 md:px-8 md:py-7">
           <div className="flex shrink-0 flex-col gap-1.5 md:w-[260px]">
             <p className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-ink md:text-[44px] md:leading-[53px]">
               + 90 more

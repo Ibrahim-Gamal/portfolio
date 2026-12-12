@@ -70,7 +70,7 @@ export function CaseStudyHero({ study }: { study: CaseStudy }) {
         </div>
 
         {/* Phones: cropped by the bottom of the hero, as in Figma */}
-        <div className="relative h-[360px] md:flex md:h-[552px] md:items-start md:justify-center md:gap-10 md:pt-[72px]">
+        <div className="relative h-[360px] md:flex md:h-[552px] md:max-lg:h-[400px] md:max-lg:origin-top md:max-lg:scale-[0.68] md:items-start md:justify-center md:gap-10 md:pt-[72px]">
           {ordered.map(({ image, style, sizes }) => (
             <Image
               key={image.src}

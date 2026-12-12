@@ -13,18 +13,18 @@ const DETAILS = [
 export function NovastaxBrief() {
   return (
     <section aria-labelledby="nx-brief" className="bg-(--nx-cream) py-[72px] md:py-[120px]">
-      <div className={`${WRAP} flex flex-col items-center gap-10 md:flex-row md:justify-between`}>
-        <Reveal className="flex w-full flex-col gap-7 md:w-[680px]">
+      <div className={`${WRAP} flex flex-col items-center gap-10 tab:flex-row tab:justify-between tab:gap-12`}>
+        <Reveal className="flex w-full flex-col gap-7 tab:w-auto tab:min-w-0 tab:flex-1 lg:w-[680px] lg:flex-none">
           <div className="flex flex-col gap-4">
             <p className={`${T.eyebrow} text-(--nx-grey)`}>Where it started</p>
             <h2
               id="nx-brief"
-              className={`${T.title} text-[30px] leading-[1.1] text-(--nx-navy-900) md:w-[520px] md:text-5xl`}
+              className={`${T.title} text-[30px] leading-[1.1] text-(--nx-navy-900) md:text-5xl lg:w-[520px]`}
             >
               Tap a part of the page.{" "}
               <span className="md:block">Hear it explained.</span>
             </h2>
-            <p className={`${T.text} text-base leading-[1.55] text-(--nx-grey) md:w-[520px] md:text-lg`}>
+            <p className={`${T.text} text-base leading-[1.55] text-(--nx-grey) md:text-lg lg:w-[520px]`}>
               The brief was clear: school books split into segments. Tap a
               segment, and AI explains it out loud. The first idea covered the
               explanation inside the book. I shaped the reading experience

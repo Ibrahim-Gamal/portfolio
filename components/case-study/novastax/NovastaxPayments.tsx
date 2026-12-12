@@ -47,9 +47,9 @@ export function NovastaxPayments() {
           ))}
         </ul>
 
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-7 md:flex-nowrap md:justify-between md:gap-x-4">
+        <ul className="grid grid-cols-2 justify-items-center gap-x-5 gap-y-7 sm:grid-cols-3 sm:gap-x-8 lg:flex lg:flex-nowrap lg:justify-between lg:gap-x-4">
           {SCREENS.map(([img, caption, alt], i) => (
-            <Reveal key={img} delay={(i % 5) * 120} className="w-[165px] md:w-[196px] md:min-w-0 md:shrink">
+            <Reveal key={img} delay={(i % 5) * 120} className="w-[165px] lg:w-[196px] lg:min-w-0 lg:shrink">
               <li className="flex flex-col items-center gap-2.5 md:gap-3">
                 <Phone
                   src={`/images/work/novastax/${img}.webp`}

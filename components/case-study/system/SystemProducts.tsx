@@ -45,13 +45,13 @@ export function SystemProducts() {
           <ol
             tabIndex={0}
             aria-label="The student journey, five screens"
-            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-5 px-5 pb-1 md:mx-0 md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
+            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-5 px-5 pb-1 xl:mx-0 xl:snap-none xl:gap-0 xl:overflow-visible xl:px-0 xl:pb-0"
           >
             {STEPS.map(({ n, title, text, src, alt, notch }, i) => (
-              <li key={n} className="flex shrink-0 snap-start md:contents">
+              <li key={n} className="flex shrink-0 snap-start xl:contents">
                 <Reveal
                   delay={i * 120}
-                  className="flex w-[220px] flex-col gap-4 md:w-[193px]"
+                  className="flex w-[220px] flex-col gap-4 xl:w-[193px]"
                 >
                   <div className="relative h-[418px] w-[193px] overflow-hidden rounded-[22px] border border-line bg-surface">
                     <Image

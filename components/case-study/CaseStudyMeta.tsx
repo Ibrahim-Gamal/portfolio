@@ -21,7 +21,7 @@ export function CaseStudyMeta({
       className={`border-y border-line px-5 md:px-10 md:py-14 ${wideFirst ? "border-y-0 bg-(--cs-meta-bg) py-8 md:border-y md:bg-transparent" : "py-9"}`}
     >
       <Reveal className="mx-auto max-w-[1120px]">
-        <dl className={`grid grid-cols-2 gap-x-4 md:flex md:justify-between md:gap-6 ${wideFirst ? "gap-y-6" : "gap-y-5"}`}>
+        <dl className={`grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-6 ${wideFirst ? "gap-y-6" : "gap-y-5"}`}>
           {study.meta.map(({ label, value }, i) => (
             <div
               key={label}
@@ -30,7 +30,7 @@ export function CaseStudyMeta({
               <dt className={`font-mono text-muted md:text-sm md:leading-[18px] ${wideFirst ? "text-sm leading-[18px]" : "text-[13px] leading-[17px]"}`}>
                 {label}
               </dt>
-              <dd className={`font-medium text-ink md:text-base md:leading-[21px] md:whitespace-nowrap ${wideFirst ? "text-base leading-[21px]" : "text-[15px] leading-[1.35]"}`}>
+              <dd className={`font-medium text-ink md:text-base md:leading-[21px] lg:whitespace-nowrap ${wideFirst ? "text-base leading-[21px]" : "text-[15px] leading-[1.35]"}`}>
                 {value}
               </dd>
             </div>
