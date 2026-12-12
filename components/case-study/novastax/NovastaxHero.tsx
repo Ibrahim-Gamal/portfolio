@@ -67,8 +67,8 @@ export function NovastaxHero() {
               right edge, top at y 140 of 300. Desktop: 250 of 1120. */}
           <Phone
             src="/images/work/novastax/snap-camera.webp"
-            width={750}
-            height={1623}
+            width={780}
+            height={1688}
             alt="The NovaStax app on a phone, on the Snap camera screen, ready to photograph a question"
             sizes="(min-width: 1120px) 250px, (min-width: 768px) 22vw, 29vw"
             border={2}
