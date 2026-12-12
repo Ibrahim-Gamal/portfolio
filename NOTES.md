@@ -626,3 +626,5 @@ Review NovaStax in the browser, add the Thmanyah font, then the remaining case s
 Done: per-project description (hero intro) and `<Project> · Ibrahim Gamal` title on every case study; 1200x630 OG images in `public/og/` (home, work, nagwa-design-system, remontada, novastax) + twitter card + `metadataBase` (reads `NEXT_PUBLIC_SITE_URL`, falls back to localhost; no domain connected). New `tab` breakpoint (880px, in `globals.css`): text+phone blocks go two-column from 880px; phone grids are 3 columns from 640px; card rows are 2 columns until 1024px; shared Contact columns and meta rows no longer clip. No horizontal overflow at 390/768/1024/1440.
 Next: OG images are page crops, regenerate if heroes change; Nagwa tablet is mostly stacked (long); (fixed: Nagwa floating icons now only from 1280px)
 Open: OG image for /work is a crop of the page, may want a designed one.
+
+Thmanyah Serif Display now loaded with next/font/local (Regular, Medium, Bold woff2 from app/fonts). The unused .otf and Light/Black files can be deleted.
