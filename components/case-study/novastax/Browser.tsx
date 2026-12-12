@@ -93,9 +93,14 @@ export function Browser({
             borderRadius: u(6),
           }}
         >
-          <span
-            className="block shrink-0 bg-white"
-            style={{ width: u(11), height: u(11), borderRadius: u(2) }}
+          {/* NovaStax favicon (Figma 280:86), a plain img since it is a tiny decorative svg */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/work/novastax/favicon.svg"
+            alt=""
+            aria-hidden="true"
+            className="block shrink-0"
+            style={{ width: u(11), height: u(11) }}
           />
           <span
             className="font-medium whitespace-nowrap text-white"
