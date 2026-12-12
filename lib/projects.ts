@@ -51,8 +51,7 @@ export const projects: Project[] = [
     },
   },
   {
-    // TODO: link /work/novastax once that case study page exists (remove
-    // `soon`, add its case study in lib/case-studies.ts).
+    // Case study: components/case-study/novastax/NovastaxLayout.tsx
     slug: "novastax",
     name: "NovaStax",
     title: "From explaining the book to explaining anything you snap",
@@ -63,7 +62,6 @@ export const projects: Project[] = [
     tags: ["Brand", "Product", "iOS · Android · Web", "Arabic & English"],
     coverBg: "#f5f2eb",
     device: "browser-phone",
-    soon: true,
     screen: {
       src: "/images/work/novastax-screen.webp",
       width: 1024,

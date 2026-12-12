@@ -1,0 +1,67 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+
+// The phone frame used across the NovaStax page: white screen, navy outside
+// stroke, dynamic island, soft shadow. Everything is in `cqw` (a % of the
+// phone's own width), so one component works at 104px or 300px. Size the
+// phone from outside with a width class on `className`.
+type Props = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  sizes: string;
+  className?: string;
+  border?: number; // stroke as % of the width (2 in the hero, 1.67 elsewhere)
+  preload?: boolean;
+  rounded?: number; // corner radius as % of width
+};
+
+export function Phone({
+  src,
+  width,
+  height,
+  alt,
+  sizes,
+  className = "",
+  border = 1.667,
+  preload,
+  rounded = 12,
+}: Props) {
+  return (
+    <div className={`@container ${className}`}>
+      <div
+        className="relative overflow-hidden bg-white"
+        style={
+          {
+            border: `${border}cqw solid #101f38`,
+            borderRadius: `${rounded}cqw`,
+            boxShadow: "0 9.6cqw 19.2cqw 0 #0f1f382e",
+            aspectRatio: `${width} / ${height}`,
+          } as CSSProperties
+        }
+      >
+        <Image
+          src={src}
+          width={width}
+          height={height}
+          alt={alt}
+          sizes={sizes}
+          preload={preload}
+          className="block size-full object-cover"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bg-black"
+          style={{
+            left: "35.2cqw",
+            top: "3.2cqw",
+            width: "30cqw",
+            height: "8.4cqw",
+            borderRadius: "99px",
+          }}
+        />
+      </div>
+    </div>
+  );
+}

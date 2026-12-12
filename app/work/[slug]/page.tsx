@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CaseStudyLayout } from "@/components/case-study/CaseStudyLayout";
+import { NovastaxLayout } from "@/components/case-study/novastax/NovastaxLayout";
 import { SystemCaseStudyLayout } from "@/components/case-study/system/SystemCaseStudyLayout";
 import { Signature } from "@/components/Signature";
 import { Pill } from "@/components/ui/Pill";
@@ -26,6 +27,17 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
+  if (project?.slug === "novastax") {
+    return {
+      title: "NovaStax · Ibrahim Gamal",
+      description: project.description,
+      openGraph: {
+        title: "NovaStax · Ibrahim Gamal",
+        description: project.description,
+        images: ["/images/work/novastax/hero-landing.webp"],
+      },
+    };
+  }
   return { title: project ? `${project.name} — Ibrahim Gamal` : "Not found" };
 }
 
@@ -47,6 +59,8 @@ async function CaseStudyRoute({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project || project.soon) notFound();
+
+  if (slug === "novastax") return <NovastaxLayout />;
 
   const study = getCaseStudy(slug);
   if (study?.layout === "system") return <SystemCaseStudyLayout study={study} />;
