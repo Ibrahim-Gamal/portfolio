@@ -569,3 +569,6 @@ Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PN
 - `/work` is a temporary grid of the same cards (`app/work/page.tsx`).
 - Route stays `/work/nagwa-design-system` (not `/work/nagwa`).
 - Contrast flag (Figma values, not changed): on the blue Behance card the label (70% white) is 3.1:1 and the description (75% white) is 3.3:1, below AA 4.5:1. White at about 90% would pass. Decision needed from Ibrahim.
+
+## NovaStax card website image re-exported
+`public/images/work/novastax-screen.webp` replaced from the new Figma Screen layer (4096 × 2904, already the 488 × 346 shape), scaled to the same 1024 × 726. Phone image unchanged.
