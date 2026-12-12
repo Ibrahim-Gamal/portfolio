@@ -68,8 +68,8 @@ function Stage({ i }: { i: number }) {
           <div className="absolute inset-x-0 top-0 h-[240px] overflow-hidden rounded-[17px] shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
             <Image
               src={N + "nagwa-app-home.webp"}
-              width={600}
-              height={1300}
+              width={1125}
+              height={2436}
               sizes="150px"
               alt="The Nagwa Classes home screen on a phone"
               className="h-auto w-full"

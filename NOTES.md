@@ -631,3 +631,5 @@ Thmanyah Serif Display now loaded with next/font/local (Regular, Medium, Bold wo
 
 ## Project thumbnails (Figma "Project thumbnail" 412:5932)
 Six flattened 2x WebP files (1452x1156, q85) in `public/images/work/thumbs/{nagwa-design-system,novastax,remontada}-{small,large}.webp`. `lib/projects.ts` has `thumbnail {small, large, width, height, alt}` per project (old `device`/`screen`/`coverBg` removed). `ProjectCover` renders a `<picture>`: Large only where `/work` passes `allowLarge` and the viewport is 1024px+, Small everywhere else (Home, CaseStudyNext, /work below 1024). Old cover images deleted. Hover: image scales 1.02 (off with reduced motion). Note: the Nagwa artwork contains "Saturday 16 December 2023" in a screenshot (it is part of the product UI, not a project date).
+
+Nagwa app home re-exported from the 3x source (Figma raw image of 116:924/118:6883, 1125x2436, WebP q85): nagwa-hero-app-home.webp (hero phone) and nagwa-app-home.webp (Intro practice phone, System map). Nagwa thumbnails (small and large) re-exported at 2x from 412:5929/412:5926.

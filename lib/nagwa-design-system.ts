@@ -73,10 +73,14 @@ export type SystemCaseStudy = {
   };
 };
 
-const phone = (src: string, alt: string): CaseImage => ({
+const phone = (
+  src: string,
+  alt: string,
+  size: [number, number] = [600, 1300],
+): CaseImage => ({
   src: N + src,
-  width: 600,
-  height: 1300,
+  width: size[0],
+  height: size[1],
   alt,
 });
 
@@ -105,8 +109,8 @@ export const nagwaDesignSystem: SystemCaseStudy = {
     },
     phone: {
       src: N + "nagwa-hero-app-home.webp",
-      width: 375,
-      height: 812,
+      width: 1125,
+      height: 2436,
       alt: "Nagwa Classes app home screen with upcoming sessions and a class list",
     },
     mobileVisual: {
@@ -166,6 +170,7 @@ export const nagwaDesignSystem: SystemCaseStudy = {
           image: phone(
             "nagwa-app-home.webp",
             "Nagwa Classes home screen with a pink top bar and upcoming sessions",
+            [1125, 2436],
           ),
         },
         {
