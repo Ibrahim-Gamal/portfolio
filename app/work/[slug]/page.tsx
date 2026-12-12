@@ -74,7 +74,7 @@ function Placeholder({ project }: { project: Project }) {
           in the meantime.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Pill href="/#work" variant="primary">
+          <Pill href="/work" variant="primary">
             Back to work
           </Pill>
           <Pill href="/#contact">Get in touch</Pill>
