@@ -84,9 +84,16 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
     dialogRef.current?.close();
   }
 
-  // In-page link: close first, then scroll. Closing a dialog moves focus
-  // back to the menu button at the top of the page, which would interrupt
-  // a scroll that had already started, so the scroll waits one frame.
+  // In-page link: close the menu, unlock page scrolling, and only then
+  // scroll. Closing a dialog moves focus back to the menu button at the top
+  // of the page, and the dialog's own "close" event (which unlocks scrolling)
+  // arrives a moment later; a scroll started before either of those can be
+  // cancelled or ignored (most often right after the page loads). So we
+  // unlock scrolling ourselves, right now, and wait two frames, so the browser
+  // has finished closing and re-laying out the page, before scrolling.
+  //
+  // Smooth scrolling here is plain CSS (`scroll-behavior: smooth` in
+  // globals.css), not a library, so there is nothing to wait for to start up.
   function goTo(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
     // A link to another page (like "/#work" from a case study): just close
     // the menu and let the browser go there.
@@ -95,11 +102,28 @@ export function MobileMenu({ links: navLinks }: { links: NavLink[] }) {
       return;
     }
     event.preventDefault();
+    document.documentElement.style.overflow = "";
     closeNow();
-    requestAnimationFrame(() => {
-      document.querySelector(href)?.scrollIntoView();
-      history.pushState(null, "", href);
-    });
+    setOpen(false);
+
+    const scrollToTarget = () => document.querySelector(href)?.scrollIntoView();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!document.querySelector(href)) {
+          location.hash = href; // let the browser try
+          return;
+        }
+        scrollToTarget();
+        history.pushState(null, "", href);
+        // Images and fonts still loading right after page load can move the
+        // section while the smooth scroll runs, so it would end a little off.
+        // When the scroll has settled, correct it once if it missed.
+        window.setTimeout(() => {
+          const top = document.querySelector(href)?.getBoundingClientRect().top;
+          if (top !== undefined && Math.abs(top) > 8) scrollToTarget();
+        }, 900);
+      }),
+    );
   }
 
   return (

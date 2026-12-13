@@ -4,6 +4,112 @@ How the next session picks up. Newest session on top.
 
 ---
 
+## 2026-12-04: Nagwa Design System case study (`/work/nagwa-design-system`)
+
+Figma page "Case study · Nagwa Design System": desktop 114:23 (1440), mobile 196:14475 (390).
+Same pattern as Remontada, but this page has its own sections, so it has its own type and layout:
+`lib/nagwa-design-system.ts` (content), `components/case-study/system/*` (one file per section),
+`SystemCaseStudyLayout.tsx` (order of sections). `lib/case-studies.ts` looks the slug up in both lists and
+`app/work/[slug]/page.tsx` picks the layout from `layout: "system"`. The Nagwa card on Home already links here.
+
+### Done (all 26 sections, in Figma order)
+Hero (drifting clouds) → Statement → Meta → Context → The problem → Principles → Chapter 1 (pink) → Colour →
+Typography → Layout, spacing and radius → Icons → Chapter 2 (blue) → System map → Anatomy → Components bento →
+Button documentation → In the product (mobile: horizontal scroll-snap carousel) → On the website → Chapter 3
+(green) → Migration → Code → Figma to code → What landed → Reflection → Next project (Remontada) → Contact (shared).
+- Images: every `img / …` node exported from Figma (WebP in `public/images/work/nagwa/`). Sections that are live
+  component instances in Figma (Anatomy card, bento stages, button variants, icon grids) are exported the same way.
+- Reused: `Reveal`, `ProjectCard` (via `CaseStudyNext`), `SiteHeader`, `CatCompanion`, `Contact`, `hover-underline`.
+- `CaseStudyMeta` got a `wideFirst` option (Role takes both mobile columns, label 14 / value 16);
+  `CaseStudyNext` now needs only `{ next }`.
+- Checks: `npm run build` and ESLint pass; no console errors or 404s at 1440 and 390; no sideways scroll at 390;
+  one `h1`. Desktop section heights are within a few px of Figma (see "Not matched").
+
+### Per-project tokens (decided with Ibrahim: not added to the global tokens)
+Set once on the page wrapper (`SystemCaseStudyLayout.tsx`, values in `lib/nagwa-design-system.ts`):
+`--cs-accent` / `--cs-pink` #E51D74, `--cs-blue` #026BB0, `--cs-green` #78B517, `--cs-divider` #CCD1DB, `--cs-meta-bg` #F6F8FB (mobile background of the Meta row, added on request).
+Other values used by this page that are **not** global tokens (each is commented in its file):
+- Greys / tints: #F6F7F9 (stage and some section grey), #E0E3E8 (card border in Figma to code), #EEF6FC and
+  #F6F9FD tints, #B9C8DC (bar grey), #16243A (code window header), #85CEFF (code headings), #FCEDF5 / #FCF0F0 /
+  #EDF7E3 (pink, red, green code tints), #CC2626, #4D800F, #598C14, #E8F5DB, #333 (outline button), #040404 (phone notch).
+- Radii: 20 (cards in the documentation sections), 22 (journey phones), 24 (some cards), 17 (system-map phone),
+  10 (anatomy callouts), 12 / 8 / 3 / 7 (small chips and swatches). Spacings such as 25px tile padding.
+- Fonts used only for specimens: Noto Sans, and Droid Arabic Naskh from `app/fonts` via `next/font/local` (`system/fonts.ts`, not preloaded).
+
+### Mobile update (Statement, Meta, System map, Principles) and the shadow rule
+- Statement floats: `m-float-join-session`, `m-float-today`, `m-float-toast-developer` (Figma 220:73, 220:77, 220:98).
+  They are the raw Figma images (transparent space around the art, so shadows and strokes are whole), filled into
+  their Figma box and rotated in CSS (-6, 8, 2 degrees), placed by the rotated bounding box. The section does not
+  clip them. The toast is anchored to the bottom so it can't touch the text on small phones. Mobile padding is
+  56 top / 96 bottom, as in Figma. Desktop floats still use the earlier art (not changed on purpose).
+- Meta on mobile: #F6F8FB (`--cs-meta-bg`), no top or bottom border, 32px padding. Desktop is unchanged.
+- System map, Molecule: the stage is 180px high on mobile (it was 220), so the message image is centred
+  (Figma: 158 x 72 at 95, 54). Desktop stays 220. Tablets use 3 columns (5 columns from 1280px), because five
+  columns are narrower than the 150px phone.
+- Principles, "One colour per product": on mobile there is no card, the phones sit on the page like in Figma, so
+  their shadows (0 11 27.5) show in full. The card with the cropped phones is kept from the md breakpoint.
+- **Rule for this page:** anything with a shadow or a stroke must not have a parent that cuts it with
+  `overflow: hidden`. I checked every element with a shadow or border against every clipping parent (390, 768, 1024,
+  1280, 1440). Fixed: Principles card (mobile), Hero stage (now only the bottom is cropped, by clip-path with 80px
+  open on the other sides), the duplicate clip inside the chapter bands. Left on purpose, because the phone itself
+  is cropped there and only the shadow below the crop is lost: the Hero stage bottom, the Principles card bottom on
+  desktop, the System map "Page" stage (its shadow tail also loses 8px at the very top on phones), and the phone
+  in the "Next project" card. Chapter band circles are cut by the section itself, which is allowed.
+
+- Colour, token table on mobile (Figma 197:319): the three columns now stack inside each row (name with swatch, value,
+  use), header 76px, rows 82px, card 570px. Before, the cells sat side by side in one row.
+
+### Font Awesome on this page (exception to "Lucide only")
+Nagwa uses Font Awesome 7 Pro, so this case study shows the real glyphs, as **SVG paths exported from Figma**
+(the glyphs are text layers in Figma; "export as SVG" outlines them). No package or kit was added.
+- `lib/fa-icons.ts`: 24 regular, 24 solid and 24 duotone glyphs (50 x 50 box each), used by
+  `system/FaIcon.tsx` in the Icons section (grids, Scale and Padding rows are all live SVG now).
+- `lib/fa-deco.ts`: the 11 glyphs behind the chapter bands (palette, ruler, star, puzzle, cubes, shapes, layers,
+  code, graduation cap, pencil, rocket), turned upright and rotated again in CSS per chapter and screen size.
+- The five exported PNGs of the Icons section were removed.
+- Only the Nagwa case study uses them; the rest of the site stays on Lucide. Licence: check that Font Awesome Pro
+  allows these SVG paths in a public repo before this goes live.
+- Icons, Scale and Padding card: no scroll bar any more. Mobile follows Figma 199:127: 28px padding, pink glyphs,
+  six scale steps (.75x to 3x), rows spread over the full width, smaller labels (10px, 11.5px). From 1024px all nine
+  steps show, with dark glyphs as on desktop.
+- Icon style cards (Regular / Solid / Duotone): 28px padding on every size and the grid fills the inner width as six
+  equal columns (up to 304px), so the margins are equal on both sides (Figma 197:724: 29px, cells 48.66px). The
+  three cards sit side by side from 1024px and stack below.
+- Value not in the tokens: the dashed box in the Padding row is `#b9c8dc` (from Figma, inline).
+
+### Known sideways overflow between the two designed sizes (not fixed, outside the Figma sizes)
+Found while checking the Scale row: the page is wider than the screen at 320px (the product chips in Principles,
+3px), at 768px (the Meta row, nowrap values) and at 1024px (the five phones in "In the products").
+390px and 1440px are fine. Needs a decision on the tablet layout.
+
+### Not matched with the design (also in the message to Ibrahim)
+- **Button documentation**: the property list uses Lucide icons instead of the typed glyphs (◇ ◉ ●), and the
+  Do / Don't chips use Lucide Check / X instead of ✓ ✕. (Those glyphs are plain text in Figma, not Font Awesome.)
+- **Mobile heights** that differ from Figma: Layout (mine 1548, Figma 1269: Figma shrinks the desktop cards to
+  about 7px text; I kept it readable), Icons, System map, Components bento, Button documentation, Colour,
+  Typography, Principles (the rest within about 35px of Figma). The mobile art is otherwise the Figma export.
+- **Hero**: the phone image is 375×812 (1.5x of the layer, no bigger source). Desktop "statement" floats reuse the
+  mobile art (no desktop image layers). The browser export in Figma was broken, so the raw 1760px image is used.
+- **Clouds**: two copies translate -50% (60s). The seam is invisible in my test, but check on a very wide screen.
+- **Guessed values** (the Figma value was not read): Don't chip colours (taken from the red scale), window dots in
+  the SKILL.md card, anatomy callout radius, anatomy dot-grid colour (ink at 20%).
+- **Contrast (design values, not changed)**: white on green #78B517 is 2.49:1 (Chapter 3 band, "Enroll now" Reports
+  button); white on pink #E51D74 and pink text on white are 4.41:1; pink on its tint 3.9:1; Do chip 3.57:1;
+  "+ Now" label 4.31:1. Mobile labels in the motion curves are 10px.
+- **Pause control**: the clouds move for more than 5s, so WCAG 2.2.2 wants one (the logos marquee and the screen
+  wall have `PauseButton`). Figma has none for the clouds, so I did not add one.
+
+### Next
+- Ibrahim reviews the page on desktop and phone; decide on the contrast values and the clouds pause button.
+- Replace the mobile-only approximations above if the Figma mobile art for them is exported.
+- Real company logos for the Home marquee are still open (see older notes).
+
+### Open questions
+- Add the pause button to the hero clouds (same one as the marquee)?
+- OK to leave the contrast values as designed, or should I propose AA-safe versions (e.g. green 700 #518203 for text)?
+
+---
+
 ## 2026-12-01: Remontada case study, section by section
 
 Spec: `docs/case-study-motion.md`. Figma page "Case study · Remontada": desktop 94:23, mobile 104:607.
@@ -429,3 +535,101 @@ Nav, Hero and mobile menu were **approved** by Ibrahim before this step.
 2. Clone or copy the repo, then run `npm install` in the project folder.
 3. `npm run dev` and open http://localhost:3000.
 - Note: `LayoutProps` type errors before the first `npm run dev` are normal; Next generates those types when it runs.
+
+## In the products carousel: no vertical scroll (mobile)
+The phone row scrolls sideways only. `overflow-x: auto` makes the vertical axis scroll too, and the cards' slide-up reveal made the content 20px taller than the row. Fixed with `overflow-y-hidden` and `overscroll-x-contain` (no `touch-pan-x`: it blocks vertical swipes, so the page could not scroll with a finger on the row) below 768px (the phones have borders only, no shadows, so nothing is cut).
+
+## Figma to code: motion tiles on mobile
+The spec line ("240ms · ease-out") stays on one line, as in Figma: its size follows the tile width (`8.6cqw`, about 8px at 390, 7px at 360, 6px at 320). Open question for Ibrahim: this is very small text at 360 and below (AA does not set a minimum size, but legibility does); an option is to show one tile per row on the smallest phones.
+
+## Fixes: text, a11y, time
+- Figma to code: "Blue 600 Primary" / `--blue-600-primary`. Icons caption: "One component, 60 variants across padding modes and scale steps."
+- Colour table: the visible " · primary" is `aria-hidden`; the screen reader text carries it once.
+- Every image with `alt=""` (case study, contact, cat, menu, hero) also has `aria-hidden="true"`. Chapter shapes were already in an aria-hidden layer. The hero cloud loop: each copy is aria-hidden.
+- `CairoTime`: before the browser fills in the time, the line is invisible and aria-hidden (no "--:--" in the HTML).
+- "\## Foundations": the HTML already has plain "## Foundations", no backslash. Not changed; ask Ibrahim where he sees the backslash.
+
+## Home: Nagwa card shows browser + phone
+Figma "Project cover" variant Browser + Phone (235:22). New device type `"browser-phone"` in `lib/projects.ts` with a second image (`phoneScreen`); only Nagwa uses it, Remontada is still `phone`. Browser outer edge at 18, 65 (500 wide) as in the variant; phone at 396.54, 193, 135.46 × 287, radius 24.1, shadow 0 11.48 27.55 .22, Dynamic Island 40.18 × 11.48, all in % / cqw of the card so it scales and stays inside. The variant's phone screen in Figma is an empty placeholder (#eef3fa), so the screen is the existing `nagwa/nagwa-app-home.webp` (Classes home).
+
+## Re-exported images (Figma update)
+Replaced in place, same names: `public/images/work/nagwa-screen.png` (Home card website; the new Figma Screen image is a 1.46:1 page top, so it is now 976 × 692, the Screen layer's 488 × 346 at 2x, and the width / height in `lib/projects.ts` match), `nagwa/nagwa-website-browser.webp` (1760 × 1240) and `nagwa/m-hero-visual.webp` (700 × 350, transparent background). Made from the original images in Figma, scaled to the same pixel sizes the code already used.
+
+## Cat at the bottom is now a "Back to top" button
+`components/CatCompanion.tsx`: the peeking cat is a `<button aria-label="Back to top">` (click, tap, Enter or Space): smooth scroll to the top, instant with reduced motion. The drawing inside stays aria-hidden. Only the cat's own box takes clicks, so it still never covers other controls; while tucked away it is invisible, so it can't be clicked or tabbed to. This replaces the old "decorative, pointer-events-none" rule (Ibrahim's call). Works on Home and both case study layouts.
+
+## Gold S logo: transparent background
+Now from Figma (node 240:802 "Logo / Gold S", the image fill is a transparent PNG, 447 × 447): `public/images/logos/gold-s.png` replaced in place, and the marquee item width is 60 as in the new Figma frame (was 46). My earlier hand-made cutout is gone.
+
+## Home "Selected work" rebuilt (Figma 12:28 desktop, 52:33 mobile)
+- Cards: Nagwa, NovaStax, Remontada (363 × 289 at 1440, all in cqw / % of the card so they scale), then the Behance and All work link cards (`components/LinkCard.tsx`) centred under them. 3 per row from 1024px, 2 per row from 768px (the odd one centred), one column below.
+- `lib/projects.ts`: NovaStax added (`browser-phone`, `soon: true`, images `novastax-screen.webp` 1024 × 726 and `novastax-phone.webp` 600 × 1298, from Figma). `soon` = not a link, no lift / arrow, `/work/novastax` is a 404 and not built. TODO there: link it when its case study exists (remove `soon`).
+- Browser + phone card: browser now at left 24 / top 71 (new design); the phone is the same size and place as before. Card radius is 28 of 552 (5.07cqw) everywhere, so the mobile Remontada card is now 17.75px like Nagwa (Figma had 22 on that one).
+- Card images use `preload`, so nothing renders blank when you scroll to them.
+- `/work` is a temporary grid of the same cards (`app/work/page.tsx`).
+- Route stays `/work/nagwa-design-system` (not `/work/nagwa`).
+- Contrast flag (Figma values, not changed): on the blue Behance card the label (70% white) is 3.1:1 and the description (75% white) is 3.3:1, below AA 4.5:1. White at about 90% would pass. Decision needed from Ibrahim.
+
+## NovaStax card website image re-exported
+`public/images/work/novastax-screen.webp` replaced from the new Figma Screen layer (4096 × 2904, already the 488 × 346 shape), scaled to the same 1024 × 726. Phone image unchanged.
+
+## /work is the real "All work" page (Figma 319:53 desktop, 315:114230 mobile)
+- `app/work/page.tsx`: header (eyebrow from the data: count and years, h1, intro), one row per project from `lib/projects.ts` (new fields `listMeta`, `description`, `tags`), "Earlier work" with the wide Behance card (`LinkCard wide`), then `Contact` and the cat. Metadata title "All work · Ibrahim Gamal" + description.
+- Rows: cover 57.14% of 1120 (640 at 1440) + info, gap 64, sides alternate from 1024px; below that they stack (cover max 640). Rows 96px apart (56 on mobile). The cover is `ProjectCover` (exported from `ProjectCard.tsx`), so hover, lift and the gradient are the same as Home. The whole row plays the cover hover.
+- Links: the title (an h2 inside its link) is the keyboard / screen reader link; the cover and "Read case study" are mouse-only duplicates (`aria-hidden`, `tabIndex={-1}`), as in "Next project". NovaStax (`soon`) has no link and no "Read case study"; TODO in the page and in `lib/projects.ts`.
+- Back links "All work" on both case study heroes now go to `/work` (and so does the "Back to work" pill on the unbuilt-case-study placeholder).
+- Figma mobile (node 321:46 in the brief does not exist; 315:114230 is the mobile frame) puts the nav 12px from the top; the shared header keeps its 36px (room for the cat) and the content starts at the same y as Figma (eyebrow at 104).
+- Tag pill border `#e0e5ed` is the Figma value (site token `line` is `#DCE6F3`).
+
+## Cat goes back to sleep after clicking Resume
+`components/ResumeWithCat.tsx` (now a client component): the cat wakes on hover and on real keyboard focus (`:focus-visible`), no longer on any focus. A click puts it to sleep until the pointer leaves the pill (or focus leaves), so coming back from the resume tab finds it asleep even though the pointer still rests on the pill. Mobile cat unchanged (always awake).
+
+## NovaStax case study built: /work/novastax (Figma 253:2463 desktop, 327:371 mobile)
+Everything lives in `components/case-study/novastax/` (own layout, not the shared Remontada/Nagwa data layout). Sections in order: Hero, Meta, Brief, Turning point (real `<table>` comparison), Snap end to end, Books, Identity (animated logo loader), Every screen, Two languages, Payment rules, All screens wall (reuses `ScreenWall` + `PauseButton`), Reflection, Next project (Nagwa, via `CaseStudyNext`, which now takes an optional `className`), then the shared Contact footer and cat.
+- Brand colours are CSS variables (`--nx-*`) set on the page root only; fonts (Gloock, Hanken Grotesk, Alexandria, Arabic title placeholder) are loaded in `fonts.ts` for this page only.
+- Reusable: `Browser.tsx` (Safari-dark frame, scales in cqw) and `Phone.tsx` (phone frame in cqw).
+- `lib/projects.ts`: NovaStax no longer `soon`, so Home and /work link to it. `app/work/[slug]/page.tsx` renders it before the data lookup and has its own metadata.
+- Images: `public/images/work/novastax/` (webp, exported at 2x or more). Wall: 24 screens `wall-01..24.webp`.
+- Checked at 1440 and 390: no horizontal overflow, no console errors; section heights are within a few px of Figma (Figma uses `line-height: normal` on small text, so those lines are set the same).
+
+### Open questions / flags for Ibrahim
+- Thmanyah Serif Display is not on Google Fonts: Arabic titles use Noto Naskh Arabic for now. Add the font file to `app/fonts` and swap it in `fonts.ts`.
+- Contrast: gold #E8B84F numbers and eyebrows on cream/white (Snap steps, payment rule numbers) are about 1.9:1, below AA. Kept as in Figma; needs a decision (a darker gold for text on light backgrounds?).
+- The logo loader loops for longer than 5 seconds and has no pause button of its own (it follows the global pause state; with reduced motion it shows frame 1). WCAG 2.2.2 would want a control.
+- Figma draws WEB / IPAD / PHONE and MIRRORS / STAYS / TYPE in capitals; they are sentence case here (no all-caps rule).
+- Mobile "Two languages" captions are 11px (Figma has 8.25px, too small to read).
+- The brief mentions "/work/nagwa"; the real route is `/work/nagwa-design-system` (the Next project link uses the real one).
+- Mobile "Next project" is about 13px shorter than Figma, "Meta" about 15px taller on mobile (text wrapping); not chased.
+- Still open from before: blue Behance card contrast, tablet overflow on the Nagwa page, hero clouds pause control, Font Awesome Pro licence, "\## Foundations" location, Gold S alt text.
+
+### Next
+Review NovaStax in the browser, add the Thmanyah font, then the remaining case study copy/images.
+
+## NovaStax: image quality and spacing pass
+- Hero phone (`snap-camera.webp`) is now 750 × 1623 (Figma source is only 390 × 844, so it is upscaled with Lanczos, same as Figma shows it). `Phone` and `Browser` images use `quality={90}`; `next.config.ts` allows qualities 75 and 90.
+- Eyebrow lines and several small texts use `line-height: normal` like Figma (Tailwind's `leading-normal` is 1.5, not CSS normal). Desktop sections are within about 10px of Figma, mobile within about 10px per section (page is 28px taller on mobile overall).
+- If images look stale in dev after replacing a file with the same name, delete `.next/dev/cache` (the image optimizer cache).
+
+
+### NovaStax Every screen rebuild (latest)
+- Desktop: web 660 wide, iPad/phone share one height (313.6), 40px gaps, bottom aligned, labels 24px below. Mobile unchanged layout. All devices: same corner radius (14 desktop, 10 mobile); iPad and phone have a navy bezel (4 / 3px) and the screen sits inside it with radius = device radius - bezel, so status bars are never clipped.
+- `Browser.tsx` now has an outer size container and an inner frame (radius and border were being measured against the page, not the frame); new `radius` / `borderWidth` props.
+- Phone screen image: Figma's own image is only 400x866, so the phone uses the 780x1688 Snap camera screen (same screen). Replace in Figma at 2x if you want the exact source.
+
+
+### NovaStax full image re-export
+- Every phone screen re-exported from Figma at 1170x2532 (ratio 390:844), WebP q85, no upscaling. Phone images use `object-fit: cover; object-position: top` inside a frame whose ratio comes from the file. Web screens/iPad use their own ratio. Hero landing is the Figma page raw (cap 4096px tall), cropped to the node with cover/top.
+- Figma's pitch phone is now the camera screen, so `snap-answered.webp` was removed.
+- Phone screen in 'Every screen' is only 400x866 in Figma; the 1170x2532 camera screen is used instead.
+
+## Site review fixes (SEO + tablet)
+Done: per-project description (hero intro) and `<Project> · Ibrahim Gamal` title on every case study; 1200x630 OG images in `public/og/` (home, work, nagwa-design-system, remontada, novastax) + twitter card + `metadataBase` (reads `NEXT_PUBLIC_SITE_URL`, falls back to localhost; no domain connected). New `tab` breakpoint (880px, in `globals.css`): text+phone blocks go two-column from 880px; phone grids are 3 columns from 640px; card rows are 2 columns until 1024px; shared Contact columns and meta rows no longer clip. No horizontal overflow at 390/768/1024/1440.
+Next: OG images are page crops, regenerate if heroes change; Nagwa tablet is mostly stacked (long); (fixed: Nagwa floating icons now only from 1280px)
+Open: OG image for /work is a crop of the page, may want a designed one.
+
+Thmanyah Serif Display now loaded with next/font/local (Regular, Medium, Bold woff2 from app/fonts). The unused .otf and Light/Black files can be deleted.
+
+## Project thumbnails (Figma "Project thumbnail" 412:5932)
+Six flattened 2x WebP files (1452x1156, q85) in `public/images/work/thumbs/{nagwa-design-system,novastax,remontada}-{small,large}.webp`. `lib/projects.ts` has `thumbnail {small, large, width, height, alt}` per project (old `device`/`screen`/`coverBg` removed). `ProjectCover` renders a `<picture>`: Large only where `/work` passes `allowLarge` and the viewport is 1024px+, Small everywhere else (Home, CaseStudyNext, /work below 1024). Old cover images deleted. Hover: image scales 1.02 (off with reduced motion). Note: the Nagwa artwork contains "Saturday 16 December 2023" in a screenshot (it is part of the product UI, not a project date).
+
+Nagwa app home re-exported from the 3x source (Figma raw image of 116:924/118:6883, 1125x2436, WebP q85): nagwa-hero-app-home.webp (hero phone) and nagwa-app-home.webp (Intro practice phone, System map). Nagwa thumbnails (small and large) re-exported at 2x from 412:5929/412:5926.

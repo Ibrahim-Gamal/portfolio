@@ -39,7 +39,25 @@ const sacramento = Sacramento({
   subsets: ["latin"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.NODE_ENV === "production"
+      ? "https://ibrahim-gamal.vercel.app"
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  // Needed so og:image URLs become absolute https URLs. Order: an explicit
+  // NEXT_PUBLIC_SITE_URL, then the Vercel production host (no scheme, so we
+  // add https://), then the known production URL, and localhost in dev.
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    siteName: "Ibrahim Gamal",
+    type: "website",
+    images: [{ url: "/og/home.png", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/home.png"] },
   title: "Ibrahim Gamal — Senior UI/UX Designer",
   description:
     "Portfolio of Ibrahim Gamal, Senior UI/UX Designer and Design Engineer at Nagwa.",

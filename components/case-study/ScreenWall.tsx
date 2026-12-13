@@ -16,7 +16,18 @@ import { useAnimationsPaused } from "@/lib/animation-pause";
 // above 1440px so the wall always reaches both edges; 112px and 12px on
 // mobile. The wall is wider than the screen and centred, so the outer
 // columns are cut off, as in Figma.
-export function ScreenWall({ columns }: { columns: string[][] }) {
+export function ScreenWall({
+  columns,
+  figmaFrame = false,
+  fullHeight = [],
+}: {
+  columns: string[][];
+  // NovaStax draws each screen like Figma: the picture is 168x364 at the top
+  // of a 168x373 frame (white below), under a 2px ring. `fullHeight` lists
+  // pictures that were cropped to fill the whole frame.
+  figmaFrame?: boolean;
+  fullHeight?: string[];
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -72,18 +83,45 @@ export function ScreenWall({ columns }: { columns: string[][] }) {
                   key={copy}
                   className={copy === 1 ? "motion-reduce:hidden" : undefined}
                 >
-                  {screens.map((src) => (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt=""
-                      width={336}
-                      height={747}
-                      sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
-                      loading={near ? "eager" : "lazy"}
-                      className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
-                    />
-                  ))}
+                  {screens.map((src) =>
+                    figmaFrame ? (
+                      <div
+                        key={src}
+                        className="@container mb-3 aspect-[390/844] w-full md:mb-[max(20px,1.39vw)]"
+                      >
+                        {/* The ring is drawn on the inner layer: cqw is measured
+                            against an ancestor container, so it has to sit
+                            inside the @container above, not on it. */}
+                        <div
+                          className="relative size-full overflow-hidden rounded-xl bg-white md:rounded-[18px]"
+                          style={{ boxShadow: "0 0 0 1.19cqw #101f38" }}
+                        >
+                          <Image
+                            src={src}
+                            alt="" aria-hidden="true"
+                            width={fullHeight.includes(src) ? 1024 : 1170}
+                            height={fullHeight.includes(src) ? 4096 : 2532}
+                            sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                            quality={90}
+                            loading={near ? "eager" : "lazy"}
+                            className="absolute inset-0 h-full w-full object-cover object-top"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <Image
+                        key={src}
+                        src={src}
+                        alt="" aria-hidden="true"
+                        width={336}
+                        height={747}
+                        sizes="(min-width: 1440px) 12vw, (min-width: 768px) 168px, 112px"
+                        quality={90}
+                        loading={near ? "eager" : "lazy"}
+                        className="mb-3 aspect-[168/373] h-auto w-full rounded-xl border border-ink/90 object-cover md:mb-[max(20px,1.39vw)] md:rounded-[18px] md:border-[1.5px]"
+                      />
+                    ),
+                  )}
                 </div>
               ))}
             </div>

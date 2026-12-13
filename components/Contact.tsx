@@ -94,7 +94,7 @@ export function Contact({ base = "" }: { base?: string }) {
         {/* Moon SVG includes its soft glow, so it's larger than the 48px moon */}
         <Image
           src="/images/contact/moon.svg"
-          alt=""
+          alt="" aria-hidden="true"
           width={120}
           height={120}
           className="absolute top-[114px] left-[80.83%] hidden w-[120px] md:block"
@@ -102,7 +102,7 @@ export function Contact({ base = "" }: { base?: string }) {
       </div>
 
       <Reveal className="relative mx-auto max-w-[1120px]">
-        <div className="flex flex-col gap-14 md:flex-row md:items-start md:justify-between md:gap-10">
+        <div className="flex flex-col gap-14 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           {/* Left: heading, line, buttons */}
           <div className="flex flex-col gap-4 md:gap-[22px]">
             {/* Mobile: the moon sits in the heading row, centred on the same
@@ -115,7 +115,7 @@ export function Contact({ base = "" }: { base?: string }) {
                 {/* 36px moon; the SVG adds 36px of glow on each side */}
                 <Image
                   src="/images/contact/moon-mobile.svg"
-                  alt=""
+                  alt="" aria-hidden="true"
                   width={108}
                   height={108}
                   className="absolute -inset-9 max-w-none"
@@ -143,7 +143,7 @@ export function Contact({ base = "" }: { base?: string }) {
           </div>
 
           {/* Right: three columns (wrap on mobile, as in Figma) */}
-          <div className="flex flex-wrap gap-x-10 gap-y-8 md:flex-nowrap md:gap-[72px] md:pt-6">
+          <div className="flex flex-wrap gap-x-10 gap-y-8 md:flex-nowrap md:gap-12 lg:gap-[72px] lg:pt-6">
             <nav aria-label="Footer" className="flex flex-col gap-3.5">
               <ColumnLabel>Navigate</ColumnLabel>
               {navigate.map((item) => (

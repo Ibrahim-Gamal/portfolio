@@ -9,7 +9,7 @@ import type { CaseStudy } from "@/lib/case-studies";
 // problem row (staggered 120ms), and one on the Before image.
 
 // Desktop two-column grid: 280px label + 120px gap + 720px content
-const ROW = "grid md:grid-cols-[280px_minmax(0,720px)] md:gap-[120px]";
+const ROW = "grid lg:grid-cols-[280px_minmax(0,720px)] lg:gap-[120px]";
 const LABEL =
   "font-mono text-[13px] leading-[17px] text-muted md:text-sm md:leading-[18px]";
 
