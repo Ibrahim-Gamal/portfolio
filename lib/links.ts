@@ -7,5 +7,5 @@ export const links = {
   behance: "https://www.behance.net/ibrahim-gamal",
   dribbble: "https://dribbble.com/1IbrahimGamal",
   resume:
-    "https://drive.google.com/file/d/1j7JwDpgiMaJw-dUkA7mnRsZyfipfth1_/view?usp=sharing",
+    "https://drive.google.com/file/d/1wqu3NFR_PLTC8j8Tnt5pTHGXXKqV4b9q/view?usp=drive_link",
 };

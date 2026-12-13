@@ -145,7 +145,7 @@ Mobile is not designed in Figma yet: design it in code, keep it calm, check with
 - LinkedIn: https://www.linkedin.com/in/ibrahim--gamal/
 - Behance: https://www.behance.net/ibrahim-gamal
 - Dribbble: https://dribbble.com/1IbrahimGamal
-- Resume (permanent link): https://drive.google.com/file/d/1j7JwDpgiMaJw-dUkA7mnRsZyfipfth1_/view?usp=sharing
+- Resume (permanent link): https://drive.google.com/file/d/1wqu3NFR_PLTC8j8Tnt5pTHGXXKqV4b9q/view?usp=drive_link
 
 ## Routes
 
